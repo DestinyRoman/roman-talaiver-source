@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-28T18:15:18.040Z",
+  "fetchedAt": "2026-11-29T18:42:18.055Z",
   "items": [
     {
       "uid": "event-assignment-2557263",
@@ -9,16 +9,6 @@
       "dueTime": "",
       "type": "classwork",
       "url": "https://bcpss.instructure.com/calendar?include_contexts=course_45716&month=10&year=2026#assignment_2557263",
-      "description": ""
-    },
-    {
-      "uid": "event-assignment-override-64917",
-      "title": "Photosynthesis and Mitosis Quiz (P2-Honors Biology-Avery)",
-      "course": "0403_13102Y_Honors Biology-0012_2627",
-      "due": "2026-10-30",
-      "dueTime": "10:00",
-      "type": "quiz",
-      "url": "https://bcpss.instructure.com/calendar?include_contexts=course_46327&month=10&year=2026#assignment_2556031",
       "description": ""
     },
     {
