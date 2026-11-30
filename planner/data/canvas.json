@@ -1,16 +1,6 @@
 {
-  "fetchedAt": "2026-11-29T18:42:18.055Z",
+  "fetchedAt": "2026-11-30T23:24:51.488Z",
   "items": [
-    {
-      "uid": "event-assignment-2557263",
-      "title": "CW #18-Congruent Figures - (Wayground)",
-      "course": "0403_11207Y_Hon Ingenuity Proj Geometry-0001_2627",
-      "due": "2026-10-30",
-      "dueTime": "",
-      "type": "classwork",
-      "url": "https://bcpss.instructure.com/calendar?include_contexts=course_45716&month=10&year=2026#assignment_2557263",
-      "description": ""
-    },
     {
       "uid": "event-assignment-2556232",
       "title": "Literature Circle Roles Ch. 9-12",
@@ -470,6 +460,46 @@
       "type": "homework",
       "url": "https://bcpss.instructure.com/calendar?include_contexts=course_45092&month=11&year=2026#assignment_2604767",
       "description": "Completa la actividad de [Accion de Gracias] (https://wordwall.net/resource/38070739/acci%C3%B3n-de-gracias)"
+    },
+    {
+      "uid": "event-assignment-2604913",
+      "title": "CW #24-Medians, Altitudes,Bisectors of Triangles - (Wayground)",
+      "course": "0403_11207Y_Hon Ingenuity Proj Geometry-0001_2627",
+      "due": "2026-11-30",
+      "dueTime": "",
+      "type": "classwork",
+      "url": "https://bcpss.instructure.com/calendar?include_contexts=course_45716&month=11&year=2026#assignment_2604913",
+      "description": ""
+    },
+    {
+      "uid": "event-assignment-2612604",
+      "title": "11/30 Warm Up",
+      "course": "AP Computer Science Principles_SY26-27",
+      "due": "2026-12-01",
+      "dueTime": "",
+      "type": "homework",
+      "url": "https://bcpss.instructure.com/calendar?include_contexts=course_46019&month=12&year=2026#assignment_2612604",
+      "description": " Please consider the following code:\n\neventName = []\neventMonth = []\neventDay = []\neventYear = []\n\ndef validateMonth(month):\n    # Keep asking until the month is valid.\n    while month < 1 or month > 12:\n        month = int(input(\"Enter a month from 1–12: \"))\n    return month\n\ndef leap_year(year):\n    return year % 400 == 0 or (\n        year % 4 == 0 and year % 100 != 0\n    )\n\ndef validateDay(month, day, year):\n    # Sequencing: set a starting value.\n    days_in_month = 31\n\n    # Selection: choose the correct month length.\n    if month in [4, 6, 9, 11]:\n        days_in_month = 30\n    elif month == 2:\n        if leap_year(year):\n            days_in_month = 29\n        else:\n            days_in_month = 28\n\n    # Iteration: repeat until the day is valid.\n    while day < 1 or day > days_in_month:\n        day = int(input(f\"Enter a day from 1–{days_in_month}: \"))\n\n    return day\n\n# Collect one event.\nname = input(\"Event name: \")\nyear = int(input(\"Year: \"))\nmonth = validateMonth(int(input(\"Mon"
+    },
+    {
+      "uid": "event-assignment-2612851",
+      "title": "11/30 Activity 2",
+      "course": "AP Computer Science Principles_SY26-27",
+      "due": "2026-12-01",
+      "dueTime": "",
+      "type": "homework",
+      "url": "https://bcpss.instructure.com/calendar?include_contexts=course_46019&month=12&year=2026#assignment_2612851",
+      "description": "*********************************\nActivity Two — Build Your Program\n*********************************\n\nTime: 20 minutes\n\nUse the starter below to build your chosen project. Customize the names, prompts, and numeric limits. Run the input and display sections first, then develop analyzeEntries yourself. Your analysis procedure must use its parameters and contain sequencing, selection, and iteration inside its body. Test one small change at a time.\n\nPlease submit a link to you code here. All code will be checked to determine if it has been created with Generative AI in any way. \n\nCriteria\n\n2 Points — Complete\n\n1 Point — Developing\n\n0 Points — Missing\n\nPurpose, Input, and Output\n\nProgram addresses the chosen purpose, collects relevant input, and displays useful results.\n\nPurpose is clear, but input or output is incomplete or incorrect.\n\nPurpose is unclear, or meaningful input and output are missing.\n\nLists and Data Storage\n\nLists store matching names and values correctly and are meaningful"
+    },
+    {
+      "uid": "event-assignment-2612854",
+      "title": "11/30 Closure",
+      "course": "AP Computer Science Principles_SY26-27",
+      "due": "2026-12-01",
+      "dueTime": "",
+      "type": "homework",
+      "url": "https://bcpss.instructure.com/calendar?include_contexts=course_46019&month=12&year=2026#assignment_2612854",
+      "description": ""
     },
     {
       "uid": "event-assignment-override-69458",
