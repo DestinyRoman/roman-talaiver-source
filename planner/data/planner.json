@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-03T11:47:29.431Z",
+  "updatedAt": "2026-12-03T13:07:04.077Z",
   "settings": {
     "accent": "#3b82f6",
     "settingsAt": "2026-10-23T00:00:00.000Z"
@@ -1377,7 +1377,7 @@
     },
     {
       "subtasks": [],
-      "status": "todo",
+      "status": "turned_in",
       "type": "project",
       "id": "mwn2vvrw8jox4",
       "title": "Science Fair Proposal Project (Final Submission) (P2-Honors Biology-Avery)",
@@ -1391,8 +1391,8 @@
       "canvasDue": "2026-12-02",
       "canvasTitle": "Science Fair Proposal Project (Final Submission) (P2-Honors Biology-Avery)",
       "createdAt": "2026-11-19T04:56:53.660Z",
-      "updatedAt": "2026-12-01T12:21:40.217Z",
-      "statusAt": "2026-11-19T04:56:53.660Z"
+      "updatedAt": "2026-12-03T13:07:04.077Z",
+      "statusAt": "2026-12-03T13:07:04.077Z"
     },
     {
       "subtasks": [],
@@ -1567,7 +1567,7 @@
     },
     {
       "subtasks": [],
-      "status": "todo",
+      "status": "turned_in",
       "type": "homework",
       "id": "mx4o2395li6rr",
       "title": "11/23 Warm up",
@@ -1581,8 +1581,8 @@
       "canvasDue": "2026-11-24",
       "canvasTitle": "11/23 Warm up",
       "createdAt": "2026-12-01T12:21:40.217Z",
-      "updatedAt": "2026-12-01T12:21:40.217Z",
-      "statusAt": "2026-12-01T12:21:40.217Z"
+      "updatedAt": "2026-12-03T13:06:27.443Z",
+      "statusAt": "2026-12-03T13:06:27.443Z"
     },
     {
       "subtasks": [],
@@ -1624,7 +1624,7 @@
     },
     {
       "subtasks": [],
-      "status": "todo",
+      "status": "turned_in",
       "type": "homework",
       "id": "mx4o23956yd04",
       "title": "Accion de Gracias",
@@ -1638,12 +1638,12 @@
       "canvasDue": "2026-11-24",
       "canvasTitle": "Accion de Gracias",
       "createdAt": "2026-12-01T12:21:40.217Z",
-      "updatedAt": "2026-12-01T12:21:40.217Z",
-      "statusAt": "2026-12-01T12:21:40.217Z"
+      "updatedAt": "2026-12-03T13:06:32.316Z",
+      "statusAt": "2026-12-03T13:06:32.316Z"
     },
     {
       "subtasks": [],
-      "status": "todo",
+      "status": "turned_in",
       "type": "classwork",
       "id": "mx4o2395yfqu1",
       "title": "CW #24-Medians, Altitudes,Bisectors of Triangles - (Wayground)",
@@ -1657,12 +1657,12 @@
       "canvasDue": "2026-11-30",
       "canvasTitle": "CW #24-Medians, Altitudes,Bisectors of Triangles - (Wayground)",
       "createdAt": "2026-12-01T12:21:40.217Z",
-      "updatedAt": "2026-12-01T12:21:40.217Z",
-      "statusAt": "2026-12-01T12:21:40.217Z"
+      "updatedAt": "2026-12-03T13:06:37.674Z",
+      "statusAt": "2026-12-03T13:06:37.674Z"
     },
     {
       "subtasks": [],
-      "status": "todo",
+      "status": "turned_in",
       "type": "homework",
       "id": "mx4o2395t32a1",
       "title": "11/30 Warm Up",
@@ -1676,12 +1676,12 @@
       "canvasDue": "2026-12-01",
       "canvasTitle": "11/30 Warm Up",
       "createdAt": "2026-12-01T12:21:40.217Z",
-      "updatedAt": "2026-12-01T12:21:40.217Z",
-      "statusAt": "2026-12-01T12:21:40.217Z"
+      "updatedAt": "2026-12-03T13:06:56.238Z",
+      "statusAt": "2026-12-03T13:06:56.238Z"
     },
     {
       "subtasks": [],
-      "status": "todo",
+      "status": "turned_in",
       "type": "homework",
       "id": "mx4o2395bh7un",
       "title": "11/30 Activity 2",
@@ -1695,12 +1695,12 @@
       "canvasDue": "2026-12-01",
       "canvasTitle": "11/30 Activity 2",
       "createdAt": "2026-12-01T12:21:40.217Z",
-      "updatedAt": "2026-12-01T12:21:40.217Z",
-      "statusAt": "2026-12-01T12:21:40.217Z"
+      "updatedAt": "2026-12-03T13:06:42.152Z",
+      "statusAt": "2026-12-03T13:06:42.152Z"
     },
     {
       "subtasks": [],
-      "status": "todo",
+      "status": "turned_in",
       "type": "homework",
       "id": "mx4o23953t9uh",
       "title": "11/30 Closure",
@@ -1714,12 +1714,12 @@
       "canvasDue": "2026-12-01",
       "canvasTitle": "11/30 Closure",
       "createdAt": "2026-12-01T12:21:40.217Z",
-      "updatedAt": "2026-12-01T12:21:40.217Z",
-      "statusAt": "2026-12-01T12:21:40.217Z"
+      "updatedAt": "2026-12-03T13:07:00.642Z",
+      "statusAt": "2026-12-03T13:07:00.642Z"
     },
     {
       "subtasks": [],
-      "status": "todo",
+      "status": "turned_in",
       "type": "test",
       "id": "mx72nquef2we9",
       "title": "Unit 4 Test Review-Congruent Triangles - (Wayground)",
@@ -1733,8 +1733,8 @@
       "canvasDue": "2026-12-02",
       "canvasTitle": "Unit 4 Test Review-Congruent Triangles - (Wayground)",
       "createdAt": "2026-12-03T04:45:57.542Z",
-      "updatedAt": "2026-12-03T04:45:57.542Z",
-      "statusAt": "2026-12-03T04:45:57.542Z"
+      "updatedAt": "2026-12-03T13:06:53.424Z",
+      "statusAt": "2026-12-03T13:06:53.424Z"
     }
   ]
 }
