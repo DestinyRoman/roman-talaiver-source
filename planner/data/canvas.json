@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-03T11:47:49.386Z",
+  "fetchedAt": "2026-12-03T18:09:56.200Z",
   "items": [
     {
       "uid": "event-assignment-2559970",
@@ -490,6 +490,16 @@
       "type": "test",
       "url": "https://bcpss.instructure.com/calendar?include_contexts=course_46327&month=12&year=2026#assignment_2598117",
       "description": "This template is where you will complete your science fair proposal project.  This is a research-based project that requires the use of multiple primary and secondary sources.  Both you and your partner (if you have one) must submit on Canvas.  AI can be used to help you generate a testable research question and a citation manager can be used to help you create your annotated bibliography.  Other uses of AI on this project are strictly prohibited.  "
+    },
+    {
+      "uid": "event-assignment-2426926",
+      "title": "SUMMATIVE- Fragmentation",
+      "course": "0403_08105Y_Honors English I-0003_2627",
+      "due": "2026-12-17",
+      "dueTime": "08:00",
+      "type": "summative",
+      "url": "https://bcpss.instructure.com/calendar?include_contexts=course_45304&month=12&year=2026#assignment_2426926",
+      "description": " \n\n[Rationale: Good Example] (https://docs.google.com/document/d/1PeztHyVom81SleK-teEctg9kEisTDaeiZE2z3V46DGY/edit?usp=sharing)\n\n[Rationale: Not-so-good Example] (https://docs.google.com/document/d/1iXZVs40lpBSP8AyNAAkQc_boEiKCA6rgISNCxAltf30/edit?usp=sharing)\n\n[Art Rubric] (https://drive.google.com/file/d/1HIcijFJ9uoOqtgC8Yjh7wioPgSr92jgi/view?usp=sharing)"
     }
   ]
 }
