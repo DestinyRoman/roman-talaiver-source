@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-03T04:45:57.542Z",
+  "updatedAt": "2026-12-03T11:47:29.431Z",
   "settings": {
     "accent": "#3b82f6",
     "settingsAt": "2026-10-23T00:00:00.000Z"
@@ -1358,7 +1358,7 @@
     },
     {
       "subtasks": [],
-      "status": "complete",
+      "status": "turned_in",
       "type": "reading",
       "id": "mwn2vvrwurvr9",
       "title": "HW 11/18: Read",
@@ -1372,8 +1372,8 @@
       "canvasDue": "2026-11-20",
       "canvasTitle": "HW 11/18: Read",
       "createdAt": "2026-11-19T04:56:53.660Z",
-      "updatedAt": "2026-11-19T11:55:14.422Z",
-      "statusAt": "2026-11-19T11:55:14.422Z"
+      "updatedAt": "2026-12-03T11:46:29.979Z",
+      "statusAt": "2026-12-03T11:46:29.979Z"
     },
     {
       "subtasks": [],
@@ -1396,7 +1396,7 @@
     },
     {
       "subtasks": [],
-      "status": "todo",
+      "status": "turned_in",
       "type": "classwork",
       "id": "mx4o2395obt3n",
       "title": "CW#22-AAS and HL Theorems - (Wayground)",
@@ -1410,12 +1410,12 @@
       "canvasDue": "2026-11-19",
       "canvasTitle": "CW#22-AAS and HL Theorems - (Wayground)",
       "createdAt": "2026-12-01T12:21:40.217Z",
-      "updatedAt": "2026-12-01T12:21:40.217Z",
-      "statusAt": "2026-12-01T12:21:40.217Z"
+      "updatedAt": "2026-12-03T11:46:51.107Z",
+      "statusAt": "2026-12-03T11:46:51.107Z"
     },
     {
       "subtasks": [],
-      "status": "todo",
+      "status": "turned_in",
       "type": "homework",
       "id": "mx4o2395m6593",
       "title": "11/19 Activity Two Knowledge Check",
@@ -1429,12 +1429,12 @@
       "canvasDue": "2026-11-19",
       "canvasTitle": "11/19 Activity Two Knowledge Check",
       "createdAt": "2026-12-01T12:21:40.217Z",
-      "updatedAt": "2026-12-01T12:21:40.217Z",
-      "statusAt": "2026-12-01T12:21:40.217Z"
+      "updatedAt": "2026-12-03T11:46:33.502Z",
+      "statusAt": "2026-12-03T11:46:33.502Z"
     },
     {
       "subtasks": [],
-      "status": "todo",
+      "status": "turned_in",
       "type": "homework",
       "id": "mx4o2395mqvzl",
       "title": "11/19 Warm Up",
@@ -1448,12 +1448,12 @@
       "canvasDue": "2026-11-20",
       "canvasTitle": "11/19 Warm Up",
       "createdAt": "2026-12-01T12:21:40.217Z",
-      "updatedAt": "2026-12-01T12:21:40.217Z",
-      "statusAt": "2026-12-01T12:21:40.217Z"
+      "updatedAt": "2026-12-03T11:46:44.893Z",
+      "statusAt": "2026-12-03T11:46:44.893Z"
     },
     {
       "subtasks": [],
-      "status": "todo",
+      "status": "turned_in",
       "type": "homework",
       "id": "mx4o23955m9ix",
       "title": "11/19 Activity One Knowledge Check",
@@ -1467,12 +1467,12 @@
       "canvasDue": "2026-11-20",
       "canvasTitle": "11/19 Activity One Knowledge Check",
       "createdAt": "2026-12-01T12:21:40.217Z",
-      "updatedAt": "2026-12-01T12:21:40.217Z",
-      "statusAt": "2026-12-01T12:21:40.217Z"
+      "updatedAt": "2026-12-03T11:46:36.395Z",
+      "statusAt": "2026-12-03T11:46:36.395Z"
     },
     {
       "subtasks": [],
-      "status": "todo",
+      "status": "turned_in",
       "type": "homework",
       "id": "mx4o2395pak6a",
       "title": "11/19 Closure",
@@ -1486,12 +1486,12 @@
       "canvasDue": "2026-11-20",
       "canvasTitle": "11/19 Closure",
       "createdAt": "2026-12-01T12:21:40.217Z",
-      "updatedAt": "2026-12-01T12:21:40.217Z",
-      "statusAt": "2026-12-01T12:21:40.217Z"
+      "updatedAt": "2026-12-03T11:46:40.238Z",
+      "statusAt": "2026-12-03T11:46:40.238Z"
     },
     {
       "subtasks": [],
-      "status": "todo",
+      "status": "turned_in",
       "type": "homework",
       "id": "mx4o2395e9r3c",
       "title": "ELE Presente Regular",
@@ -1505,12 +1505,12 @@
       "canvasDue": "2026-11-20",
       "canvasTitle": "ELE Presente Regular",
       "createdAt": "2026-12-01T12:21:40.217Z",
-      "updatedAt": "2026-12-01T12:21:40.217Z",
-      "statusAt": "2026-12-01T12:21:40.217Z"
+      "updatedAt": "2026-12-03T11:46:55.498Z",
+      "statusAt": "2026-12-03T11:46:55.498Z"
     },
     {
       "subtasks": [],
-      "status": "todo",
+      "status": "turned_in",
       "type": "classwork",
       "id": "mx4o23958wjie",
       "title": "CW#23-Isosceles Triangle Theorem - (Wayground)",
@@ -1524,12 +1524,12 @@
       "canvasDue": "2026-11-23",
       "canvasTitle": "CW#23-Isosceles Triangle Theorem - (Wayground)",
       "createdAt": "2026-12-01T12:21:40.217Z",
-      "updatedAt": "2026-12-01T12:21:40.217Z",
-      "statusAt": "2026-12-01T12:21:40.217Z"
+      "updatedAt": "2026-12-03T11:47:00.948Z",
+      "statusAt": "2026-12-03T11:47:00.948Z"
     },
     {
       "subtasks": [],
-      "status": "todo",
+      "status": "turned_in",
       "type": "quiz",
       "id": "mx4o2395vwmep",
       "title": "Quiz #4 Reassessment",
@@ -1543,12 +1543,12 @@
       "canvasDue": "2026-11-24",
       "canvasTitle": "Quiz #4 Reassessment",
       "createdAt": "2026-12-01T12:21:40.217Z",
-      "updatedAt": "2026-12-01T12:21:40.217Z",
-      "statusAt": "2026-12-01T12:21:40.217Z"
+      "updatedAt": "2026-12-03T11:47:17.523Z",
+      "statusAt": "2026-12-03T11:47:17.523Z"
     },
     {
       "subtasks": [],
-      "status": "todo",
+      "status": "turned_in",
       "type": "homework",
       "id": "mx4o2395crlru",
       "title": "HW 11/20: Characterization Chart",
@@ -1562,8 +1562,8 @@
       "canvasDue": "2026-11-24",
       "canvasTitle": "HW 11/20: Characterization Chart",
       "createdAt": "2026-12-01T12:21:40.217Z",
-      "updatedAt": "2026-12-01T12:21:40.217Z",
-      "statusAt": "2026-12-01T12:21:40.217Z"
+      "updatedAt": "2026-12-03T11:47:04.972Z",
+      "statusAt": "2026-12-03T11:47:04.972Z"
     },
     {
       "subtasks": [],
@@ -1586,7 +1586,7 @@
     },
     {
       "subtasks": [],
-      "status": "todo",
+      "status": "turned_in",
       "type": "homework",
       "id": "mx4o2395djype",
       "title": "11/23 Knowledge Check",
@@ -1600,12 +1600,12 @@
       "canvasDue": "2026-11-24",
       "canvasTitle": "11/23 Knowledge Check",
       "createdAt": "2026-12-01T12:21:40.217Z",
-      "updatedAt": "2026-12-01T12:21:40.217Z",
-      "statusAt": "2026-12-01T12:21:40.217Z"
+      "updatedAt": "2026-12-03T11:47:29.431Z",
+      "statusAt": "2026-12-03T11:47:29.431Z"
     },
     {
       "subtasks": [],
-      "status": "todo",
+      "status": "turned_in",
       "type": "homework",
       "id": "mx4o23957g4sb",
       "title": "11/23 Closure",
@@ -1619,8 +1619,8 @@
       "canvasDue": "2026-11-24",
       "canvasTitle": "11/23 Closure",
       "createdAt": "2026-12-01T12:21:40.217Z",
-      "updatedAt": "2026-12-01T12:21:40.217Z",
-      "statusAt": "2026-12-01T12:21:40.217Z"
+      "updatedAt": "2026-12-03T11:47:25.725Z",
+      "statusAt": "2026-12-03T11:47:25.725Z"
     },
     {
       "subtasks": [],
@@ -1718,16 +1718,16 @@
       "statusAt": "2026-12-01T12:21:40.217Z"
     },
     {
+      "subtasks": [],
+      "status": "todo",
+      "type": "test",
       "id": "mx72nquef2we9",
       "title": "Unit 4 Test Review-Congruent Triangles - (Wayground)",
       "classId": "mvl45j1x0d9rx",
-      "type": "test",
       "due": "2026-12-02",
       "dueTime": "09:00",
-      "status": "todo",
       "notes": "",
       "link": "https://bcpss.instructure.com/calendar?include_contexts=course_45716&month=12&year=2026#assignment_2614991",
-      "subtasks": [],
       "source": "canvas",
       "canvasUid": "event-assignment-2614991",
       "canvasDue": "2026-12-02",
