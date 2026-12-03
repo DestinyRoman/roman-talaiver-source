@@ -1,26 +1,6 @@
 {
-  "fetchedAt": "2026-12-02T15:37:46.468Z",
+  "fetchedAt": "2026-12-03T11:47:49.386Z",
   "items": [
-    {
-      "uid": "event-assignment-2559470",
-      "title": "Edpuzzle |  Las clases y el horario",
-      "course": "0403_06200Y_Honors Spanish I-0005_2627",
-      "due": "2026-11-02",
-      "dueTime": "",
-      "type": "homework",
-      "url": "https://bcpss.instructure.com/calendar?include_contexts=course_45092&month=11&year=2026#assignment_2559470",
-      "description": ""
-    },
-    {
-      "uid": "event-assignment-2559475",
-      "title": "Imagen misteriosa Que hora es?",
-      "course": "0403_06200Y_Honors Spanish I-0005_2627",
-      "due": "2026-11-02",
-      "dueTime": "",
-      "type": "homework",
-      "url": "https://bcpss.instructure.com/calendar?include_contexts=course_45092&month=11&year=2026#assignment_2559475",
-      "description": ""
-    },
     {
       "uid": "event-assignment-2559970",
       "title": "Unit 3 Test Review- Parallel Lines and Planes - (Wayground)",
