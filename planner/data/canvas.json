@@ -1,16 +1,6 @@
 {
-  "fetchedAt": "2026-12-03T18:09:56.200Z",
+  "fetchedAt": "2026-12-04T19:03:42.659Z",
   "items": [
-    {
-      "uid": "event-assignment-2559970",
-      "title": "Unit 3 Test Review- Parallel Lines and Planes - (Wayground)",
-      "course": "0403_11207Y_Hon Ingenuity Proj Geometry-0001_2627",
-      "due": "2026-11-04",
-      "dueTime": "08:45",
-      "type": "test",
-      "url": "https://bcpss.instructure.com/calendar?include_contexts=course_45716&month=11&year=2026#assignment_2559970",
-      "description": ""
-    },
     {
       "uid": "event-assignment-2561203",
       "title": "11/04 Check for Understanding",
@@ -490,6 +480,16 @@
       "type": "test",
       "url": "https://bcpss.instructure.com/calendar?include_contexts=course_46327&month=12&year=2026#assignment_2598117",
       "description": "This template is where you will complete your science fair proposal project.  This is a research-based project that requires the use of multiple primary and secondary sources.  Both you and your partner (if you have one) must submit on Canvas.  AI can be used to help you generate a testable research question and a citation manager can be used to help you create your annotated bibliography.  Other uses of AI on this project are strictly prohibited.  "
+    },
+    {
+      "uid": "event-assignment-2622058",
+      "title": "CW #25-Properties of Parallelograms - (Wayground)",
+      "course": "0403_11207Y_Hon Ingenuity Proj Geometry-0001_2627",
+      "due": "2026-12-04",
+      "dueTime": "",
+      "type": "classwork",
+      "url": "https://bcpss.instructure.com/calendar?include_contexts=course_45716&month=12&year=2026#assignment_2622058",
+      "description": ""
     },
     {
       "uid": "event-assignment-2426926",
