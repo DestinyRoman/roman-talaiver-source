@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-07T09:50:38.368Z",
+  "fetchedAt": "2026-12-07T23:49:25.410Z",
   "items": [
     {
       "uid": "event-assignment-2574541",
@@ -470,6 +470,56 @@
       "type": "classwork",
       "url": "https://bcpss.instructure.com/calendar?include_contexts=course_45716&month=12&year=2026#assignment_2622058",
       "description": ""
+    },
+    {
+      "uid": "event-assignment-2640489",
+      "title": "Utiles Escolares - (Wayground)",
+      "course": "0403_06200Y_Honors Spanish I-0005_2627",
+      "due": "2026-12-07",
+      "dueTime": "",
+      "type": "homework",
+      "url": "https://bcpss.instructure.com/calendar?include_contexts=course_45092&month=12&year=2026#assignment_2640489",
+      "description": ""
+    },
+    {
+      "uid": "event-assignment-2640493",
+      "title": "Verbos Presente Indicativo - (Wayground)",
+      "course": "0403_06200Y_Honors Spanish I-0005_2627",
+      "due": "2026-12-07",
+      "dueTime": "",
+      "type": "homework",
+      "url": "https://bcpss.instructure.com/calendar?include_contexts=course_45092&month=12&year=2026#assignment_2640493",
+      "description": ""
+    },
+    {
+      "uid": "event-assignment-2640495",
+      "title": "Verbos - AR Wordwall",
+      "course": "0403_06200Y_Honors Spanish I-0005_2627",
+      "due": "2026-12-07",
+      "dueTime": "",
+      "type": "homework",
+      "url": "https://bcpss.instructure.com/calendar?include_contexts=course_45092&month=12&year=2026#assignment_2640495",
+      "description": "Toma las [] (https://bcpss.instructure.com/courses/24558/files/5034857/preview) capturas de pantalla de tus [] (https://bcpss.instructure.com/courses/24558/files/5090359/preview) puntajes.\n--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n\nUse this chart to complete all the activities for today in this link: [Verbos - AR] (https://wordwall.net/es/resource/104736323/espa%C3%B1ol/presente-regular-terminaciones-ar)\n\n[Verbos presente-1.PNG] (https://bcpss.instructure.com/courses/45092/files/15403236/preview?hidden=1)"
+    },
+    {
+      "uid": "event-assignment-2640497",
+      "title": "Verbos - ER Wordwall",
+      "course": "0403_06200Y_Honors Spanish I-0005_2627",
+      "due": "2026-12-07",
+      "dueTime": "",
+      "type": "homework",
+      "url": "https://bcpss.instructure.com/calendar?include_contexts=course_45092&month=12&year=2026#assignment_2640497",
+      "description": "Toma las [] (https://bcpss.instructure.com/courses/24558/files/5034857/preview) capturas de pantalla de tus [] (https://bcpss.instructure.com/courses/24558/files/5090359/preview) puntajes.\n--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n\nUse this chart to complete all the activities for today in this link: [Verbos - ER] (https://wordwall.net/es/resource/104736531/espa%C3%B1ol/presente-regular-terminaciones-er)\n\n[Verbos presente-1.PNG] (https://bcpss.instructure.com/courses/45092/files/15403236/preview?hidden=1)"
+    },
+    {
+      "uid": "event-assignment-2640499",
+      "title": "Edpuzzle | Spanish 1- Hola Llamigo, (Verbos en el presente)",
+      "course": "0403_06200Y_Honors Spanish I-0005_2627",
+      "due": "2026-12-07",
+      "dueTime": "",
+      "type": "homework",
+      "url": "https://bcpss.instructure.com/calendar?include_contexts=course_45092&month=12&year=2026#assignment_2640499",
+      "description": "Use this chart to complete all the assigned activities for today\n\n[Verbos presente.PNG] (https://bcpss.instructure.com/courses/45092/files/15403253/preview?hidden=1)\n\n[Verbos -ar -er -ir] (https://arche-ele.com/wp-content/uploads/2020/12/3-724x1024.png.webp)\n\n "
     },
     {
       "uid": "event-assignment-2426926",
