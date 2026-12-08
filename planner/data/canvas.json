@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-07T23:49:25.410Z",
+  "fetchedAt": "2026-12-08T11:52:34.066Z",
   "items": [
     {
       "uid": "event-assignment-2574541",
@@ -520,6 +520,16 @@
       "type": "homework",
       "url": "https://bcpss.instructure.com/calendar?include_contexts=course_45092&month=12&year=2026#assignment_2640499",
       "description": "Use this chart to complete all the assigned activities for today\n\n[Verbos presente.PNG] (https://bcpss.instructure.com/courses/45092/files/15403253/preview?hidden=1)\n\n[Verbos -ar -er -ir] (https://arche-ele.com/wp-content/uploads/2020/12/3-724x1024.png.webp)\n\n "
+    },
+    {
+      "uid": "event-assignment-2641228",
+      "title": "Test #4 Reassessment (Congruent Triangles)",
+      "course": "0403_11207Y_Hon Ingenuity Proj Geometry-0001_2627",
+      "due": "2026-12-09",
+      "dueTime": "15:00",
+      "type": "test",
+      "url": "https://bcpss.instructure.com/calendar?include_contexts=course_45716&month=12&year=2026#assignment_2641228",
+      "description": "The reassessment schedule for Test #4 (Congruent Triangles) is on Wednesday, December 9, 2026 during Parrot Time or after school.\n---------------------------------------------------------------------------------------------------------------------------------\n\nTo be eligible, you have to satisfy the following conditions:\n\n1. You took the original assessment on time.\n\n2. You attended at least one Parrot Time before the reassessment date.\n\n3. You did the Reassessment Review and got at least 80%.\n\n4. You signed up for reassessment by filling out the Google Form (see link below).\n\n[Click here to access the Reassessment Sign-up Form] (https://docs.google.com/forms/d/e/1FAIpQLScEqysBcpzT2OMgT4Z90pcnU_NsUzzeKuqRn1Olr1Xn9EB6OA/viewform?usp=header)\n\nIf any condition is not satisfied, your reassessment grade will be invalidated.\n\nThis topic is closed for comments."
     },
     {
       "uid": "event-assignment-2426926",
