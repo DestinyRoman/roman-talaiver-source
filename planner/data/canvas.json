@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-08T11:52:34.066Z",
+  "fetchedAt": "2026-12-09T00:06:10.325Z",
   "items": [
     {
       "uid": "event-assignment-2574541",
@@ -520,6 +520,16 @@
       "type": "homework",
       "url": "https://bcpss.instructure.com/calendar?include_contexts=course_45092&month=12&year=2026#assignment_2640499",
       "description": "Use this chart to complete all the assigned activities for today\n\n[Verbos presente.PNG] (https://bcpss.instructure.com/courses/45092/files/15403253/preview?hidden=1)\n\n[Verbos -ar -er -ir] (https://arche-ele.com/wp-content/uploads/2020/12/3-724x1024.png.webp)\n\n "
+    },
+    {
+      "uid": "event-assignment-2641123",
+      "title": "CW#26 Proving Quadrilaterals are Parallelograms - (Wayground)",
+      "course": "0403_11207Y_Hon Ingenuity Proj Geometry-0001_2627",
+      "due": "2026-12-08",
+      "dueTime": "",
+      "type": "classwork",
+      "url": "https://bcpss.instructure.com/calendar?include_contexts=course_45716&month=12&year=2026#assignment_2641123",
+      "description": ""
     },
     {
       "uid": "event-assignment-2641228",
