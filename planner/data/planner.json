@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-10T11:54:47.774Z",
+  "updatedAt": "2026-12-10T11:59:39.932Z",
   "settings": {
     "accent": "#3b82f6",
     "settingsAt": "2026-10-23T00:00:00.000Z"
@@ -1890,52 +1890,58 @@
       "statusAt": "2026-12-10T11:50:07.383Z"
     },
     {
+      "subtasks": [],
+      "status": "todo",
+      "type": "test",
       "id": "mxhhz6w4qeh4r",
       "title": "Midterms",
       "classId": "mvl45j1x6najw",
-      "type": "test",
       "due": "2026-12-10",
       "dueTime": "",
-      "status": "todo",
       "notes": "",
       "link": "",
-      "subtasks": [],
       "source": "manual",
       "createdAt": "2026-12-10T11:52:27.556Z",
       "statusAt": "2026-12-10T11:52:55.959Z",
       "updatedAt": "2026-12-10T11:52:55.959Z"
     },
     {
+      "subtasks": [],
+      "status": "todo",
+      "type": "formative",
       "id": "mxhhzwkmk6zh4",
       "title": "Spanish Test",
       "classId": "mvl45j1xrzv95",
-      "type": "formative",
       "due": "2026-12-11",
       "dueTime": "",
-      "status": "todo",
       "notes": "",
       "link": "",
-      "subtasks": [],
       "source": "manual",
       "createdAt": "2026-12-10T11:53:00.838Z",
       "statusAt": "2026-12-10T11:53:46.485Z",
       "updatedAt": "2026-12-10T11:53:46.485Z"
     },
     {
+      "subtasks": [
+        {
+          "id": "mxhi8fqnalih3",
+          "text": "Finish Study Guide",
+          "done": false
+        }
+      ],
+      "status": "todo",
+      "type": "test",
       "id": "mxhi1iqc1t2jf",
       "title": "Unit 3 Test",
       "classId": "mvl45j1x6h632",
-      "type": "test",
       "due": "2026-12-11",
       "dueTime": "",
-      "status": "todo",
       "notes": "",
       "link": "",
-      "subtasks": [],
       "source": "manual",
       "createdAt": "2026-12-10T11:54:16.213Z",
       "statusAt": "2026-12-10T11:54:47.774Z",
-      "updatedAt": "2026-12-10T11:54:47.774Z"
+      "updatedAt": "2026-12-10T11:59:39.932Z"
     }
   ]
 }
