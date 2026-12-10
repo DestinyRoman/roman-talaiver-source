@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-08T14:11:31.677Z",
+  "updatedAt": "2026-12-10T11:48:58.772Z",
   "settings": {
     "accent": "#3b82f6",
     "settingsAt": "2026-10-23T00:00:00.000Z"
@@ -510,23 +510,6 @@
     },
     {
       "subtasks": [],
-      "status": "todo",
-      "type": "quiz",
-      "id": "mvzlr3d9u9gvm",
-      "title": "Check Infinite Campus for missing assignments",
-      "classId": "",
-      "due": "2026-11-02",
-      "dueTime": "",
-      "notes": "English & Spanish missing assignments",
-      "link": "",
-      "source": "manual",
-      "createdAt": "2026-11-02T18:38:34.701Z",
-      "statusAt": "2026-11-02T18:38:57.154Z",
-      "updatedAt": "2026-11-09T16:09:04.373Z",
-      "deleted": true
-    },
-    {
-      "subtasks": [],
       "status": "turned_in",
       "type": "homework",
       "id": "mvzlsftl6gd3o",
@@ -683,41 +666,6 @@
       "createdAt": "2026-11-07T14:44:25.028Z",
       "updatedAt": "2026-11-07T14:45:00.055Z",
       "statusAt": "2026-11-07T14:45:00.055Z"
-    },
-    {
-      "subtasks": [],
-      "status": "complete",
-      "type": "homework",
-      "id": "mw6imsjspprxo",
-      "title": "Analyzing Uncle Anoosh's Characterization",
-      "classId": "mvl45j1x8faki",
-      "due": "2026-11-10",
-      "dueTime": "",
-      "notes": "",
-      "link": "",
-      "source": "manual",
-      "createdAt": "2026-11-07T14:45:38.440Z",
-      "statusAt": "2026-11-07T15:11:53.043Z",
-      "updatedAt": "2026-11-09T20:52:41.915Z",
-      "deleted": true
-    },
-    {
-      "subtasks": [],
-      "status": "todo",
-      "type": "classwork",
-      "id": "mw9ga326sypxy",
-      "title": "CW #19",
-      "classId": "mvl45j1x0d9rx",
-      "due": "2026-11-09",
-      "dueTime": "",
-      "notes": "",
-      "link": "",
-      "source": "manual",
-      "createdAt": "2026-11-09T16:03:04.830Z",
-      "statusAt": "2026-11-09T16:03:43.444Z",
-      "updatedAt": "2026-11-09T16:08:43.257Z",
-      "progress": 85,
-      "deleted": true
     },
     {
       "subtasks": [],
@@ -1905,21 +1853,40 @@
       "statusAt": "2026-12-08T12:52:41.601Z"
     },
     {
+      "subtasks": [],
+      "status": "review",
+      "type": "other",
       "id": "mxes1pwp6m0zl",
       "title": "FROM DAD https://chat.google.com/app/home",
       "classId": "",
-      "type": "other",
       "due": "2026-12-08",
       "dueTime": "",
-      "status": "review",
       "notes": "",
       "link": "",
-      "subtasks": [],
       "source": "manual",
       "createdAt": "2026-12-08T14:11:03.145Z",
       "progress": 50,
       "statusAt": "2026-12-08T14:11:31.677Z",
       "updatedAt": "2026-12-08T14:11:31.677Z"
+    },
+    {
+      "id": "mxhhupskfbint",
+      "title": "CW#26 Proving Quadrilaterals are Parallelograms - (Wayground)",
+      "classId": "mvl45j1x0d9rx",
+      "type": "classwork",
+      "due": "2026-12-08",
+      "dueTime": "",
+      "status": "todo",
+      "notes": "",
+      "link": "https://bcpss.instructure.com/calendar?include_contexts=course_45716&month=12&year=2026#assignment_2641123",
+      "subtasks": [],
+      "source": "canvas",
+      "canvasUid": "event-assignment-2641123",
+      "canvasDue": "2026-12-08",
+      "canvasTitle": "CW#26 Proving Quadrilaterals are Parallelograms - (Wayground)",
+      "createdAt": "2026-12-10T11:48:58.772Z",
+      "updatedAt": "2026-12-10T11:48:58.772Z",
+      "statusAt": "2026-12-10T11:48:58.772Z"
     }
   ]
 }
