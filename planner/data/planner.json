@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-10T11:50:13.626Z",
+  "updatedAt": "2026-12-10T11:52:55.960Z",
   "settings": {
     "accent": "#3b82f6",
     "settingsAt": "2026-10-23T00:00:00.000Z"
@@ -1888,6 +1888,22 @@
       "createdAt": "2026-12-10T11:48:58.772Z",
       "updatedAt": "2026-12-10T11:50:07.383Z",
       "statusAt": "2026-12-10T11:50:07.383Z"
+    },
+    {
+      "id": "mxhhz6w4qeh4r",
+      "title": "Midterms",
+      "classId": "mvl45j1x6najw",
+      "type": "test",
+      "due": "2026-12-10",
+      "dueTime": "",
+      "status": "todo",
+      "notes": "",
+      "link": "",
+      "subtasks": [],
+      "source": "manual",
+      "createdAt": "2026-12-10T11:52:27.556Z",
+      "statusAt": "2026-12-10T11:52:55.959Z",
+      "updatedAt": "2026-12-10T11:52:55.959Z"
     }
   ]
 }
