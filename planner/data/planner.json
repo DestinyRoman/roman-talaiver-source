@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-10T11:48:58.772Z",
+  "updatedAt": "2026-12-10T11:50:13.626Z",
   "settings": {
     "accent": "#3b82f6",
     "settingsAt": "2026-10-23T00:00:00.000Z"
@@ -1705,7 +1705,7 @@
     },
     {
       "subtasks": [],
-      "status": "todo",
+      "status": "turned_in",
       "type": "other",
       "id": "mx8zgbcf2ccrx",
       "title": "Penapps Application",
@@ -1716,12 +1716,12 @@
       "link": "",
       "source": "manual",
       "createdAt": "2026-12-04T12:51:44.367Z",
-      "statusAt": "2026-12-04T12:53:13.344Z",
-      "updatedAt": "2026-12-04T12:53:13.344Z"
+      "statusAt": "2026-12-10T11:49:42.209Z",
+      "updatedAt": "2026-12-10T11:49:42.209Z"
     },
     {
       "subtasks": [],
-      "status": "todo",
+      "status": "turned_in",
       "type": "classwork",
       "id": "mx9fq1wwizpup",
       "title": "CW #25-Properties of Parallelograms - (Wayground)",
@@ -1735,12 +1735,12 @@
       "canvasDue": "2026-12-04",
       "canvasTitle": "CW #25-Properties of Parallelograms - (Wayground)",
       "createdAt": "2026-12-04T20:27:12.560Z",
-      "updatedAt": "2026-12-04T20:27:12.560Z",
-      "statusAt": "2026-12-04T20:27:12.560Z"
+      "updatedAt": "2026-12-10T11:49:37.181Z",
+      "statusAt": "2026-12-10T11:49:37.181Z"
     },
     {
       "subtasks": [],
-      "status": "todo",
+      "status": "turned_in",
       "type": "homework",
       "id": "mxep8y699okvh",
       "title": "Utiles Escolares - (Wayground)",
@@ -1754,12 +1754,12 @@
       "canvasDue": "2026-12-07",
       "canvasTitle": "Utiles Escolares - (Wayground)",
       "createdAt": "2026-12-08T12:52:41.601Z",
-      "updatedAt": "2026-12-08T12:52:41.601Z",
-      "statusAt": "2026-12-08T12:52:41.601Z"
+      "updatedAt": "2026-12-10T11:49:51.221Z",
+      "statusAt": "2026-12-10T11:49:51.221Z"
     },
     {
       "subtasks": [],
-      "status": "todo",
+      "status": "turned_in",
       "type": "homework",
       "id": "mxep8y69kquh7",
       "title": "Verbos Presente Indicativo - (Wayground)",
@@ -1773,12 +1773,12 @@
       "canvasDue": "2026-12-07",
       "canvasTitle": "Verbos Presente Indicativo - (Wayground)",
       "createdAt": "2026-12-08T12:52:41.601Z",
-      "updatedAt": "2026-12-08T12:52:41.601Z",
-      "statusAt": "2026-12-08T12:52:41.601Z"
+      "updatedAt": "2026-12-10T11:50:03.158Z",
+      "statusAt": "2026-12-10T11:50:03.158Z"
     },
     {
       "subtasks": [],
-      "status": "todo",
+      "status": "turned_in",
       "type": "homework",
       "id": "mxep8y691ex6x",
       "title": "Verbos - AR Wordwall",
@@ -1792,12 +1792,12 @@
       "canvasDue": "2026-12-07",
       "canvasTitle": "Verbos - AR Wordwall",
       "createdAt": "2026-12-08T12:52:41.601Z",
-      "updatedAt": "2026-12-08T12:52:41.601Z",
-      "statusAt": "2026-12-08T12:52:41.601Z"
+      "updatedAt": "2026-12-10T11:49:55.004Z",
+      "statusAt": "2026-12-10T11:49:55.004Z"
     },
     {
       "subtasks": [],
-      "status": "todo",
+      "status": "turned_in",
       "type": "homework",
       "id": "mxep8y69umjsk",
       "title": "Verbos - ER Wordwall",
@@ -1811,12 +1811,12 @@
       "canvasDue": "2026-12-07",
       "canvasTitle": "Verbos - ER Wordwall",
       "createdAt": "2026-12-08T12:52:41.601Z",
-      "updatedAt": "2026-12-08T12:52:41.601Z",
-      "statusAt": "2026-12-08T12:52:41.601Z"
+      "updatedAt": "2026-12-10T11:49:58.853Z",
+      "statusAt": "2026-12-10T11:49:58.853Z"
     },
     {
       "subtasks": [],
-      "status": "todo",
+      "status": "turned_in",
       "type": "homework",
       "id": "mxep8y69z3o2m",
       "title": "Edpuzzle | Spanish 1- Hola Llamigo, (Verbos en el presente)",
@@ -1830,12 +1830,12 @@
       "canvasDue": "2026-12-07",
       "canvasTitle": "Edpuzzle | Spanish 1- Hola Llamigo, (Verbos en el presente)",
       "createdAt": "2026-12-08T12:52:41.601Z",
-      "updatedAt": "2026-12-08T12:52:41.601Z",
-      "statusAt": "2026-12-08T12:52:41.601Z"
+      "updatedAt": "2026-12-10T11:49:46.987Z",
+      "statusAt": "2026-12-10T11:49:46.987Z"
     },
     {
       "subtasks": [],
-      "status": "todo",
+      "status": "turned_in",
       "type": "test",
       "id": "mxep8y69ebwqa",
       "title": "Test #4 Reassessment (Congruent Triangles)",
@@ -1849,8 +1849,8 @@
       "canvasDue": "2026-12-09",
       "canvasTitle": "Test #4 Reassessment (Congruent Triangles)",
       "createdAt": "2026-12-08T12:52:41.601Z",
-      "updatedAt": "2026-12-08T12:52:41.601Z",
-      "statusAt": "2026-12-08T12:52:41.601Z"
+      "updatedAt": "2026-12-10T11:50:13.626Z",
+      "statusAt": "2026-12-10T11:50:13.626Z"
     },
     {
       "subtasks": [],
@@ -1867,26 +1867,27 @@
       "createdAt": "2026-12-08T14:11:03.145Z",
       "progress": 50,
       "statusAt": "2026-12-08T14:11:31.677Z",
-      "updatedAt": "2026-12-08T14:11:31.677Z"
+      "updatedAt": "2026-12-10T11:49:30.852Z",
+      "deleted": true
     },
     {
+      "subtasks": [],
+      "status": "turned_in",
+      "type": "classwork",
       "id": "mxhhupskfbint",
       "title": "CW#26 Proving Quadrilaterals are Parallelograms - (Wayground)",
       "classId": "mvl45j1x0d9rx",
-      "type": "classwork",
       "due": "2026-12-08",
       "dueTime": "",
-      "status": "todo",
       "notes": "",
       "link": "https://bcpss.instructure.com/calendar?include_contexts=course_45716&month=12&year=2026#assignment_2641123",
-      "subtasks": [],
       "source": "canvas",
       "canvasUid": "event-assignment-2641123",
       "canvasDue": "2026-12-08",
       "canvasTitle": "CW#26 Proving Quadrilaterals are Parallelograms - (Wayground)",
       "createdAt": "2026-12-10T11:48:58.772Z",
-      "updatedAt": "2026-12-10T11:48:58.772Z",
-      "statusAt": "2026-12-10T11:48:58.772Z"
+      "updatedAt": "2026-12-10T11:50:07.383Z",
+      "statusAt": "2026-12-10T11:50:07.383Z"
     }
   ]
 }
