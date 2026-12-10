@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-10T11:53:46.485Z",
+  "updatedAt": "2026-12-10T11:54:47.774Z",
   "settings": {
     "accent": "#3b82f6",
     "settingsAt": "2026-10-23T00:00:00.000Z"
@@ -1920,6 +1920,22 @@
       "createdAt": "2026-12-10T11:53:00.838Z",
       "statusAt": "2026-12-10T11:53:46.485Z",
       "updatedAt": "2026-12-10T11:53:46.485Z"
+    },
+    {
+      "id": "mxhi1iqc1t2jf",
+      "title": "Unit 3 Test",
+      "classId": "mvl45j1x6h632",
+      "type": "test",
+      "due": "2026-12-11",
+      "dueTime": "",
+      "status": "todo",
+      "notes": "",
+      "link": "",
+      "subtasks": [],
+      "source": "manual",
+      "createdAt": "2026-12-10T11:54:16.213Z",
+      "statusAt": "2026-12-10T11:54:47.774Z",
+      "updatedAt": "2026-12-10T11:54:47.774Z"
     }
   ]
 }
