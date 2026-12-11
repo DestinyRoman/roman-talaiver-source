@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-11T13:36:23.922Z",
+  "updatedAt": "2026-12-11T13:36:28.275Z",
   "settings": {
     "accent": "#3b82f6",
     "settingsAt": "2026-10-23T00:00:00.000Z"
@@ -1946,7 +1946,7 @@
       "type": "classwork",
       "due": "2026-12-10",
       "dueTime": "",
-      "status": "todo",
+      "status": "turned_in",
       "notes": "",
       "link": "https://bcpss.instructure.com/calendar?include_contexts=course_45716&month=12&year=2026#assignment_2647168",
       "subtasks": [],
@@ -1955,8 +1955,8 @@
       "canvasDue": "2026-12-10",
       "canvasTitle": "CW#27- Midsegment Theorem - (Wayground)",
       "createdAt": "2026-12-11T13:36:23.922Z",
-      "updatedAt": "2026-12-11T13:36:23.922Z",
-      "statusAt": "2026-12-11T13:36:23.922Z"
+      "updatedAt": "2026-12-11T13:36:28.274Z",
+      "statusAt": "2026-12-11T13:36:28.274Z"
     }
   ]
 }
