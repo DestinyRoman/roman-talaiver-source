@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-11T11:45:05.074Z",
+  "fetchedAt": "2026-12-12T03:22:45.170Z",
   "items": [
     {
       "uid": "event-assignment-2582204",
@@ -490,6 +490,16 @@
       "type": "classwork",
       "url": "https://bcpss.instructure.com/calendar?include_contexts=course_45716&month=12&year=2026#assignment_2647168",
       "description": ""
+    },
+    {
+      "uid": "event-assignment-2648444",
+      "title": "Adjetivos Juguemos DOMINO",
+      "course": "0403_06200Y_Honors Spanish I-0005_2627",
+      "due": "2026-12-11",
+      "dueTime": "",
+      "type": "homework",
+      "url": "https://bcpss.instructure.com/calendar?include_contexts=course_45092&month=12&year=2026#assignment_2648444",
+      "description": "Empareja las fotos con las descripciones."
     },
     {
       "uid": "event-assignment-2426926",
