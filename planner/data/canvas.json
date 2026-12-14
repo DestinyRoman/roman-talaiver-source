@@ -1,46 +1,6 @@
 {
-  "fetchedAt": "2026-12-13T02:00:16.550Z",
+  "fetchedAt": "2026-12-14T01:54:46.071Z",
   "items": [
-    {
-      "uid": "event-assignment-2588425",
-      "title": "11/11 Warm Up Traversing and Processing Lists",
-      "course": "AP Computer Science Principles_SY26-27",
-      "due": "2026-11-12",
-      "dueTime": "",
-      "type": "homework",
-      "url": "https://bcpss.instructure.com/calendar?include_contexts=course_46019&month=11&year=2026#assignment_2588425",
-      "description": "-------------------------------\nTraversing and Processing Lists\n-------------------------------\n\nDirections: Choose the best answer."
-    },
-    {
-      "uid": "event-assignment-2588575",
-      "title": "11/11 Activity One — Buzzy Bee’s Temperature Patrol",
-      "course": "AP Computer Science Principles_SY26-27",
-      "due": "2026-11-12",
-      "dueTime": "",
-      "type": "homework",
-      "url": "https://bcpss.instructure.com/calendar?include_contexts=course_46019&month=11&year=2026#assignment_2588575",
-      "description": "Choose the best answer."
-    },
-    {
-      "uid": "event-assignment-2588596",
-      "title": "11/11 Activity Two Buzzy Bee’s Missing Creature Mission",
-      "course": "AP Computer Science Principles_SY26-27",
-      "due": "2026-11-12",
-      "dueTime": "",
-      "type": "homework",
-      "url": "https://bcpss.instructure.com/calendar?include_contexts=course_46019&month=11&year=2026#assignment_2588596",
-      "description": "Directions: Choose the best answer. \n\nUse this procedure for all four questions:\n\ndef contains_target(values, target):\n    for value in values:\n        if value == target:\n            return True\n    return False"
-    },
-    {
-      "uid": "event-assignment-2588913",
-      "title": "ELE Material Escolar",
-      "course": "0403_06200Y_Honors Spanish I-0005_2627",
-      "due": "2026-11-12",
-      "dueTime": "",
-      "type": "homework",
-      "url": "https://bcpss.instructure.com/calendar?include_contexts=course_45092&month=11&year=2026#assignment_2588913",
-      "description": "Completa los Ejercicios 1, 2, 3, 4, 5 y 10\n\nToma las [] (https://bcpss.instructure.com/courses/24558/files/5034857/preview) capturas de pantalla de tus [] (https://bcpss.instructure.com/courses/24558/files/5090359/preview) puntajes.\n--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n\nUsa los acentos: é, á, í, ó, ú, ñ\n\n[Material Escolar] (https://www.profedeele.es/actividad/material-escolar/)"
-    },
     {
       "uid": "event-assignment-2593666",
       "title": "CW#21-CPCTC - (Wayground)",
