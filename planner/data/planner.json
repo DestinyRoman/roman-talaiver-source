@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-14T21:04:22.697Z",
+  "updatedAt": "2026-12-14T21:05:31.470Z",
   "settings": {
     "accent": "#3b82f6",
     "settingsAt": "2026-10-23T00:00:00.000Z"
@@ -1646,7 +1646,7 @@
     },
     {
       "subtasks": [],
-      "status": "todo",
+      "status": "doing",
       "type": "summative",
       "id": "mx8zg6kpic64w",
       "title": "SUMMATIVE- Fragmentation",
@@ -1660,8 +1660,8 @@
       "canvasDue": "2026-12-17",
       "canvasTitle": "SUMMATIVE- Fragmentation",
       "createdAt": "2026-12-04T12:51:38.185Z",
-      "updatedAt": "2026-12-04T12:51:38.185Z",
-      "statusAt": "2026-12-04T12:51:38.185Z"
+      "updatedAt": "2026-12-14T21:05:23.308Z",
+      "statusAt": "2026-12-14T21:05:23.308Z"
     },
     {
       "subtasks": [],
@@ -1867,19 +1867,19 @@
     },
     {
       "subtasks": [],
-      "status": "todo",
+      "status": "doing",
       "type": "formative",
       "id": "mxhhzwkmk6zh4",
       "title": "Spanish Test",
       "classId": "mvl45j1xrzv95",
-      "due": "2026-12-11",
+      "due": "2026-12-15",
       "dueTime": "",
       "notes": "",
       "link": "",
       "source": "manual",
       "createdAt": "2026-12-10T11:53:00.838Z",
-      "statusAt": "2026-12-10T11:53:46.485Z",
-      "updatedAt": "2026-12-10T11:53:46.485Z"
+      "statusAt": "2026-12-14T21:04:48.568Z",
+      "updatedAt": "2026-12-14T21:04:57.866Z"
     },
     {
       "subtasks": [
@@ -1905,7 +1905,7 @@
     },
     {
       "subtasks": [],
-      "status": "todo",
+      "status": "turned_in",
       "type": "classwork",
       "id": "mxhiadwyzkaxi",
       "title": "12/9 Classwork",
@@ -1916,8 +1916,8 @@
       "link": "",
       "source": "manual",
       "createdAt": "2026-12-10T12:01:09.874Z",
-      "statusAt": "2026-12-10T12:01:47.573Z",
-      "updatedAt": "2026-12-10T12:01:47.573Z"
+      "statusAt": "2026-12-14T21:04:37.135Z",
+      "updatedAt": "2026-12-14T21:04:37.135Z"
     },
     {
       "subtasks": [],
@@ -1952,11 +1952,11 @@
       "source": "manual",
       "createdAt": "2026-12-11T13:36:29.814Z",
       "statusAt": "2026-12-11T13:36:44.909Z",
-      "updatedAt": "2026-12-11T13:36:44.909Z"
+      "updatedAt": "2026-12-14T21:05:31.470Z"
     },
     {
       "subtasks": [],
-      "status": "todo",
+      "status": "turned_in",
       "type": "homework",
       "id": "mxnr8dkumgnh4",
       "title": "Adjetivos Juguemos DOMINO",
@@ -1970,8 +1970,8 @@
       "canvasDue": "2026-12-11",
       "canvasTitle": "Adjetivos Juguemos DOMINO",
       "createdAt": "2026-12-14T20:58:09.726Z",
-      "updatedAt": "2026-12-14T20:58:09.726Z",
-      "statusAt": "2026-12-14T20:58:09.726Z"
+      "updatedAt": "2026-12-14T21:04:43.625Z",
+      "statusAt": "2026-12-14T21:04:43.625Z"
     },
     {
       "id": "mxnrgdd5gm53d",
@@ -1980,7 +1980,7 @@
       "type": "quiz",
       "due": "2026-12-14",
       "dueTime": "09:00",
-      "status": "todo",
+      "status": "turned_in",
       "notes": "",
       "link": "https://bcpss.instructure.com/calendar?include_contexts=course_45716&month=12&year=2026#assignment_2649358",
       "subtasks": [],
@@ -1989,8 +1989,8 @@
       "canvasDue": "2026-12-14",
       "canvasTitle": "Quiz #5 Review  (Lessons 5.1 - 5.3)  - (Wayground)",
       "createdAt": "2026-12-14T21:04:22.697Z",
-      "updatedAt": "2026-12-14T21:04:22.697Z",
-      "statusAt": "2026-12-14T21:04:22.697Z"
+      "updatedAt": "2026-12-14T21:05:09.763Z",
+      "statusAt": "2026-12-14T21:05:09.763Z"
     },
     {
       "id": "mxnrgdd5qjj08",
@@ -1999,7 +1999,7 @@
       "type": "homework",
       "due": "2026-12-15",
       "dueTime": "",
-      "status": "todo",
+      "status": "turned_in",
       "notes": "",
       "link": "https://bcpss.instructure.com/calendar?include_contexts=course_46019&month=12&year=2026#assignment_2649753",
       "subtasks": [],
@@ -2008,8 +2008,8 @@
       "canvasDue": "2026-12-15",
       "canvasTitle": "12/14 Warm Up",
       "createdAt": "2026-12-14T21:04:22.697Z",
-      "updatedAt": "2026-12-14T21:04:22.697Z",
-      "statusAt": "2026-12-14T21:04:22.697Z"
+      "updatedAt": "2026-12-14T21:05:16.756Z",
+      "statusAt": "2026-12-14T21:05:16.756Z"
     }
   ]
 }
