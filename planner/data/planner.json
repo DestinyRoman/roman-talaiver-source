@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-11T13:52:27.400Z",
+  "updatedAt": "2026-12-14T20:58:09.726Z",
   "settings": {
     "accent": "#3b82f6",
     "settingsAt": "2026-10-23T00:00:00.000Z"
@@ -813,26 +813,6 @@
       "createdAt": "2026-11-09T20:51:19.655Z",
       "updatedAt": "2026-11-09T20:51:38.711Z",
       "statusAt": "2026-11-09T20:51:38.711Z"
-    },
-    {
-      "subtasks": [],
-      "status": "todo",
-      "type": "homework",
-      "id": "mw9qkrtzk318s",
-      "title": "Africa Storyline Endpoint Study Guide (P2-Honors Biology-Avery)",
-      "classId": "mvl45j1xzms1h",
-      "due": "2026-11-11",
-      "dueTime": "",
-      "notes": "[Digital Copy of Assignment] (https://docs.google.com/document/d/1OQT51neMpdFJya4bXTitYZA5a6u28Kv8RLs3Iy2eHPM/copy) (you will need to make a copy, complete it, download it as a PDF, and upload it to Canvas--do not share the document with me)\n\nIf you complete the paper copy (suggested you do this), take pictures of your work and attach them to this assignment for credit.\n\nThis assignment is required to be eligible for test retakes.  You need to complete it in full and submit it on time.  Key will post the morning after your study guide is due.  ",
-      "link": "https://bcpss.instructure.com/calendar?include_contexts=course_46327&month=11&year=2026#assignment_2576068",
-      "source": "canvas",
-      "canvasUid": "event-assignment-override-67064",
-      "canvasDue": "2026-11-11",
-      "canvasTitle": "Africa Storyline Endpoint Study Guide (P2-Honors Biology-Avery)",
-      "createdAt": "2026-11-09T20:51:19.655Z",
-      "updatedAt": "2026-11-10T20:48:48.644Z",
-      "statusAt": "2026-11-09T20:51:19.655Z",
-      "deleted": true
     },
     {
       "subtasks": [],
@@ -1940,16 +1920,16 @@
       "updatedAt": "2026-12-10T12:01:47.573Z"
     },
     {
+      "subtasks": [],
+      "status": "turned_in",
+      "type": "classwork",
       "id": "mxj14pki87j5f",
       "title": "CW#27- Midsegment Theorem - (Wayground)",
       "classId": "mvl45j1x0d9rx",
-      "type": "classwork",
       "due": "2026-12-10",
       "dueTime": "",
-      "status": "turned_in",
       "notes": "",
       "link": "https://bcpss.instructure.com/calendar?include_contexts=course_45716&month=12&year=2026#assignment_2647168",
-      "subtasks": [],
       "source": "canvas",
       "canvasUid": "event-assignment-2647168",
       "canvasDue": "2026-12-10",
@@ -1959,20 +1939,39 @@
       "statusAt": "2026-12-11T13:36:28.274Z"
     },
     {
+      "subtasks": [],
+      "status": "todo",
+      "type": "test",
       "id": "mxj14u46x71l4",
       "title": "MIdterms",
       "classId": "mvl45j1x6h632",
-      "type": "test",
       "due": "2026-12-17",
       "dueTime": "",
-      "status": "todo",
       "notes": "",
       "link": "",
-      "subtasks": [],
       "source": "manual",
       "createdAt": "2026-12-11T13:36:29.814Z",
       "statusAt": "2026-12-11T13:36:44.909Z",
       "updatedAt": "2026-12-11T13:36:44.909Z"
+    },
+    {
+      "id": "mxnr8dkumgnh4",
+      "title": "Adjetivos Juguemos DOMINO",
+      "classId": "mvl45j1xrzv95",
+      "type": "homework",
+      "due": "2026-12-11",
+      "dueTime": "",
+      "status": "todo",
+      "notes": "Empareja las fotos con las descripciones.",
+      "link": "https://bcpss.instructure.com/calendar?include_contexts=course_45092&month=12&year=2026#assignment_2648444",
+      "subtasks": [],
+      "source": "canvas",
+      "canvasUid": "event-assignment-2648444",
+      "canvasDue": "2026-12-11",
+      "canvasTitle": "Adjetivos Juguemos DOMINO",
+      "createdAt": "2026-12-14T20:58:09.726Z",
+      "updatedAt": "2026-12-14T20:58:09.726Z",
+      "statusAt": "2026-12-14T20:58:09.726Z"
     }
   ]
 }
