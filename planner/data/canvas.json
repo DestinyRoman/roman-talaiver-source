@@ -1,16 +1,6 @@
 {
-  "fetchedAt": "2026-12-16T04:45:08.363Z",
+  "fetchedAt": "2026-12-16T19:55:29.735Z",
   "items": [
-    {
-      "uid": "event-assignment-2589585",
-      "title": "Literature Circle Roles Ch. 13-16",
-      "course": "0403_08105Y_Honors English I-0003_2627",
-      "due": "2026-11-16",
-      "dueTime": "08:00",
-      "type": "homework",
-      "url": "https://bcpss.instructure.com/calendar?include_contexts=course_45304&month=11&year=2026#assignment_2589585",
-      "description": "1. Read chapters 13-16 (\"The Key\"- \"The Passport,\" pg. 94-125)\n\n2. Complete your assigned role on your graphic organizer. Write legibly.\n\n "
-    },
     {
       "uid": "event-assignment-2596890",
       "title": "Quiz #4 Review -Lessons4.1-4.3 - (Wayground)",
@@ -399,6 +389,16 @@
       "dueTime": "",
       "type": "homework",
       "url": "https://bcpss.instructure.com/calendar?include_contexts=course_45092&month=12&year=2026#assignment_2651664",
+      "description": ""
+    },
+    {
+      "uid": "event-assignment-2652297",
+      "title": "CW #28-Special Parallelograms - (Wayground)",
+      "course": "0403_11207Y_Hon Ingenuity Proj Geometry-0001_2627",
+      "due": "2026-12-16",
+      "dueTime": "",
+      "type": "classwork",
+      "url": "https://bcpss.instructure.com/calendar?include_contexts=course_45716&month=12&year=2026#assignment_2652297",
       "description": ""
     },
     {
