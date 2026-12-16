@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-14T20:58:25.008Z",
+  "fetchedAt": "2026-12-16T04:45:08.363Z",
   "items": [
     {
       "uid": "event-assignment-2589585",
@@ -389,6 +389,16 @@
       "dueTime": "",
       "type": "homework",
       "url": "https://bcpss.instructure.com/calendar?include_contexts=course_46019&month=12&year=2026#assignment_2649753",
+      "description": ""
+    },
+    {
+      "uid": "event-assignment-2651664",
+      "title": "Examen Unidad 2",
+      "course": "0403_06200Y_Honors Spanish I-0005_2627",
+      "due": "2026-12-15",
+      "dueTime": "",
+      "type": "homework",
+      "url": "https://bcpss.instructure.com/calendar?include_contexts=course_45092&month=12&year=2026#assignment_2651664",
       "description": ""
     },
     {
