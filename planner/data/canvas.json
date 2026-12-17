@@ -1,16 +1,6 @@
 {
-  "fetchedAt": "2026-12-16T19:55:29.735Z",
+  "fetchedAt": "2026-12-17T16:34:55.998Z",
   "items": [
-    {
-      "uid": "event-assignment-2596890",
-      "title": "Quiz #4 Review -Lessons4.1-4.3 - (Wayground)",
-      "course": "0403_11207Y_Hon Ingenuity Proj Geometry-0001_2627",
-      "due": "2026-11-17",
-      "dueTime": "09:00",
-      "type": "quiz",
-      "url": "https://bcpss.instructure.com/calendar?include_contexts=course_45716&month=11&year=2026#assignment_2596890",
-      "description": ""
-    },
     {
       "uid": "event-assignment-override-68885",
       "title": "Planning Document (P2-Honors Biology-Avery)",
@@ -410,6 +400,16 @@
       "type": "summative",
       "url": "https://bcpss.instructure.com/calendar?include_contexts=course_45304&month=12&year=2026#assignment_2426926",
       "description": " \n\n[Rationale: Good Example] (https://docs.google.com/document/d/1PeztHyVom81SleK-teEctg9kEisTDaeiZE2z3V46DGY/edit?usp=sharing)\n\n[Rationale: Not-so-good Example] (https://docs.google.com/document/d/1iXZVs40lpBSP8AyNAAkQc_boEiKCA6rgISNCxAltf30/edit?usp=sharing)\n\n[Art Rubric] (https://drive.google.com/file/d/1HIcijFJ9uoOqtgC8Yjh7wioPgSr92jgi/view?usp=sharing)"
+    },
+    {
+      "uid": "event-assignment-2653664",
+      "title": "Un sueter feo de navidad",
+      "course": "0403_06200Y_Honors Spanish I-0005_2627",
+      "due": "2026-12-17",
+      "dueTime": "",
+      "type": "homework",
+      "url": "https://bcpss.instructure.com/calendar?include_contexts=course_45092&month=12&year=2026#assignment_2653664",
+      "description": "Christmas in Latin America – Research Assignment for an UGLY Sweater\n\nObjective\n\nUse Google to research how Christmas (la Navidad) is celebrated in the Latin American country you chose at the beginning of the year.\n\n* Open Google and search using your country's name along with specific keywords (for example: \"Christmas traditions in [Country]\", \"traditional Christmas food in [Country]\", or \"December holidays in [Country]\").\n\n* Use reliable sources such as cultural websites, travel guides, encyclopedias, or news articles—avoid relying only on quick search snippets or unverified blogs.\n\n* Answer all 8 questions below in your own words IN ENGLISH using complete sentences. Be sure to include specific details and local Spanish terms where appropriate.\n\nResearch Questions\n\n* Traditions: What are two Christmas traditions in this country?\n\n* Food & Drink: Name two traditional Christmas foods and one traditional drink.\n\n* Music & Dance: What music, dances, or songs are part of the celebration?\n"
     }
   ]
 }
