@@ -1,56 +1,6 @@
 {
-  "fetchedAt": "2026-12-17T16:34:55.998Z",
+  "fetchedAt": "2026-12-18T06:35:46.055Z",
   "items": [
-    {
-      "uid": "event-assignment-override-68885",
-      "title": "Planning Document (P2-Honors Biology-Avery)",
-      "course": "0403_13102Y_Honors Biology-0012_2627",
-      "due": "2026-11-17",
-      "dueTime": "",
-      "type": "homework",
-      "url": "https://bcpss.instructure.com/calendar?include_contexts=course_46327&month=11&year=2026#assignment_2596407",
-      "description": "You will complete this assignment in class.  You will take your device with you to 3 stations of interest to help you choose a science fair research project idea.  This assignment will be submitted by the end of the day.  \n\n \n\nOnly use this [link] (https://docs.google.com/document/d/1xSWZeCrD-YAN43aYaiMAGlaaw_ei7RYKSIaBgQ7TDh0/copy) if you cannot open the assignment on Canvas.  "
-    },
-    {
-      "uid": "event-assignment-override-69293",
-      "title": "11/17 Warm Up (3A-APCSP)",
-      "course": "AP Computer Science Principles_SY26-27",
-      "due": "2026-11-17",
-      "dueTime": "",
-      "type": "homework",
-      "url": "https://bcpss.instructure.com/calendar?include_contexts=course_46019&month=11&year=2026#assignment_2597772",
-      "description": "Please choose the best answer."
-    },
-    {
-      "uid": "event-assignment-override-69343",
-      "title": "11/17 Activity One Knowledge Check (3A-APCSP)",
-      "course": "AP Computer Science Principles_SY26-27",
-      "due": "2026-11-17",
-      "dueTime": "",
-      "type": "homework",
-      "url": "https://bcpss.instructure.com/calendar?include_contexts=course_46019&month=11&year=2026#assignment_2597876",
-      "description": "Please choose the best answer:"
-    },
-    {
-      "uid": "event-assignment-override-69361",
-      "title": "11/17 Activity Two Knowledge Check (3A-APCSP)",
-      "course": "AP Computer Science Principles_SY26-27",
-      "due": "2026-11-17",
-      "dueTime": "",
-      "type": "homework",
-      "url": "https://bcpss.instructure.com/calendar?include_contexts=course_46019&month=11&year=2026#assignment_2597899",
-      "description": "Please select the best answer:"
-    },
-    {
-      "uid": "event-assignment-override-69369",
-      "title": "11/17 Closure (3A-APCSP)",
-      "course": "AP Computer Science Principles_SY26-27",
-      "due": "2026-11-17",
-      "dueTime": "",
-      "type": "homework",
-      "url": "https://bcpss.instructure.com/calendar?include_contexts=course_46019&month=11&year=2026#assignment_2597917",
-      "description": ""
-    },
     {
       "uid": "event-assignment-2598847",
       "title": "CW#22-AAS and HL Theorems - (Wayground)",
