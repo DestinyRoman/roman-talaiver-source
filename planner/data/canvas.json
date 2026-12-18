@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-18T06:35:46.055Z",
+  "fetchedAt": "2026-12-18T16:14:52.825Z",
   "items": [
     {
       "uid": "event-assignment-2598847",
@@ -360,6 +360,66 @@
       "type": "homework",
       "url": "https://bcpss.instructure.com/calendar?include_contexts=course_45092&month=12&year=2026#assignment_2653664",
       "description": "Christmas in Latin America – Research Assignment for an UGLY Sweater\n\nObjective\n\nUse Google to research how Christmas (la Navidad) is celebrated in the Latin American country you chose at the beginning of the year.\n\n* Open Google and search using your country's name along with specific keywords (for example: \"Christmas traditions in [Country]\", \"traditional Christmas food in [Country]\", or \"December holidays in [Country]\").\n\n* Use reliable sources such as cultural websites, travel guides, encyclopedias, or news articles—avoid relying only on quick search snippets or unverified blogs.\n\n* Answer all 8 questions below in your own words IN ENGLISH using complete sentences. Be sure to include specific details and local Spanish terms where appropriate.\n\nResearch Questions\n\n* Traditions: What are two Christmas traditions in this country?\n\n* Food & Drink: Name two traditional Christmas foods and one traditional drink.\n\n* Music & Dance: What music, dances, or songs are part of the celebration?\n"
+    },
+    {
+      "uid": "event-assignment-2654113",
+      "title": "CW #29 - Properties of Trapezoids - (Wayground)",
+      "course": "0403_11207Y_Hon Ingenuity Proj Geometry-0001_2627",
+      "due": "2026-12-18",
+      "dueTime": "",
+      "type": "classwork",
+      "url": "https://bcpss.instructure.com/calendar?include_contexts=course_45716&month=12&year=2026#assignment_2654113",
+      "description": ""
+    },
+    {
+      "uid": "event-assignment-2654448",
+      "title": "12/18 Closure",
+      "course": "AP Computer Science Principles_SY26-27",
+      "due": "2026-12-18",
+      "dueTime": "",
+      "type": "homework",
+      "url": "https://bcpss.instructure.com/calendar?include_contexts=course_46019&month=12&year=2026#assignment_2654448",
+      "description": ""
+    },
+    {
+      "uid": "event-assignment-override-76272",
+      "title": "Homeostasis Storyline Quiz 1 (P2-Honors Biology-Avery)",
+      "course": "0403_13102Y_Honors Biology-0012_2627",
+      "due": "2026-12-18",
+      "dueTime": "11:00",
+      "type": "quiz",
+      "url": "https://bcpss.instructure.com/calendar?include_contexts=course_46327&month=12&year=2026#assignment_2647714",
+      "description": ""
+    },
+    {
+      "uid": "event-assignment-2654417",
+      "title": "12/18 Warm Up",
+      "course": "AP Computer Science Principles_SY26-27",
+      "due": "2026-12-21",
+      "dueTime": "",
+      "type": "homework",
+      "url": "https://bcpss.instructure.com/calendar?include_contexts=course_46019&month=12&year=2026#assignment_2654417",
+      "description": ""
+    },
+    {
+      "uid": "event-assignment-2654437",
+      "title": "12/18 Knowledge Check",
+      "course": "AP Computer Science Principles_SY26-27",
+      "due": "2026-12-21",
+      "dueTime": "",
+      "type": "homework",
+      "url": "https://bcpss.instructure.com/calendar?include_contexts=course_46019&month=12&year=2026#assignment_2654437",
+      "description": ""
+    },
+    {
+      "uid": "event-assignment-2654452",
+      "title": "12/18 AP Style Questions",
+      "course": "AP Computer Science Principles_SY26-27",
+      "due": "2026-12-21",
+      "dueTime": "",
+      "type": "homework",
+      "url": "https://bcpss.instructure.com/calendar?include_contexts=course_46019&month=12&year=2026#assignment_2654452",
+      "description": ""
     }
   ]
 }
