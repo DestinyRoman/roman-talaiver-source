@@ -1,26 +1,6 @@
 {
-  "fetchedAt": "2026-12-19T15:28:21.532Z",
+  "fetchedAt": "2026-12-20T06:19:37.604Z",
   "items": [
-    {
-      "uid": "event-assignment-2598847",
-      "title": "CW#22-AAS and HL Theorems - (Wayground)",
-      "course": "0403_11207Y_Hon Ingenuity Proj Geometry-0001_2627",
-      "due": "2026-11-19",
-      "dueTime": "",
-      "type": "classwork",
-      "url": "https://bcpss.instructure.com/calendar?include_contexts=course_45716&month=11&year=2026#assignment_2598847",
-      "description": ""
-    },
-    {
-      "uid": "event-assignment-2599656",
-      "title": "11/19 Activity Two Knowledge Check",
-      "course": "AP Computer Science Principles_SY26-27",
-      "due": "2026-11-19",
-      "dueTime": "",
-      "type": "homework",
-      "url": "https://bcpss.instructure.com/calendar?include_contexts=course_46019&month=11&year=2026#assignment_2599656",
-      "description": ""
-    },
     {
       "uid": "event-assignment-2599254",
       "title": "HW 11/18: Read",
