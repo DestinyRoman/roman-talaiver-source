@@ -1,16 +1,6 @@
 {
-  "fetchedAt": "2026-12-20T06:19:37.604Z",
+  "fetchedAt": "2026-12-20T15:41:35.540Z",
   "items": [
-    {
-      "uid": "event-assignment-2599254",
-      "title": "HW 11/18: Read",
-      "course": "0403_08105Y_Honors English I-0003_2627",
-      "due": "2026-11-20",
-      "dueTime": "08:00",
-      "type": "reading",
-      "url": "https://bcpss.instructure.com/calendar?include_contexts=course_45304&month=11&year=2026#assignment_2599254",
-      "description": "Read chapters 17-19 (pages 126-end of book).  "
-    },
     {
       "uid": "event-assignment-2599563",
       "title": "11/19 Warm Up",
