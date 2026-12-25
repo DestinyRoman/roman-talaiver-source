@@ -1,46 +1,6 @@
 {
-  "fetchedAt": "2026-12-24T23:27:44.743Z",
+  "fetchedAt": "2026-12-25T07:40:01.038Z",
   "items": [
-    {
-      "uid": "event-assignment-2603370",
-      "title": "11/23 Warm up",
-      "course": "AP Computer Science Principles_SY26-27",
-      "due": "2026-11-24",
-      "dueTime": "",
-      "type": "homework",
-      "url": "https://bcpss.instructure.com/calendar?include_contexts=course_46019&month=11&year=2026#assignment_2603370",
-      "description": "Work independently. Choose one answer for each question. Be ready to explain one choice.\n\n "
-    },
-    {
-      "uid": "event-assignment-2603448",
-      "title": "11/23 Knowledge Check",
-      "course": "AP Computer Science Principles_SY26-27",
-      "due": "2026-11-24",
-      "dueTime": "",
-      "type": "homework",
-      "url": "https://bcpss.instructure.com/calendar?include_contexts=course_46019&month=11&year=2026#assignment_2603448",
-      "description": ""
-    },
-    {
-      "uid": "event-assignment-2603509",
-      "title": "11/23 Closure",
-      "course": "AP Computer Science Principles_SY26-27",
-      "due": "2026-11-24",
-      "dueTime": "",
-      "type": "homework",
-      "url": "https://bcpss.instructure.com/calendar?include_contexts=course_46019&month=11&year=2026#assignment_2603509",
-      "description": ""
-    },
-    {
-      "uid": "event-assignment-2604767",
-      "title": "Accion de Gracias",
-      "course": "0403_06200Y_Honors Spanish I-0005_2627",
-      "due": "2026-11-24",
-      "dueTime": "",
-      "type": "homework",
-      "url": "https://bcpss.instructure.com/calendar?include_contexts=course_45092&month=11&year=2026#assignment_2604767",
-      "description": "Completa la actividad de [Accion de Gracias] (https://wordwall.net/resource/38070739/acci%C3%B3n-de-gracias)"
-    },
     {
       "uid": "event-assignment-2604913",
       "title": "CW #24-Medians, Altitudes,Bisectors of Triangles - (Wayground)",
