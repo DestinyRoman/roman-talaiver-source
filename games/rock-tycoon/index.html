@@ -3,112 +3,311 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mining Tycoon - Hyper Realistic Edition</title>
+    <title>Deep Rock Tycoon</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Inter:wght@400;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+        :root {
+            --bg-deep: #020617;
+            --surface: rgba(15, 23, 42, 0.82);
+            --border-subtle: #1e293b;
+            --border-mid: #334155;
+        }
 
         body {
-            font-family: 'Inter', sans-serif;
-            background-color: #020617;
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            background: #0a0c12;
             color: #f8fafc;
             display: flex;
             justify-content: center;
             align-items: center;
             min-height: 100vh;
             margin: 0;
-            padding: 20px;
+            padding: 16px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Liquid domain-warped navy-blue swirl background */
+        .swirl-fallback {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background:
+                radial-gradient(ellipse 78% 62% at 18% 22%, rgba(29, 78, 216, 0.42), transparent 64%),
+                radial-gradient(ellipse 72% 58% at 82% 30%, rgba(14, 165, 233, 0.34), transparent 66%),
+                radial-gradient(ellipse 68% 54% at 50% 82%, rgba(30, 58, 138, 0.48), transparent 68%),
+                linear-gradient(160deg, #030917 0%, #091736 52%, #030917 100%);
+            animation: swirlFallbackShift 20s ease-in-out infinite alternate;
+        }
+
+        @keyframes swirlFallbackShift {
+            0% { filter: brightness(0.95) saturate(1.05); }
+            100% { filter: brightness(1.12) saturate(1.22); }
+        }
+
+        .swirl-bg {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+            pointer-events: none;
+            display: block;
+            background: transparent;
+            border: none;
+            border-radius: 0;
+            box-shadow: none;
+            opacity: 1;
+        }
+
+        .swirl-veil {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background: radial-gradient(circle at 50% 45%, rgba(3, 9, 23, 0) 0%, rgba(3, 9, 23, 0.28) 100%);
         }
 
         .game-container {
-            background: linear-gradient(145deg, #0f172a, #020617);
+            position: relative;
+            z-index: 1;
+            background: linear-gradient(155deg, rgba(8, 20, 44, 0.58), rgba(3, 9, 23, 0.72));
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
             border-radius: 24px;
-            padding: 24px;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+            padding: 22px;
+            box-shadow: 0 30px 70px -18px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(125, 211, 252, 0.14);
             width: 100%;
-            max-width: 1200px;
-            border: 1px solid #1e293b;
+            max-width: 1220px;
+            border: 1px solid rgba(56, 189, 248, 0.22);
+            animation: panelEnter 0.55s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         .header-font { font-family: 'Cinzel', serif; }
+        .mono-font { font-family: 'JetBrains Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; }
 
         .stat-card {
-            background: rgba(15, 23, 42, 0.8);
+            background: rgba(15, 23, 42, 0.78);
             backdrop-filter: blur(12px);
-            border: 1px solid #334155;
+            border: 1px solid #263348;
             border-radius: 12px;
-            padding: 10px;
+            padding: 10px 12px;
             text-align: center;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            transition: border-color 0.25s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .stat-card:hover {
+            border-color: #3b4d68;
+            transform: translateY(-1px);
         }
 
-        canvas {
+        .stat-bump {
+            animation: statPop 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        #gameCanvas {
             background-color: #0c0a09;
             border-radius: 16px 16px 0 0;
             border: 2px solid #1e293b;
             border-bottom: none;
             cursor: crosshair;
-            box-shadow: inset 0 0 100px rgba(0,0,0,1);
+            box-shadow: inset 0 0 110px rgba(0, 0, 0, 0.95);
             touch-action: none;
+            display: block;
+        }
+
+        .canvas-shake {
+            animation: shakeFrame 0.28s cubic-bezier(0.36, 0.07, 0.19, 0.97);
         }
 
         .health-bar-container {
             width: 100%;
-            height: 12px;
-            background: #1e1b4b;
+            min-height: 20px;
+            background: #0f172a;
             border: 2px solid #1e293b;
+            border-bottom: 1px solid #1e293b;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            align-items: stretch;
+        }
+
+        .heat-bar-container {
+            width: 100%;
+            min-height: 16px;
+            background: #0b1120;
+            border: 2px solid #1e293b;
+            border-top: none;
             border-radius: 0 0 16px 16px;
             overflow: hidden;
             position: relative;
+            display: flex;
+            align-items: stretch;
         }
 
-        #healthFill {
+        .hp-segment {
+            position: relative;
+            flex: 1;
+            height: 20px;
+            background: #1a1025;
+            overflow: hidden;
+        }
+
+        .heat-segment {
+            position: relative;
+            flex: 1;
+            height: 15px;
+            background: #111827;
+            overflow: hidden;
+        }
+
+        .hp-segment + .hp-segment,
+        .heat-segment + .heat-segment {
+            border-left: 2px solid #0f172a;
+        }
+
+        #healthFillP1 {
             height: 100%;
             width: 100%;
-            background: linear-gradient(90deg, #ef4444, #f87171);
-            transition: width 0.3s ease;
-            box-shadow: 0 0 15px rgba(239, 68, 68, 0.5);
+            background: linear-gradient(90deg, #0284c7, #38bdf8);
+            transition: width 0.28s cubic-bezier(0.16, 1, 0.3, 1), background 0.25s ease;
+            box-shadow: 0 0 14px rgba(56, 189, 248, 0.45);
+        }
+
+        #healthFillP2 {
+            height: 100%;
+            width: 100%;
+            background: linear-gradient(90deg, #d97706, #fbbf24);
+            transition: width 0.28s cubic-bezier(0.16, 1, 0.3, 1), background 0.25s ease;
+            box-shadow: 0 0 14px rgba(251, 191, 36, 0.45);
+        }
+
+        #heatFillP1,
+        #heatFillP2 {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #10b981, #f59e0b);
+            transition: width 0.08s linear, background 0.18s ease;
+        }
+
+        .heat-overheated {
+            background: linear-gradient(90deg, #dc2626, #f87171) !important;
+            animation: overheatPulse 0.4s ease-in-out infinite alternate;
+        }
+
+        @keyframes overheatPulse {
+            from { opacity: 0.75; }
+            to { opacity: 1; }
         }
 
         .control-panel {
-            background: rgba(2, 6, 23, 0.8);
+            background: rgba(2, 6, 23, 0.85);
             border-radius: 16px;
-            padding: 20px;
+            padding: 16px;
             border: 1px solid #1e293b;
-            max-height: 600px;
+            max-height: 622px;
             overflow-y: auto;
         }
 
         .btn-fancy {
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.25s ease, opacity 0.2s ease;
             position: relative;
             overflow: hidden;
         }
         .btn-fancy::after {
             content: '';
             position: absolute;
-            top: 0; left: -100%;
+            top: 0; left: -120%;
             width: 100%; height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
-            transition: 0.5s;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.13), transparent);
+            transition: left 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+            pointer-events: none;
         }
-        .btn-fancy:hover::after { left: 100%; }
-        .btn-fancy:active { transform: scale(0.97); }
-        .btn-fancy:disabled { opacity: 0.5; cursor: not-allowed; }
+        .btn-fancy:hover:not(:disabled)::after { left: 120%; }
+        .btn-fancy:hover:not(:disabled) { transform: translateY(-1px); }
+        .btn-fancy:active:not(:disabled) { transform: scale(0.975); }
+        .btn-fancy:disabled { opacity: 0.48; cursor: not-allowed; }
+
+        .btn-exchange {
+            flex-shrink: 0;
+            width: 100%;
+            min-height: 64px;
+            padding: 12px 16px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            background: linear-gradient(135deg, #047857, #059669);
+            border: 1px solid rgba(52, 211, 153, 0.45);
+            box-shadow: 0 10px 24px -10px rgba(16, 185, 129, 0.55);
+            text-align: left;
+        }
+        .btn-exchange.has-ore {
+            animation: exchangePulse 2.1s ease-in-out infinite;
+        }
+        .btn-exchange:hover:not(:disabled) {
+            background: linear-gradient(135deg, #059669, #10b981);
+            box-shadow: 0 14px 28px -10px rgba(16, 185, 129, 0.72);
+        }
+
+        .upgrade-card {
+            flex-shrink: 0;
+        }
+        .upgrade-card.affordable {
+            border-color: rgba(250, 204, 21, 0.38);
+            box-shadow: 0 0 0 1px rgba(250, 204, 21, 0.12);
+        }
+
+        .kbd {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 28px;
+            height: 26px;
+            padding: 0 7px;
+            border-radius: 6px;
+            font-family: 'JetBrains Mono', ui-monospace, monospace;
+            font-size: 11px;
+            font-weight: 700;
+            background: linear-gradient(180deg, #1e293b, #0f172a);
+            border: 1px solid #475569;
+            border-bottom-width: 2px;
+            color: #e2e8f0;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+            white-space: nowrap;
+        }
+        .kbd-p1 { border-color: rgba(56, 189, 248, 0.6); color: #7dd3fc; }
+        .kbd-p2 { border-color: rgba(251, 191, 36, 0.6); color: #fde68a; }
+
+        .menu-step {
+            animation: stepFadeSlide 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .stagger-1 { animation: stepFadeSlide 0.36s cubic-bezier(0.16, 1, 0.3, 1) 0.03s both; }
+        .stagger-2 { animation: stepFadeSlide 0.36s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both; }
+        .stagger-3 { animation: stepFadeSlide 0.36s cubic-bezier(0.16, 1, 0.3, 1) 0.13s both; }
+        .stagger-4 { animation: stepFadeSlide 0.36s cubic-bezier(0.16, 1, 0.3, 1) 0.18s both; }
 
         .message-toast {
             position: fixed;
             top: 20px;
             left: 50%;
-            transform: translateX(-50%) translateY(-150%);
-            padding: 16px 32px;
-            background: rgba(2, 6, 23, 0.95);
-            border: 1px solid #fbbf24;
-            border-radius: 99px;
+            transform: translateX(-50%) translateY(-160%);
+            padding: 13px 24px;
+            background: rgba(2, 6, 23, 0.94);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(251, 191, 36, 0.7);
+            border-radius: 14px;
             color: white;
             z-index: 400;
-            transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+            font-size: 13px;
+            font-weight: 600;
+            transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+            box-shadow: 0 20px 44px rgba(0, 0, 0, 0.65);
+            text-align: center;
         }
         .message-toast.show { transform: translateX(-50%) translateY(0); }
 
@@ -118,34 +317,30 @@
             transform: translate(-50%, -50%);
             color: #fca5a5;
             font-family: 'Cinzel', serif;
-            font-size: 4rem;
-            letter-spacing: 0.5rem;
-            text-shadow: 0 0 30px #ef4444;
+            font-size: clamp(2rem, 5vw, 3.6rem);
+            letter-spacing: 0.45rem;
+            text-shadow: 0 0 32px #ef4444;
             z-index: 100;
             pointer-events: none;
             display: none;
-            animation: glitch 0.2s infinite;
-        }
-
-        @keyframes glitch {
-            0% { transform: translate(-50%, -50%) skew(0deg); }
-            20% { transform: translate(-52%, -48%) skew(2deg); opacity: 0.8; }
-            40% { transform: translate(-48%, -52%) skew(-2deg); }
-            100% { transform: translate(-50%, -50%) skew(0deg); }
+            animation: glitch 0.22s infinite;
+            text-align: center;
         }
 
         .boss-ui {
             position: absolute;
-            top: 20px;
+            top: 16px;
             left: 50%;
             transform: translateX(-50%);
-            width: 60%;
-            background: rgba(0,0,0,0.8);
+            width: 66%;
+            background: rgba(15, 10, 12, 0.88);
+            backdrop-filter: blur(8px);
             border: 1px solid #ef4444;
-            padding: 12px;
+            padding: 10px 14px;
             display: none;
             z-index: 60;
-            border-radius: 4px;
+            border-radius: 10px;
+            animation: stepFadeSlide 0.35s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         select {
@@ -153,199 +348,427 @@
             color: #f8fafc;
             border: 1px solid #334155;
             border-radius: 8px;
-            padding: 4px 8px;
+            padding: 4px 10px;
             cursor: pointer;
             outline: none;
             font-size: 12px;
-            font-weight: bold;
+            font-weight: 600;
+            transition: border-color 0.2s ease;
+        }
+        select:hover { border-color: #64748b; }
+
+        .modal-card {
+            animation: modalPop 0.28s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        select:hover { border-color: #475569; }
+        @keyframes panelEnter {
+            from { opacity: 0; transform: translateY(14px) scale(0.99); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        @keyframes stepFadeSlide {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes modalPop {
+            from { opacity: 0; transform: scale(0.94) translateY(10px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        @keyframes statPop {
+            0% { transform: scale(1); }
+            40% { transform: scale(1.16); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes exchangePulse {
+            0%, 100% { box-shadow: 0 10px 24px -10px rgba(16, 185, 129, 0.5), 0 0 0 0 rgba(16, 185, 129, 0.28); }
+            50% { box-shadow: 0 14px 30px -8px rgba(16, 185, 129, 0.8), 0 0 0 6px rgba(16, 185, 129, 0); }
+        }
+
+        @keyframes shakeFrame {
+            10%, 90% { transform: translate3d(-2px, 0, 0); }
+            20%, 80% { transform: translate3d(3px, 1px, 0); }
+            30%, 50%, 70% { transform: translate3d(-4px, -1px, 0); }
+            40%, 60% { transform: translate3d(4px, 0, 0); }
+        }
+
+        @keyframes glitch {
+            0% { transform: translate(-50%, -50%) skew(0deg); }
+            25% { transform: translate(-51%, -49%) skew(2deg); opacity: 0.85; }
+            50% { transform: translate(-49%, -51%) skew(-2deg); }
+            100% { transform: translate(-50%, -50%) skew(0deg); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
 
         ::-webkit-scrollbar { width: 6px; }
         ::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; }
     </style>
 </head>
 <body>
+    <div class="swirl-fallback" aria-hidden="true"></div>
+    <canvas id="swirlBg" class="swirl-bg" aria-hidden="true"></canvas>
+    <div class="swirl-veil" aria-hidden="true"></div>
     <div class="game-container">
-        <div class="flex flex-col md:flex-row justify-between items-center mb-6 gap-4">
-            <div class="flex flex-col gap-1">
-                <h1 class="header-font text-3xl text-slate-300 tracking-[0.3em]">DEEP ROCK TYCOON</h1>
-                <div id="modeSelectorContainer" class="hidden flex items-center gap-2">
-                    <span class="text-[10px] text-slate-500 font-bold uppercase tracking-widest">Protocol:</span>
-                    <select id="protocolSwitcher" onchange="switchProtocol(this.value)">
-                        <option value="easy">Easy (Casual)</option>
-                        <option value="normal">Normal (Checkpoints)</option>
-                        <option value="hardcore">Hardcore (Permadeath)</option>
-                        <option value="peaceful">Peaceful (No Enemies)</option>
-                    </select>
+        <!-- Header Bar -->
+        <div class="flex flex-col md:flex-row justify-between items-center mb-5 gap-4">
+            <div class="flex flex-col items-center md:items-start gap-1.5">
+                <div class="flex items-center gap-3">
+                    <a href="/" class="text-xs font-semibold text-slate-400 hover:text-sky-400 transition-colors whitespace-nowrap">← Home</a>
+                    <h1 class="header-font text-2xl sm:text-3xl text-slate-200 tracking-[0.22em]">DEEP ROCK TYCOON</h1>
+                </div>
+                <div id="modeSelectorContainer" class="hidden flex flex-wrap items-center justify-center md:justify-start gap-3">
+                    <div class="flex items-center gap-2">
+                        <span class="text-[11px] text-slate-500 font-semibold">Protocol:</span>
+                        <select id="protocolSwitcher" onchange="switchProtocol(this.value)">
+                            <option value="easy">Easy (Casual)</option>
+                            <option value="normal">Normal (Checkpoints)</option>
+                            <option value="hardcore">Hardcore (Permadeath)</option>
+                            <option value="peaceful">Peaceful (No Enemies)</option>
+                        </select>
+                    </div>
+                    <span class="text-slate-700" aria-hidden="true">·</span>
+                    <span id="activePlayersLabel" class="text-xs font-semibold text-sky-400 mono-font">1P SOLO</span>
                 </div>
             </div>
-            <div class="flex gap-4 items-center">
-                <div class="stat-card px-6 py-2">
-                    <span class="text-xs text-slate-500 font-bold uppercase tracking-widest">Depth Level</span>
-                    <p id="difficultyLevel" class="text-xl font-bold text-blue-400">1</p>
+            <div class="flex flex-wrap justify-center gap-3 items-center">
+                <div class="stat-card px-5 py-2">
+                    <span class="text-[10px] text-slate-500 font-semibold tracking-wider block">Depth Level</span>
+                    <p id="difficultyLevel" class="text-xl font-bold text-blue-400 mono-font leading-tight">1</p>
                 </div>
                 <div class="flex gap-2">
-                    <button id="achievementsBtn" class="px-4 py-3 bg-slate-800 hover:bg-slate-700 rounded-lg text-sm font-bold flex items-center gap-2 border border-slate-600 transition-colors text-amber-400 shadow-md">
-                        🏆 ACHIEVEMENTS
+                    <button id="menuBtn" class="btn-fancy px-3.5 py-2.5 bg-slate-800 hover:bg-slate-700 rounded-lg text-xs font-semibold border border-slate-600 text-slate-200 whitespace-nowrap">
+                        Menu
                     </button>
-                    <button id="pauseButton" class="px-4 py-3 bg-slate-800 hover:bg-slate-700 rounded-lg text-sm font-bold flex items-center gap-2 border border-slate-600 transition-colors text-slate-300 shadow-md w-32 justify-center">
-                        ⏸ PAUSE (P)
+                    <button id="achievementsBtn" class="btn-fancy px-3.5 py-2.5 bg-slate-800 hover:bg-slate-700 rounded-lg text-xs font-semibold border border-slate-600 text-amber-400 whitespace-nowrap">
+                        Trophies
+                    </button>
+                    <button id="pauseButton" class="btn-fancy px-3.5 py-2.5 bg-slate-800 hover:bg-slate-700 rounded-lg text-xs font-semibold border border-slate-600 text-slate-200 w-28 justify-center whitespace-nowrap">
+                        Pause (P)
                     </button>
                 </div>
             </div>
         </div>
 
-        <div class="grid grid-cols-2 md:grid-cols-6 gap-3 mb-6">
+        <!-- Stats Row -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3 mb-5">
             <div class="stat-card">
-                <p class="text-[10px] text-slate-500 uppercase font-bold">Credits</p>
-                <p id="money" class="text-lg font-bold text-yellow-500">0</p>
+                <p class="text-[10px] text-slate-400 font-semibold tracking-wide">Credits</p>
+                <p id="money" class="text-lg font-bold text-amber-400 mono-font">$0</p>
             </div>
             <div class="stat-card">
-                <p class="text-[10px] text-slate-500 uppercase font-bold">Raw Ore</p>
-                <p id="ore" class="text-lg font-bold text-blue-300">0</p>
+                <p class="text-[10px] text-slate-400 font-semibold tracking-wide">Raw Ore</p>
+                <p id="ore" class="text-lg font-bold text-sky-300 mono-font">0</p>
             </div>
             <div class="stat-card">
-                <p class="text-[10px] text-slate-500 uppercase font-bold">Torque</p>
-                <p id="miningPower" class="text-lg font-bold text-sky-400">1</p>
+                <p class="text-[10px] text-slate-400 font-semibold tracking-wide">Torque</p>
+                <p id="miningPower" class="text-lg font-bold text-sky-400 mono-font">1</p>
             </div>
             <div class="stat-card">
-                <p class="text-[10px] text-slate-500 uppercase font-bold">Tactical</p>
-                <p id="combatPower" class="text-lg font-bold text-rose-500">5</p>
+                <p class="text-[10px] text-slate-400 font-semibold tracking-wide">Tactical</p>
+                <p id="combatPower" class="text-lg font-bold text-rose-400 mono-font">5</p>
             </div>
             <div class="stat-card">
-                <p class="text-[10px] text-slate-500 uppercase font-bold">Market</p>
-                <p id="oreValue" class="text-lg font-bold text-emerald-500">1</p>
+                <p class="text-[10px] text-slate-400 font-semibold tracking-wide">Market</p>
+                <p id="oreValue" class="text-lg font-bold text-emerald-400 mono-font">1x</p>
             </div>
             <div class="stat-card">
-                <p class="text-[10px] text-slate-500 uppercase font-bold">Integrity</p>
-                <p id="hp" class="text-lg font-bold text-red-500">100</p>
+                <p class="text-[10px] text-slate-400 font-semibold tracking-wide">Integrity</p>
+                <p id="hp" class="text-lg font-bold text-red-400 mono-font">100</p>
             </div>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
-            <div class="lg:col-span-3 relative overflow-hidden rounded-2xl group bg-slate-900 border border-slate-800 flex flex-col">
+        <!-- Main Workspace -->
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-5">
+            <!-- Canvas & Overlays -->
+            <div class="lg:col-span-3 relative overflow-hidden rounded-2xl bg-slate-900 border border-slate-800 flex flex-col">
                 <canvas id="gameCanvas" width="900" height="600" class="w-full h-auto"></canvas>
+
+                <!-- Hull Integrity Bar (splits cleanly in 2-Player mode) -->
                 <div class="health-bar-container">
-                    <div id="healthFill"></div>
-                    <div class="absolute inset-0 flex items-center justify-center text-[10px] font-bold tracking-widest text-white/50 pointer-events-none uppercase">Hull Integrity</div>
+                    <div class="hp-segment">
+                        <div id="healthFillP1"></div>
+                        <div class="absolute inset-0 flex items-center justify-center text-[10px] font-bold tracking-wider text-white/90 pointer-events-none mono-font">
+                            <span id="hpLabelP1">HULL 100%</span>
+                        </div>
+                    </div>
+                    <div id="hpSegmentP2" class="hp-segment hidden">
+                        <div id="healthFillP2"></div>
+                        <div class="absolute inset-0 flex items-center justify-center text-[10px] font-bold tracking-wider text-white/90 pointer-events-none mono-font">
+                            <span id="hpLabelP2">P2 100%</span>
+                        </div>
+                    </div>
                 </div>
-                
+
+                <!-- Drill Heat Bar (all gamemodes) -->
+                <div class="heat-bar-container">
+                    <div class="heat-segment">
+                        <div id="heatFillP1"></div>
+                        <div class="absolute inset-0 flex items-center justify-center text-[9px] font-bold tracking-wider text-white/90 pointer-events-none mono-font">
+                            <span id="heatLabelP1">DRILL HEAT 0%</span>
+                        </div>
+                    </div>
+                    <div id="heatSegmentP2" class="heat-segment hidden">
+                        <div id="heatFillP2"></div>
+                        <div class="absolute inset-0 flex items-center justify-center text-[9px] font-bold tracking-wider text-white/90 pointer-events-none mono-font">
+                            <span id="heatLabelP2">P2 HEAT 0%</span>
+                        </div>
+                    </div>
+                </div>
+
                 <div id="bossWarning" class="boss-warning">CRITICAL THREAT</div>
 
                 <div id="bossUI" class="boss-ui">
-                    <div class="flex justify-between text-[10px] font-bold text-red-500 mb-2 tracking-[0.2em]">
+                    <div class="flex justify-between text-[10px] font-bold text-red-400 mb-1.5 tracking-[0.18em]">
                         <span id="bossName">UNIDENTIFIED ANOMALY</span>
-                        <span>CORE STATUS: <span id="bossHPText">0</span></span>
+                        <span class="mono-font">CORE: <span id="bossHPText">0</span></span>
                     </div>
-                    <div class="w-full bg-slate-900 h-1.5 rounded-full overflow-hidden">
-                        <div id="bossHPBar" class="h-full bg-red-600 shadow-[0_0_10px_#ef4444]"></div>
+                    <div class="w-full bg-slate-950 h-2 rounded-full overflow-hidden">
+                        <div id="bossHPBar" class="h-full bg-gradient-to-r from-red-600 to-orange-500 transition-all duration-150"></div>
                     </div>
                 </div>
 
-                <div class="absolute inset-0 pointer-events-none border-[20px] border-black/20 rounded-2xl"></div>
+                <div class="absolute inset-0 pointer-events-none border-[14px] border-black/20 rounded-2xl"></div>
 
-                <!-- MAIN MENU -->
-                <div id="mainMenu" class="absolute inset-0 bg-slate-950/90 z-[100] flex flex-col items-center justify-center backdrop-blur-md rounded-2xl">
-                    <h2 class="header-font text-5xl text-blue-400 mb-4 tracking-[0.2em] text-center drop-shadow-md">DEEP ROCK TYCOON</h2>
-                    <p class="text-slate-400 mb-10 text-sm tracking-widest uppercase">Select your descent protocol</p>
-                    
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 px-6">
-                        <button onclick="startGame('easy')" class="p-4 bg-slate-800/80 border-2 border-indigo-500 rounded-xl hover:bg-slate-700 transition group shadow-lg shadow-indigo-900/20">
-                            <h3 class="text-lg font-bold text-indigo-400 mb-2 group-hover:scale-105 transition-transform">EASY</h3>
-                            <p class="text-[10px] text-slate-400 leading-relaxed">Relaxed hostile presence. Higher market rates. Fast repairs. Checkpoints active.</p>
-                        </button>
-                        <button onclick="startGame('peaceful')" class="p-4 bg-slate-800/80 border-2 border-sky-500 rounded-xl hover:bg-slate-700 transition group shadow-lg shadow-sky-900/20">
-                            <h3 class="text-lg font-bold text-sky-400 mb-2 group-hover:scale-105 transition-transform">PEACEFUL</h3>
-                            <p class="text-[10px] text-slate-400 leading-relaxed">No enemies. No danger. Just you and the gems. Focus on the ultimate mining empire.</p>
-                        </button>
-                        <button onclick="startGame('normal')" class="p-4 bg-slate-800/80 border-2 border-emerald-500 rounded-xl hover:bg-slate-700 transition group shadow-lg shadow-emerald-900/20">
-                            <h3 class="text-lg font-bold text-emerald-400 mb-2 group-hover:scale-105 transition-transform">NORMAL</h3>
-                            <p class="text-[10px] text-slate-400 leading-relaxed">Standard protocol. Balanced risk and reward. Checkpoints secure depth level.</p>
-                        </button>
-                        <button onclick="startGame('hardcore')" class="p-4 bg-slate-800/80 border-2 border-red-500 rounded-xl hover:bg-slate-700 transition group shadow-lg shadow-red-900/20">
-                            <h3 class="text-lg font-bold text-red-500 mb-2 group-hover:scale-105 transition-transform">HARDCORE</h3>
-                            <p class="text-[10px] text-slate-400 leading-relaxed">Permadeath protocol. One life. Save deleted upon destruction. High stakes.</p>
-                        </button>
+                <!-- MAIN MENU (2-Step Flow: Crew Mode -> Descent Protocol) -->
+                <div id="mainMenu" class="absolute inset-0 bg-slate-950/78 z-[100] flex flex-col items-center justify-between p-5 sm:p-8 backdrop-blur-md rounded-2xl overflow-y-auto">
+                    <!-- Top Stepper -->
+                    <div class="w-full max-w-2xl flex items-center justify-between gap-2 pb-3 border-b border-slate-800/80">
+                        <h2 class="header-font text-lg sm:text-xl text-blue-400 tracking-[0.18em] whitespace-nowrap">DEEP ROCK</h2>
+                        <div class="flex items-center gap-1.5 text-[11px] font-semibold">
+                            <button type="button" onclick="setMenuStep(1)" id="stepTab1" class="px-2.5 py-1 rounded-md transition-colors whitespace-nowrap">1. Players</button>
+                            <span class="text-slate-700" aria-hidden="true">›</span>
+                            <button type="button" onclick="setMenuStep(2)" id="stepTab2" class="px-2.5 py-1 rounded-md transition-colors whitespace-nowrap">2. Protocol</button>
+                        </div>
+                    </div>
+
+                    <!-- STEP 1: CREW MODE (1 PLAYER / 2 PLAYER WITH FULL CONTROLS) -->
+                    <div id="menuStep1" class="menu-step w-full max-w-2xl flex-1 flex flex-col justify-center py-4">
+                        <div class="text-center mb-5">
+                            <h3 class="header-font text-2xl sm:text-4xl text-white tracking-[0.12em]">Crew Mode</h3>
+                            <p class="text-slate-400 text-xs sm:text-sm mt-2">Dive solo or team up locally using the arrow keys for Player 2.</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <button type="button" onclick="selectPlayerMode(1)" class="stagger-1 btn-fancy text-left p-5 bg-slate-900/85 border-2 border-sky-500/60 hover:border-sky-400 rounded-2xl shadow-lg shadow-sky-950/30 flex flex-col gap-3">
+                                <div class="flex items-center justify-between w-full">
+                                    <span class="text-lg font-bold text-sky-400">1 Player</span>
+                                    <span class="text-xs font-semibold text-slate-400 mono-font">SOLO</span>
+                                </div>
+                                <p class="text-xs text-slate-400 leading-relaxed">Control one miner with WASD or arrow keys.</p>
+                                <div class="pt-3 border-t border-slate-800 space-y-2 text-[11px]">
+                                    <div class="flex justify-between items-center gap-2 text-slate-300">
+                                        <span>Move</span>
+                                        <span class="flex items-center gap-1">
+                                            <span class="kbd kbd-p1 !h-5 !min-w-0 !px-1.5 !text-[10px]">WASD</span>
+                                            <span class="text-slate-500 text-[10px]">or</span>
+                                            <span class="kbd kbd-p1 !h-5 !min-w-0 !px-1.5 !text-[10px]">↑↓←→</span>
+                                        </span>
+                                    </div>
+                                    <div class="flex justify-between items-center text-slate-300">
+                                        <span>Mine Ore</span>
+                                        <span class="kbd kbd-p1 !h-5 !min-w-0 !px-1.5 !text-[10px]">Space</span>
+                                    </div>
+                                    <div class="flex justify-between items-center text-slate-300">
+                                        <span>Attack</span>
+                                        <span class="kbd kbd-p1 !h-5 !min-w-0 !px-1.5 !text-[10px]">Q</span>
+                                    </div>
+                                    <div class="flex justify-between items-center text-slate-300">
+                                        <span>Exchange Ore</span>
+                                        <span class="kbd kbd-p1 !h-5 !min-w-0 !px-1.5 !text-[10px]">E</span>
+                                    </div>
+                                    <div class="flex justify-between items-center text-slate-300">
+                                        <span>Heal</span>
+                                        <span class="kbd kbd-p1 !h-5 !min-w-0 !px-1.5 !text-[10px]">H</span>
+                                    </div>
+                                </div>
+                            </button>
+
+                            <button type="button" onclick="selectPlayerMode(2)" class="stagger-2 btn-fancy text-left p-5 bg-slate-900/85 border-2 border-amber-500/60 hover:border-amber-400 rounded-2xl shadow-lg shadow-amber-950/30 flex flex-col gap-3">
+                                <div class="flex items-center justify-between w-full">
+                                    <span class="text-lg font-bold text-amber-400">2 Player</span>
+                                    <span class="text-xs font-semibold text-slate-400 mono-font">CO-OP</span>
+                                </div>
+                                <p class="text-xs text-slate-400 leading-relaxed">Shared credits and upgrades. Touch a downed teammate to revive.</p>
+                                <div class="pt-3 border-t border-slate-800 grid grid-cols-2 gap-3 text-[11px]">
+                                    <div class="space-y-2">
+                                        <div class="font-bold text-sky-400">P1 (Blue)</div>
+                                        <div class="flex justify-between items-center text-slate-300"><span>Move</span><span class="kbd kbd-p1 !h-5 !min-w-0 !px-1.5 !text-[10px]">WASD</span></div>
+                                        <div class="flex justify-between items-center text-slate-300"><span>Mine</span><span class="kbd kbd-p1 !h-5 !min-w-0 !px-1.5 !text-[10px]">Space</span></div>
+                                        <div class="flex justify-between items-center text-slate-300"><span>Attack</span><span class="kbd kbd-p1 !h-5 !min-w-0 !px-1.5 !text-[10px]">Q</span></div>
+                                        <div class="flex justify-between items-center text-slate-300"><span>Sell Ore</span><span class="kbd kbd-p1 !h-5 !min-w-0 !px-1.5 !text-[10px]">E</span></div>
+                                        <div class="flex justify-between items-center text-slate-300"><span>Heal</span><span class="kbd kbd-p1 !h-5 !min-w-0 !px-1.5 !text-[10px]">H</span></div>
+                                    </div>
+                                    <div class="space-y-2">
+                                        <div class="font-bold text-amber-400">P2 (Amber)</div>
+                                        <div class="flex justify-between items-center text-slate-300"><span>Move</span><span class="kbd kbd-p2 !h-5 !min-w-0 !px-1.5 !text-[10px]">↑↓←→</span></div>
+                                        <div class="flex justify-between items-center text-slate-300"><span>Mine</span><span class="kbd kbd-p2 !h-5 !min-w-0 !px-1.5 !text-[10px]">Enter</span></div>
+                                        <div class="flex justify-between items-center text-slate-300"><span>Attack</span><span class="kbd kbd-p2 !h-5 !min-w-0 !px-1.5 !text-[10px]">R-Shift</span></div>
+                                        <div class="flex justify-between items-center text-slate-300"><span>Sell Ore</span><span class="kbd kbd-p2 !h-5 !min-w-0 !px-1.5 !text-[10px]">.</span></div>
+                                        <div class="flex justify-between items-center text-slate-300"><span>Heal</span><span class="kbd kbd-p2 !h-5 !min-w-0 !px-1.5 !text-[10px]">]</span></div>
+                                    </div>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- STEP 2: GAME OPTIONS (DESCENT PROTOCOL) -->
+                    <div id="menuStep2" class="menu-step hidden w-full max-w-2xl flex-1 flex flex-col justify-center py-5">
+                        <div class="text-center mb-6">
+                            <h3 class="header-font text-2xl sm:text-4xl text-white tracking-[0.12em]">Descent Protocol</h3>
+                            <p class="text-slate-400 text-xs sm:text-sm mt-2">
+                                Launching as <span id="selectedCrewSummary" class="font-semibold text-sky-400">1 Player Solo</span> — pick your difficulty.
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-6">
+                            <button onclick="chooseProtocol('easy')" class="stagger-1 btn-fancy text-left p-4 bg-slate-900/85 border-2 border-indigo-500/70 rounded-xl hover:border-indigo-400 shadow-lg shadow-indigo-950/30">
+                                <h4 class="text-base font-bold text-indigo-400 mb-1">Easy</h4>
+                                <p class="text-xs text-slate-400 leading-relaxed">Relaxed enemies, higher ore market rates, slower drill heat, and active checkpoints.</p>
+                            </button>
+                            <button onclick="chooseProtocol('peaceful')" class="stagger-2 btn-fancy text-left p-4 bg-slate-900/85 border-2 border-sky-500/70 rounded-xl hover:border-sky-400 shadow-lg shadow-sky-950/30">
+                                <h4 class="text-base font-bold text-sky-400 mb-1">Peaceful</h4>
+                                <p class="text-xs text-slate-400 leading-relaxed">No enemies or bosses. Watch your drill heat while building your empire.</p>
+                            </button>
+                            <button onclick="chooseProtocol('normal')" class="stagger-3 btn-fancy text-left p-4 bg-slate-900/85 border-2 border-emerald-500/70 rounded-xl hover:border-emerald-400 shadow-lg shadow-emerald-950/30">
+                                <h4 class="text-base font-bold text-emerald-400 mb-1">Normal</h4>
+                                <p class="text-xs text-slate-400 leading-relaxed">Balanced risk, drill overheat danger, and depth checkpoints.</p>
+                            </button>
+                            <button onclick="chooseProtocol('hardcore')" class="stagger-4 btn-fancy text-left p-4 bg-slate-900/85 border-2 border-red-500/70 rounded-xl hover:border-red-400 shadow-lg shadow-red-950/30">
+                                <h4 class="text-base font-bold text-red-400 mb-1">Hardcore</h4>
+                                <p class="text-xs text-slate-400 leading-relaxed">One life permadeath, faster drill overheat, and high stakes.</p>
+                            </button>
+                        </div>
+
+                        <div class="flex justify-center">
+                            <button type="button" onclick="setMenuStep(1)" class="px-4 py-2 text-xs font-semibold text-slate-400 hover:text-white transition-colors">
+                                ← Back to Players
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- CONTINUE OR NEW GAME PROMPT -->
+                    <div id="menuStepSave" class="menu-step hidden w-full max-w-lg flex-1 flex flex-col justify-center py-5">
+                        <div class="rounded-2xl border border-slate-700 bg-slate-900/90 p-6 text-center space-y-5 shadow-2xl">
+                            <div>
+                                <p id="savePromptMode" class="text-xs font-bold text-amber-400 uppercase tracking-widest">NORMAL PROTOCOL</p>
+                                <h3 class="header-font text-2xl sm:text-3xl text-white tracking-[0.1em] mt-1">Saved Expedition Found</h3>
+                                <p id="savePromptStats" class="text-xs text-slate-400 mt-2 mono-font">Depth 1 · $0 · 0 Ore</p>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <button type="button" onclick="launchPendingGame(true)" class="btn-fancy py-3 px-4 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl text-sm shadow-lg shadow-emerald-950/40">
+                                    Continue Last Game
+                                </button>
+                                <button type="button" onclick="launchPendingGame(false)" class="btn-fancy py-3 px-4 bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-600 font-bold rounded-xl text-sm">
+                                    Start New Game
+                                </button>
+                            </div>
+                            <button type="button" onclick="setMenuStep(2)" class="text-xs font-semibold text-slate-400 hover:text-white transition-colors">
+                                ← Back to Protocols
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="w-full max-w-2xl text-center text-[11px] text-slate-500 pt-2 border-t border-slate-800/80">
+                        Use <span class="mono-font text-slate-300">P</span> anytime to pause · Progress saves automatically
                     </div>
                 </div>
 
                 <!-- GAME OVER -->
-                <div id="gameOverOverlay" class="absolute inset-0 bg-red-950/90 z-[90] hidden flex-col items-center justify-center backdrop-blur-md rounded-2xl">
-                    <h2 class="header-font text-5xl text-red-500 mb-4 tracking-widest shadow-red-500/50 drop-shadow-lg">MISSION FAILED</h2>
-                    <p id="gameOverSubtext" class="text-slate-300 mb-10 text-center max-w-md leading-relaxed"></p>
-                    <button onclick="restartGame()" class="px-8 py-4 bg-red-600 hover:bg-red-500 text-white font-bold rounded-xl tracking-widest shadow-lg shadow-red-600/20 active:scale-95 transition-all text-lg">
-                        REBOOT SYSTEM
-                    </button>
+                <div id="gameOverOverlay" class="absolute inset-0 bg-red-950/92 z-[90] hidden flex-col items-center justify-center backdrop-blur-md rounded-2xl p-6">
+                    <div class="modal-card flex flex-col items-center text-center">
+                        <h2 class="header-font text-4xl sm:text-5xl text-red-400 mb-4 tracking-widest drop-shadow-lg">MISSION FAILED</h2>
+                        <p id="gameOverSubtext" class="text-slate-300 mb-8 max-w-md leading-relaxed text-sm"></p>
+                        <div class="flex flex-wrap justify-center gap-3">
+                            <button onclick="restartGame()" class="btn-fancy px-7 py-3.5 bg-red-600 hover:bg-red-500 text-white font-bold rounded-xl tracking-wider shadow-lg shadow-red-900/40 text-sm">
+                                Reboot System
+                            </button>
+                            <button onclick="openMainMenu()" class="btn-fancy px-6 py-3.5 bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold rounded-xl border border-slate-600 text-sm">
+                                Return to Menu
+                            </button>
+                        </div>
+                    </div>
                 </div>
             </div>
-            
-            <div class="control-panel flex flex-col gap-4">
-                <button id="sellButton" class="btn-fancy w-full py-4 bg-emerald-700 hover:bg-emerald-600 rounded-xl font-bold shadow-lg border border-emerald-500/30">
-                    EXCHANGE ORE (S)
+
+            <!-- Side Control Panel -->
+            <div class="control-panel flex flex-col gap-3.5">
+                <button id="sellButton" class="btn-fancy btn-exchange" disabled>
+                    <div class="min-w-0">
+                        <div class="text-sm font-bold text-white leading-tight whitespace-nowrap">Exchange Ore</div>
+                        <div class="text-[11px] text-emerald-100/80 mt-0.5 whitespace-nowrap">Press <span class="mono-font font-bold">E</span> to sell all</div>
+                    </div>
+                    <span id="sellPreview" class="mono-font text-sm font-bold text-white bg-black/25 border border-white/15 rounded-lg px-2.5 py-1.5 shrink-0">+$0</span>
                 </button>
 
-                <div class="space-y-4 pt-4 border-t border-slate-800">
-                    <h3 class="text-[10px] font-bold text-slate-500 uppercase tracking-widest text-center">Engineering Bay</h3>
-                    
-                    <button id="upgradePickaxe" class="btn-fancy w-full p-4 bg-slate-900/50 border border-slate-800 rounded-xl text-left hover:border-sky-500/50">
-                        <div class="flex justify-between items-start">
+                <div class="space-y-3 pt-3 border-t border-slate-800">
+                    <h3 class="text-[11px] font-bold text-slate-400 uppercase tracking-widest text-center">Engineering Bay</h3>
+
+                    <button id="upgradePickaxe" class="btn-fancy upgrade-card w-full p-3.5 bg-slate-900/65 border border-slate-800 rounded-xl text-left hover:border-sky-500/60">
+                        <div class="flex justify-between items-start gap-2">
                             <div>
                                 <p class="text-sm font-bold text-sky-400">Tungsten Drill</p>
-                                <p class="text-[10px] text-slate-500 mt-1">+1 Mining Force</p>
+                                <p class="text-[11px] text-slate-400 mt-0.5">+1 Mining Force</p>
                             </div>
-                            <span class="text-yellow-600 text-xs font-bold">$<span id="pickCost">20</span></span>
+                            <span class="text-amber-400 text-xs font-bold mono-font">$<span id="pickCost">20</span></span>
                         </div>
                     </button>
 
-                    <button id="upgradeValue" class="btn-fancy w-full p-4 bg-slate-900/50 border border-slate-800 rounded-xl text-left hover:border-emerald-500/50">
-                        <div class="flex justify-between items-start">
+                    <button id="upgradeValue" class="btn-fancy upgrade-card w-full p-3.5 bg-slate-900/65 border border-slate-800 rounded-xl text-left hover:border-emerald-500/60">
+                        <div class="flex justify-between items-start gap-2">
                             <div>
                                 <p class="text-sm font-bold text-emerald-400">Trade License</p>
-                                <p class="text-[10px] text-slate-500 mt-1">+1 Value Multiplier</p>
+                                <p class="text-[11px] text-slate-400 mt-0.5">+1 Value Multiplier</p>
                             </div>
-                            <span class="text-yellow-600 text-xs font-bold">$<span id="valCost">50</span></span>
+                            <span class="text-amber-400 text-xs font-bold mono-font">$<span id="valCost">50</span></span>
                         </div>
                     </button>
 
-                    <button id="upgradeCombat" class="btn-fancy w-full p-4 bg-slate-900/50 border border-slate-800 rounded-xl text-left hover:border-rose-500/50">
-                        <div class="flex justify-between items-start">
+                    <button id="upgradeCombat" class="btn-fancy upgrade-card w-full p-3.5 bg-slate-900/65 border border-slate-800 rounded-xl text-left hover:border-rose-500/60">
+                        <div class="flex justify-between items-start gap-2">
                             <div>
-                                <p class="text-sm font-bold text-rose-500">Pulse Weaponry</p>
-                                <p class="text-[10px] text-slate-500 mt-1">+5 Damage Output</p>
+                                <p class="text-sm font-bold text-rose-400">Pulse Weaponry</p>
+                                <p class="text-[11px] text-slate-400 mt-0.5">+5 Damage Output</p>
                             </div>
-                            <span class="text-yellow-600 text-xs font-bold">$<span id="combatCost">40</span></span>
+                            <span class="text-amber-400 text-xs font-bold mono-font">$<span id="combatCost">40</span></span>
                         </div>
                     </button>
 
-                    <button id="upgradeSpeed" class="btn-fancy w-full p-4 bg-slate-900/50 border border-slate-800 rounded-xl text-left hover:border-blue-400/50">
-                        <div class="flex justify-between items-start">
+                    <button id="upgradeSpeed" class="btn-fancy upgrade-card w-full p-3.5 bg-slate-900/65 border border-slate-800 rounded-xl text-left hover:border-blue-400/60">
+                        <div class="flex justify-between items-start gap-2">
                             <div>
                                 <p class="text-sm font-bold text-blue-400">Overdrive Servos</p>
-                                <p class="text-[10px] text-slate-500 mt-1">+10% Movement Speed</p>
+                                <p class="text-[11px] text-slate-400 mt-0.5">+10% Movement Speed</p>
                             </div>
-                            <span class="text-yellow-600 text-xs font-bold">$<span id="speedCost">150</span></span>
+                            <span class="text-amber-400 text-xs font-bold mono-font">$<span id="speedCost">150</span></span>
                         </div>
                     </button>
 
-                    <button id="upgradeShield" class="btn-fancy w-full p-4 bg-slate-900/50 border border-slate-800 rounded-xl text-left hover:border-purple-500/50">
-                        <div class="flex justify-between items-start">
+                    <button id="upgradeShield" class="btn-fancy upgrade-card w-full p-3.5 bg-slate-900/65 border border-slate-800 rounded-xl text-left hover:border-purple-500/60">
+                        <div class="flex justify-between items-start gap-2">
                             <div>
                                 <p class="text-sm font-bold text-purple-400">Kevlar Plating</p>
-                                <p class="text-[10px] text-slate-500 mt-1">Permanent -10% Dmg Taken</p>
+                                <p class="text-[11px] text-slate-400 mt-0.5">Permanent -10% Dmg Taken</p>
                             </div>
-                            <span class="text-yellow-600 text-xs font-bold">$<span id="shieldCost">2500</span></span>
+                            <span class="text-amber-400 text-xs font-bold mono-font">$<span id="shieldCost">2500</span></span>
                         </div>
                     </button>
 
-                    <button id="healBtn" class="btn-fancy w-full p-4 bg-slate-900/50 border border-slate-800 rounded-xl text-left hover:border-red-500/50">
-                        <div class="flex justify-between items-start">
+                    <button id="healBtn" class="btn-fancy upgrade-card w-full p-3.5 bg-slate-900/65 border border-slate-800 rounded-xl text-left hover:border-red-500/60">
+                        <div class="flex justify-between items-start gap-2">
                             <div>
-                                <p class="text-sm font-bold text-red-500">Repair Nanites (H)</p>
-                                <p class="text-[10px] text-slate-500 mt-1">Restore 25% Structural</p>
+                                <p class="text-sm font-bold text-red-400">Repair Nanites (H)</p>
+                                <p class="text-[11px] text-slate-400 mt-0.5">Restore +25 Hull HP</p>
                             </div>
-                            <span class="text-yellow-600 text-xs font-bold">$<span id="healCost">20</span></span>
+                            <span class="text-amber-400 text-xs font-bold mono-font">$<span id="healCost">20</span></span>
                         </div>
                     </button>
                 </div>
@@ -353,13 +776,14 @@
         </div>
     </div>
 
-    <div id="achievementModal" class="hidden fixed inset-0 bg-black/80 z-[300] justify-center items-center backdrop-blur-sm">
-        <div class="bg-slate-900 border border-slate-700 rounded-2xl p-6 max-w-lg w-full shadow-2xl mx-4 flex flex-col max-h-[80vh]">
-            <div class="flex justify-between items-center mb-6 shrink-0">
-                <h2 class="header-font text-2xl text-amber-400 tracking-widest drop-shadow-md">Mission Logs</h2>
-                <button id="closeAchievements" class="text-slate-400 hover:text-white text-3xl font-bold transition-colors">&times;</button>
+    <!-- Achievements Modal -->
+    <div id="achievementModal" class="hidden fixed inset-0 bg-black/80 z-[300] justify-center items-center backdrop-blur-sm p-4">
+        <div class="modal-card bg-slate-900 border border-slate-700 rounded-2xl p-6 max-w-lg w-full shadow-2xl flex flex-col max-h-[80vh]">
+            <div class="flex justify-between items-center mb-5 shrink-0">
+                <h2 class="header-font text-2xl text-amber-400 tracking-widest">Mission Logs</h2>
+                <button id="closeAchievements" aria-label="Close achievements" class="text-slate-400 hover:text-white text-3xl leading-none font-bold transition-colors">&times;</button>
             </div>
-            <div id="achievementList" class="space-y-3 overflow-y-auto pr-2 pb-2 grow"></div>
+            <div id="achievementList" class="space-y-2.5 overflow-y-auto pr-1 pb-2 grow"></div>
         </div>
     </div>
 
@@ -378,21 +802,54 @@
             difficulty: 1, gameTime: 0,
             bossActive: false, bossCount: 0,
             oreMined: 0, enemiesDefeated: 0, totalEarned: 0, upgradesBought: 0, healsUsed: 0,
-            gameMode: 'normal'
+            gameMode: 'normal',
+            playerCount: 1
         };
 
         let state = { ...initialState };
+        let selectedMenuPlayers = 1;
+        let currentMenuStep = 1;
+        let lastSnapshot = {};
 
-        const char = {
-            x: 450, y: 300, w: 34, h: 50,
-            baseSpeed: 3.5, hp: 100, maxHp: 100,
-            animFrame: 0,
-            lightRadius: 180
-        };
+        function createMiner(id, x, y, visorColor, bodyColor) {
+            return {
+                id,
+                x, y, w: 34, h: 48,
+                baseSpeed: 3.6,
+                hp: 100, maxHp: 100,
+                visorColor,
+                bodyColor,
+                lightRadius: 185,
+                bobPhase: 0,
+                hitFlash: 0,
+                down: false,
+                actionAnim: 0,
+                actionType: 'mine',
+                heat: 0,
+                overheated: false,
+                lastMineTime: 0,
+                overheatDmgTick: 0
+            };
+        }
+
+        let players = [
+            createMiner(1, 430, 280, '#38bdf8', '#334155'),
+            createMiner(2, 490, 280, '#fbbf24', '#44403c')
+        ];
 
         let deposits = [];
         let enemies = [];
         let particles = [];
+        let floatingTexts = [];
+        let shockwaves = [];
+        let ambientDust = Array.from({ length: 28 }, () => ({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            r: 0.8 + Math.random() * 1.6,
+            vx: (Math.random() - 0.5) * 0.25,
+            vy: -0.15 - Math.random() * 0.25,
+            alpha: 0.12 + Math.random() * 0.25
+        }));
         const keys = {};
 
         const ACHIEVEMENTS = [
@@ -406,41 +863,200 @@
             { id: 'boss_slayer', title: 'Giant Killer', desc: 'Defeat your first Boss', target: 1, type: 'bosses', earned: false }
         ];
 
-        // Rendering Helpers
-        function drawCrystal(ctx, x, y, size, colors) {
-            ctx.save(); ctx.translate(x, y);
-            ctx.shadowBlur = 15; ctx.shadowColor = colors[1];
-            const gradient = ctx.createRadialGradient(0, 0, 0, 0, 0, size * 1.5);
-            gradient.addColorStop(0, colors[1] + '44'); gradient.addColorStop(1, 'transparent');
-            ctx.fillStyle = gradient; ctx.beginPath(); ctx.arc(0, 0, size * 1.5, 0, Math.PI * 2); ctx.fill();
-            for(let i=0; i<3; i++) {
-                ctx.rotate(Math.PI/3);
-                ctx.fillStyle = i % 2 === 0 ? colors[0] : colors[2];
-                ctx.beginPath(); ctx.moveTo(0, -size); ctx.lineTo(size/2, 0); ctx.lineTo(0, size); ctx.lineTo(-size/2, 0); ctx.closePath(); ctx.fill();
+        function activePlayers() {
+            return state.playerCount === 2 ? players : [players[0]];
+        }
+
+        let pendingProtocol = null;
+
+        function setMenuStep(step) {
+            currentMenuStep = step;
+            const saveStep = document.getElementById('menuStepSave');
+            if (saveStep) saveStep.classList.add('hidden');
+            for (let i = 1; i <= 2; i++) {
+                const el = document.getElementById(`menuStep${i}`);
+                const tab = document.getElementById(`stepTab${i}`);
+                if (!el || !tab) continue;
+                if (i === step) {
+                    el.classList.remove('hidden');
+                    el.classList.remove('menu-step');
+                    void el.offsetWidth;
+                    el.classList.add('menu-step');
+                    tab.className = 'px-2.5 py-1 rounded-md transition-colors whitespace-nowrap bg-blue-600/25 text-blue-300 border border-blue-500/40';
+                } else {
+                    el.classList.add('hidden');
+                    tab.className = 'px-2.5 py-1 rounded-md transition-colors whitespace-nowrap text-slate-400 hover:text-slate-200 border border-transparent';
+                }
             }
+            const summary = document.getElementById('selectedCrewSummary');
+            if (summary) {
+                summary.textContent = selectedMenuPlayers === 2 ? '2 Player Co-Op (WASD + Arrows)' : '1 Player Solo';
+                summary.className = selectedMenuPlayers === 2 ? 'font-semibold text-amber-400' : 'font-semibold text-sky-400';
+            }
+        }
+
+        function chooseProtocol(mode) {
+            const raw = localStorage.getItem('miningTycoon_' + mode);
+            if (raw) {
+                try {
+                    const data = JSON.parse(raw);
+                    if (data && data.state) {
+                        pendingProtocol = mode;
+                        document.getElementById('menuStep1').classList.add('hidden');
+                        document.getElementById('menuStep2').classList.add('hidden');
+                        const saveStep = document.getElementById('menuStepSave');
+                        saveStep.classList.remove('hidden');
+                        saveStep.classList.remove('menu-step');
+                        void saveStep.offsetWidth;
+                        saveStep.classList.add('menu-step');
+                        document.getElementById('savePromptMode').textContent = `${mode.toUpperCase()} PROTOCOL`;
+                        const d = data.state.difficulty || 1;
+                        const m = Math.floor(data.state.money || 0).toLocaleString();
+                        const o = Math.floor(data.state.ore || 0).toLocaleString();
+                        const pc = data.state.playerCount === 2 ? '2P' : '1P';
+                        document.getElementById('savePromptStats').textContent = `Depth ${d} · $${m} · ${o} Ore · Last run ${pc}`;
+                        return;
+                    }
+                } catch {
+                    // Invalid save data — start fresh
+                }
+            }
+            startGame(mode, false);
+        }
+
+        function launchPendingGame(continueSave) {
+            if (!pendingProtocol) return;
+            const mode = pendingProtocol;
+            pendingProtocol = null;
+            startGame(mode, continueSave);
+        }
+
+        function selectPlayerMode(count) {
+            selectedMenuPlayers = count;
+            setMenuStep(2);
+        }
+
+        function openMainMenu() {
+            saveGameData();
+            state.inMenu = true;
+            state.isPaused = false;
+            state.isGameOver = false;
+            document.getElementById('gameOverOverlay').classList.add('hidden');
+            document.getElementById('gameOverOverlay').classList.remove('flex');
+            document.getElementById('mainMenu').classList.remove('hidden');
+            setMenuStep(1);
+        }
+
+        function triggerCanvasShake() {
+            canvas.classList.remove('canvas-shake');
+            void canvas.offsetWidth;
+            canvas.classList.add('canvas-shake');
+        }
+
+        function bumpStat(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.classList.remove('stat-bump');
+            void el.offsetWidth;
+            el.classList.add('stat-bump');
+        }
+
+        function spawnFloatingText(x, y, text, color) {
+            floatingTexts.push({ x, y, vy: -1.1, life: 1.0, text, color });
+        }
+
+        function spawnShockwave(x, y, maxRadius, color) {
+            shockwaves.push({ x, y, r: 8, maxRadius, life: 1.0, color });
+        }
+
+        function spawnParticles(x, y, color, count = 12) {
+            for (let i = 0; i < count; i++) {
+                particles.push({
+                    x, y,
+                    vx: (Math.random() - 0.5) * 7.5,
+                    vy: (Math.random() - 0.5) * 7.5,
+                    life: 1.0,
+                    color,
+                    size: 2 + Math.random() * 3.2
+                });
+            }
+        }
+
+        // Rendering Helpers
+        function drawCrystal(ctx, d, now) {
+            const pulse = 1 + Math.sin(now * 0.004 + d.x) * 0.05;
+            const shakeX = d.hitFlash > 0 ? (Math.random() - 0.5) * 4 : 0;
+            ctx.save();
+            ctx.translate(d.x + shakeX, d.y);
+            ctx.scale(pulse, pulse);
+            ctx.shadowBlur = d.hitFlash > 0 ? 24 : 14;
+            ctx.shadowColor = d.hitFlash > 0 ? '#ffffff' : d.colors[1];
+
+            const gradient = ctx.createRadialGradient(0, 0, 0, 0, 0, d.size * 1.55);
+            gradient.addColorStop(0, d.colors[1] + '44');
+            gradient.addColorStop(1, 'transparent');
+            ctx.fillStyle = gradient;
+            ctx.beginPath();
+            ctx.arc(0, 0, d.size * 1.55, 0, Math.PI * 2);
+            ctx.fill();
+
+            for (let i = 0; i < 3; i++) {
+                ctx.rotate(Math.PI / 3);
+                ctx.fillStyle = d.hitFlash > 0 ? '#f8fafc' : (i % 2 === 0 ? d.colors[0] : d.colors[2]);
+                ctx.beginPath();
+                ctx.moveTo(0, -d.size);
+                ctx.lineTo(d.size / 2, 0);
+                ctx.lineTo(0, d.size);
+                ctx.lineTo(-d.size / 2, 0);
+                ctx.closePath();
+                ctx.fill();
+            }
+
+            if (d.hp < d.maxHp) {
+                const bw = 38;
+                ctx.shadowBlur = 0;
+                ctx.fillStyle = 'rgba(0,0,0,0.65)';
+                ctx.fillRect(-bw / 2, d.size + 8, bw, 4);
+                ctx.fillStyle = d.colors[2];
+                ctx.fillRect(-bw / 2, d.size + 8, bw * Math.max(0, d.hp / d.maxHp), 4);
+            }
+
             ctx.restore();
+            if (d.hitFlash > 0) d.hitFlash -= 1;
         }
 
         const MOB_RENDERERS = {
             goblin: (ctx, e) => {
-                ctx.fillStyle = '#34d399'; ctx.beginPath(); ctx.ellipse(0, 0, e.size/2, e.size/2.2, 0, 0, Math.PI*2); ctx.fill();
-                ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(-6, -4, 2, 0, Math.PI*2); ctx.fill(); ctx.beginPath(); ctx.arc(6, -4, 2, 0, Math.PI*2); ctx.fill();
+                ctx.fillStyle = e.hitFlash > 0 ? '#ffffff' : '#34d399';
+                ctx.beginPath(); ctx.ellipse(0, 0, e.size / 2, e.size / 2.2, 0, 0, Math.PI * 2); ctx.fill();
+                ctx.fillStyle = '#ef4444';
+                ctx.beginPath(); ctx.arc(-6, -4, 2.2, 0, Math.PI * 2); ctx.fill();
+                ctx.beginPath(); ctx.arc(6, -4, 2.2, 0, Math.PI * 2); ctx.fill();
             },
             orc: (ctx, e) => {
-                ctx.fillStyle = '#991b1b'; ctx.beginPath(); ctx.roundRect(-e.size/2, -e.size/2, e.size, e.size, 8); ctx.fill();
-                ctx.fillStyle = '#fbbf24'; ctx.fillRect(-12, -10, 6, 3); ctx.fillRect(6, -10, 6, 3);
+                ctx.fillStyle = e.hitFlash > 0 ? '#ffffff' : '#991b1b';
+                ctx.beginPath(); ctx.roundRect(-e.size / 2, -e.size / 2, e.size, e.size, 8); ctx.fill();
+                ctx.fillStyle = '#fbbf24';
+                ctx.fillRect(-12, -10, 6, 3.5); ctx.fillRect(6, -10, 6, 3.5);
             },
             skeleton: (ctx, e) => {
-                ctx.fillStyle = '#f1f5f9'; ctx.beginPath(); ctx.arc(0, -10, e.size/3, 0, Math.PI*2); ctx.fill();
+                ctx.fillStyle = e.hitFlash > 0 ? '#fde68a' : '#f1f5f9';
+                ctx.beginPath(); ctx.arc(0, -10, e.size / 3, 0, Math.PI * 2); ctx.fill();
                 ctx.fillRect(-6, 2, 12, 6);
             },
             demon: (ctx, e) => {
-                ctx.fillStyle = '#dc2626'; ctx.beginPath(); ctx.arc(0, 0, e.size/2, 0, Math.PI*2); ctx.fill();
-                ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(-8, -4, 3, 0, Math.PI*2); ctx.fill(); ctx.beginPath(); ctx.arc(8, -4, 3, 0, Math.PI*2); ctx.fill();
+                ctx.fillStyle = e.hitFlash > 0 ? '#ffffff' : '#dc2626';
+                ctx.beginPath(); ctx.arc(0, 0, e.size / 2, 0, Math.PI * 2); ctx.fill();
+                ctx.fillStyle = '#000';
+                ctx.beginPath(); ctx.arc(-8, -4, 3.2, 0, Math.PI * 2); ctx.fill();
+                ctx.beginPath(); ctx.arc(8, -4, 3.2, 0, Math.PI * 2); ctx.fill();
             },
             boss1: (ctx, e) => {
-                ctx.fillStyle = '#292524'; ctx.fillRect(-e.size/2, -e.size/2, e.size, e.size);
-                ctx.fillStyle = '#0ea5e9'; ctx.beginPath(); ctx.arc(0, 0, 20, 0, Math.PI*2); ctx.fill();
+                ctx.fillStyle = e.hitFlash > 0 ? '#78716c' : '#292524';
+                ctx.beginPath(); ctx.roundRect(-e.size / 2, -e.size / 2, e.size, e.size, 18); ctx.fill();
+                ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 3; ctx.stroke();
+                ctx.fillStyle = '#0ea5e9';
+                ctx.beginPath(); ctx.arc(0, 0, 22, 0, Math.PI * 2); ctx.fill();
             }
         };
 
@@ -452,307 +1068,933 @@
             boss1: { name: 'THE EARTH-SHAKER', hp: 2500, dmg: 45, speed: 0.6, size: 140, reward: 3000, isBoss: true }
         };
 
-        function createDeposit() {
-            const types = [
-                { id: 'common', colors: ['#44403c', '#78716c', '#a8a29e'], val: 5, hp: 20 },
-                { id: 'gold', colors: ['#b45309', '#f59e0b', '#fef3c7'], val: 30, hp: 50 },
-                { id: 'ruby', colors: ['#991b1b', '#ef4444', '#fca5a5'], val: 80, hp: 100 }
-            ];
-            const rand = Math.random();
-            const type = rand > 0.95 ? types[2] : (rand > 0.8 ? types[1] : types[0]);
-            
-            let valMultiplier = 1;
-            if(state.gameMode === 'easy') valMultiplier = 1.5;
+        // Fixed Cave Layout: rocky pillars, outer wall bounds, lantern spots, and mapped ore vein zones
+        const CAVE_MARGIN = 46;
+        const CAVE_PILLARS = [
+            { x: 295, y: 215, r: 34 },
+            { x: 605, y: 385, r: 34 },
+            { x: 615, y: 195, r: 26 },
+            { x: 285, y: 405, r: 26 }
+        ];
+
+        const CAVE_TORCHES = [
+            { x: 450, y: 58 },
+            { x: 185, y: 66 },
+            { x: 715, y: 66 },
+            { x: 64, y: 300 },
+            { x: 836, y: 300 },
+            { x: 450, y: 542 }
+        ];
+
+        const ORE_VEIN_SPOTS = [
+            // Shallow common iron/stone veins (upper chamber & lower ledges)
+            { x: 145, y: 120, tier: 'common' },
+            { x: 380, y: 105, tier: 'common' },
+            { x: 520, y: 105, tier: 'common' },
+            { x: 745, y: 485, tier: 'common' },
+            { x: 515, y: 500, tier: 'common' },
+            { x: 365, y: 500, tier: 'common' },
+            // Mid-depth gold veins (flanking mineral pockets)
+            { x: 112, y: 260, tier: 'gold' },
+            { x: 122, y: 365, tier: 'gold' },
+            { x: 788, y: 260, tier: 'gold' },
+            { x: 778, y: 365, tier: 'gold' },
+            // Deep rare ruby veins (far rocky corners)
+            { x: 765, y: 118, tier: 'ruby' },
+            { x: 132, y: 488, tier: 'ruby' }
+        ];
+
+        const ORE_TYPES = {
+            common: { id: 'common', colors: ['#57534e', '#78716c', '#d6d3d1'], val: 5, hp: 20 },
+            gold: { id: 'gold', colors: ['#b45309', '#f59e0b', '#fef3c7'], val: 30, hp: 50 },
+            ruby: { id: 'ruby', colors: ['#991b1b', '#ef4444', '#fca5a5'], val: 80, hp: 100 }
+        };
+
+        const CAVE_PEBBLES = Array.from({ length: 42 }, (_, idx) => {
+            const angle = idx * 2.39996;
+            const rad = 60 + (idx % 7) * 58;
+            return {
+                x: Math.max(60, Math.min(canvas.width - 60, 450 + Math.cos(angle) * rad * 1.15)),
+                y: Math.max(60, Math.min(canvas.height - 60, 300 + Math.sin(angle) * rad * 0.72)),
+                r: 2 + (idx % 4),
+                shade: idx % 2 === 0 ? '#1c1917' : '#292524'
+            };
+        });
+
+        function createDeposit(preferredSpot = null) {
+            // Pick an unoccupied ore vein spot in the cave layout
+            let spot = preferredSpot;
+            if (!spot) {
+                const open = ORE_VEIN_SPOTS.filter(s =>
+                    !deposits.some(d => Math.hypot(d.x - s.x, d.y - s.y) < 52)
+                );
+                if (open.length === 0) return null;
+                spot = open[Math.floor(Math.random() * open.length)];
+            }
+
+            const type = ORE_TYPES[spot.tier] || ORE_TYPES.common;
+            const valMultiplier = state.gameMode === 'easy' ? 1.5 : 1;
 
             return {
-                x: 100 + Math.random() * (canvas.width - 200),
-                y: 100 + Math.random() * (canvas.height - 200),
-                size: 25 + Math.random() * 20,
-                hp: type.hp * (1 + state.difficulty * 0.2), maxHp: type.hp * (1 + state.difficulty * 0.2),
-                type: type.id, colors: type.colors, val: Math.round(type.val * valMultiplier)
+                x: spot.x + (Math.random() - 0.5) * 14,
+                y: spot.y + (Math.random() - 0.5) * 14,
+                size: spot.tier === 'ruby' ? 28 : spot.tier === 'gold' ? 25 : 23,
+                hp: type.hp * (1 + state.difficulty * 0.2),
+                maxHp: type.hp * (1 + state.difficulty * 0.2),
+                type: type.id,
+                colors: type.colors,
+                val: Math.round(type.val * valMultiplier),
+                hitFlash: 0
             };
+        }
+
+        function seedCaveDeposits() {
+            deposits = [];
+            // Guarantee an immediate balanced layout across stone, gold, and ruby chambers
+            const starters = [0, 1, 3, 6, 8, 10, 11];
+            starters.forEach(idx => {
+                const d = createDeposit(ORE_VEIN_SPOTS[idx]);
+                if (d) deposits.push(d);
+            });
+        }
+
+        function resolveCaveCollisions(entityX, entityY, radius) {
+            let x = Math.max(CAVE_MARGIN + radius, Math.min(canvas.width - CAVE_MARGIN - radius, entityX));
+            let y = Math.max(CAVE_MARGIN + radius, Math.min(canvas.height - CAVE_MARGIN - radius, entityY));
+            for (const p of CAVE_PILLARS) {
+                const dx = x - p.x;
+                const dy = y - p.y;
+                const dist = Math.hypot(dx, dy);
+                const minDist = p.r + radius;
+                if (dist < minDist) {
+                    const safeDist = dist || 0.001;
+                    x = p.x + (dx / safeDist) * minDist;
+                    y = p.y + (dy / safeDist) * minDist;
+                }
+            }
+            return { x, y };
         }
 
         function createEnemy(key = null) {
             if (state.gameMode === 'peaceful') return null;
-            let pool = ['goblin'];
+            const pool = ['goblin'];
             if (state.difficulty >= 2) pool.push('orc');
             if (state.difficulty >= 4) pool.push('skeleton');
             if (state.difficulty >= 7) pool.push('demon');
             const typeKey = key || pool[Math.floor(Math.random() * pool.length)];
             const t = ENEMY_TEMPLATES[typeKey];
-            
+
             let diffScalar = 1 + (state.difficulty * 0.15);
             let speedScalar = 1;
-            
-            if(state.gameMode === 'easy') {
+            if (state.gameMode === 'easy') {
                 diffScalar *= 0.7;
                 speedScalar = 0.8;
             }
 
+            // Spawn from cave tunnels (north, south, west, east entrances)
+            const tunnelSpawns = [
+                { x: 450, y: 20 },
+                { x: 450, y: canvas.height - 20 },
+                { x: 20, y: 300 },
+                { x: canvas.width - 20, y: 300 }
+            ];
+            const sp = tunnelSpawns[Math.floor(Math.random() * tunnelSpawns.length)];
+
             return {
-                ...t, type: typeKey,
+                ...t,
+                type: typeKey,
                 speed: t.speed * speedScalar,
-                x: Math.random() > 0.5 ? -100 : canvas.width + 100, y: Math.random() * canvas.height,
-                hp: t.hp * (t.isBoss ? 1 : diffScalar), maxHp: t.hp * (t.isBoss ? 1 : diffScalar), lastAtk: 0
+                x: sp.x,
+                y: sp.y,
+                hp: t.hp * (t.isBoss ? 1 : diffScalar),
+                maxHp: t.hp * (t.isBoss ? 1 : diffScalar),
+                lastAtk: 0,
+                hitFlash: 0
             };
         }
 
-        function spawnParticles(x, y, color, count = 12) {
-            for(let i=0; i<count; i++) {
-                particles.push({
-                    x, y, vx: (Math.random() - 0.5) * 8, vy: (Math.random() - 0.5) * 8,
-                    life: 1.0, color, size: 2 + Math.random() * 3
-                });
+        function moveMiner(miner, mx, my) {
+            if (miner.down) return;
+            if (mx !== 0 || my !== 0) {
+                const len = Math.sqrt(mx * mx + my * my);
+                const currentSpeed = miner.baseSpeed * (1 + (state.speedLevel * 0.1));
+                miner.x += (mx / len) * currentSpeed;
+                miner.y += (my / len) * currentSpeed;
+                miner.bobPhase += 0.28;
             }
+            const cx = miner.x + miner.w / 2;
+            const cy = miner.y + miner.h / 2;
+            const resolved = resolveCaveCollisions(cx, cy, 18);
+            miner.x = resolved.x - miner.w / 2;
+            miner.y = resolved.y - miner.h / 2;
         }
 
-        // Logic
+        const DRILL_TAP_COOLDOWN_MS = 180;
+        const DRILL_HOLD_INTERVAL_MS = 460;
+
+        function getDrillHeatParams() {
+            const protoMult =
+                state.gameMode === 'peaceful' ? 0.78 :
+                state.gameMode === 'easy' ? 0.88 :
+                state.gameMode === 'hardcore' ? 1.28 : 1.0;
+            const depthMult = 1 + (state.difficulty - 1) * 0.14;
+            return {
+                heatPerHit: Math.min(28, 9.5 * protoMult * depthMult),
+                coolRate: Math.max(0.22, 0.52 - (state.difficulty - 1) * 0.025) / Math.sqrt(protoMult),
+                overheatDmg: Math.round((4 + state.difficulty * 1.2) * (state.gameMode === 'hardcore' ? 1.3 : 1))
+            };
+        }
+
         function update() {
             if (state.inMenu || state.isPaused || state.isGameOver) return;
 
-            state.gameTime += 1/60;
+            state.gameTime += 1 / 60;
             const timeInterval = state.gameMode === 'easy' ? 60 : 40;
             const newDiff = Math.floor(state.gameTime / timeInterval) + 1;
             if (newDiff > state.difficulty) {
                 state.difficulty = newDiff;
+                bumpStat('difficultyLevel');
+                showToast(`Reached Depth Level ${state.difficulty}`);
                 if (state.difficulty % 5 === 0 && state.gameMode !== 'peaceful') triggerBoss();
             }
 
-            let mx = 0, my = 0;
-            if (keys['ArrowUp'] || keys['KeyW']) my -= 1;
-            if (keys['ArrowDown'] || keys['KeyS']) my += 1;
-            if (keys['ArrowLeft'] || keys['KeyA']) mx -= 1;
-            if (keys['ArrowRight'] || keys['KeyD']) mx += 1;
-            
-            if (mx !== 0 || my !== 0) {
-                const len = Math.sqrt(mx*mx + my*my);
-                const currentSpeed = char.baseSpeed * (1 + (state.speedLevel * 0.1));
-                char.x += (mx/len) * currentSpeed;
-                char.y += (my/len) * currentSpeed;
+            // Player 1 movement (WASD always; Arrows also control P1 in 1-Player mode)
+            let mx1 = 0, my1 = 0;
+            if (keys['KeyW'] || (state.playerCount === 1 && keys['ArrowUp'])) my1 -= 1;
+            if (keys['KeyS'] || (state.playerCount === 1 && keys['ArrowDown'])) my1 += 1;
+            if (keys['KeyA'] || (state.playerCount === 1 && keys['ArrowLeft'])) mx1 -= 1;
+            if (keys['KeyD'] || (state.playerCount === 1 && keys['ArrowRight'])) mx1 += 1;
+            moveMiner(players[0], mx1, my1);
+
+            // Player 2 movement (Arrow keys in 2-Player mode)
+            if (state.playerCount === 2) {
+                let mx2 = 0, my2 = 0;
+                if (keys['ArrowUp']) my2 -= 1;
+                if (keys['ArrowDown']) my2 += 1;
+                if (keys['ArrowLeft']) mx2 -= 1;
+                if (keys['ArrowRight']) mx2 += 1;
+                moveMiner(players[1], mx2, my2);
+
+                // Teammate revive on touch
+                const p1 = players[0];
+                const p2 = players[1];
+                const distP = Math.hypot((p1.x - p2.x), (p1.y - p2.y));
+                if (distP < 42) {
+                    if (p1.down && !p2.down) {
+                        p1.down = false; p1.hp = 50;
+                        spawnParticles(p1.x + p1.w / 2, p1.y + p1.h / 2, '#38bdf8', 18);
+                        spawnFloatingText(p1.x + p1.w / 2, p1.y - 10, 'P1 REVIVED!', '#38bdf8');
+                    } else if (p2.down && !p1.down) {
+                        p2.down = false; p2.hp = 50;
+                        spawnParticles(p2.x + p2.w / 2, p2.y + p2.h / 2, '#fbbf24', 18);
+                        spawnFloatingText(p2.x + p2.w / 2, p2.y - 10, 'P2 REVIVED!', '#fbbf24');
+                    }
+                }
             }
 
-            char.x = Math.max(0, Math.min(canvas.width - char.w, char.x));
-            char.y = Math.max(0, Math.min(canvas.height - char.h, char.y));
+            const living = activePlayers().filter(p => !p.down);
 
             if (state.gameMode !== 'peaceful') {
-                enemies.forEach((e, i) => {
-                    const dx = (char.x + char.w/2) - e.x;
-                    const dy = (char.y + char.h/2) - e.y;
-                    const dist = Math.sqrt(dx*dx + dy*dy);
-                    e.x += (dx/dist) * e.speed; e.y += (dy/dist) * e.speed;
-                    if (dist < e.size/2 + 20 && Date.now() - e.lastAtk > 1000) {
-                        const mitigation = 1 - (state.shieldLevel * 0.1);
-                        char.hp -= (e.dmg * mitigation); e.lastAtk = Date.now();
-                        spawnParticles(char.x + char.w/2, char.y + char.h/2, '#ef4444', 15);
-                        if (char.hp <= 0) triggerGameOver();
+                for (let i = enemies.length - 1; i >= 0; i--) {
+                    const e = enemies[i];
+                    if (e.hitFlash > 0) e.hitFlash -= 1;
+                    if (living.length === 0) break;
+
+                    // Target closest living miner
+                    let target = living[0];
+                    let bestDist = Infinity;
+                    for (const p of living) {
+                        const d = Math.hypot((p.x + p.w / 2) - e.x, (p.y + p.h / 2) - e.y);
+                        if (d < bestDist) { bestDist = d; target = p; }
                     }
-                });
+
+                    const dx = (target.x + target.w / 2) - e.x;
+                    const dy = (target.y + target.h / 2) - e.y;
+                    const dist = Math.max(0.001, Math.hypot(dx, dy));
+                    e.x += (dx / dist) * e.speed;
+                    e.y += (dy / dist) * e.speed;
+
+                    if (dist < e.size / 2 + 19 && Date.now() - e.lastAtk > 950) {
+                        const mitigation = Math.max(0.2, 1 - (state.shieldLevel * 0.1));
+                        const dmg = e.dmg * mitigation;
+                        target.hp = Math.max(0, target.hp - dmg);
+                        target.hitFlash = 10;
+                        e.lastAtk = Date.now();
+                        spawnParticles(target.x + target.w / 2, target.y + target.h / 2, '#ef4444', 14);
+                        spawnFloatingText(target.x + target.w / 2, target.y - 8, `-${Math.round(dmg)}`, '#f87171');
+                        triggerCanvasShake();
+
+                        if (target.hp <= 0) {
+                            target.down = true;
+                            if (activePlayers().every(p => p.down)) {
+                                triggerGameOver();
+                            } else {
+                                showToast(`P${target.id} is down! Touch teammate to revive.`);
+                            }
+                        }
+                    }
+                }
 
                 const spawnRate = state.gameMode === 'easy' ? 0.99 : 0.985;
-                if (!state.bossActive && enemies.length < (state.gameMode === 'easy' ? 2 : 3) + state.difficulty && Math.random() > spawnRate) {
+                const cap = (state.gameMode === 'easy' ? 2 : 3) + state.difficulty + (state.playerCount === 2 ? 2 : 0);
+                if (!state.bossActive && enemies.length < cap && Math.random() > spawnRate) {
                     const newE = createEnemy();
-                    if(newE) enemies.push(newE);
+                    if (newE) enemies.push(newE);
                 }
             } else {
                 enemies = [];
             }
 
-            if (deposits.length < 6 && Math.random() > 0.99) deposits.push(createDeposit());
+            // Held drill mining (slow, steady rhythm to prevent instant overheat)
+            const nowMs = Date.now();
+            if (keys['Space'] && !players[0].down && !players[0].overheated) {
+                if (nowMs - players[0].lastMineTime >= DRILL_HOLD_INTERVAL_MS) {
+                    handleMiningFor(players[0], true);
+                }
+            }
+            if (state.playerCount === 2 && (keys['Enter'] || keys['Numpad0']) && !players[1].down && !players[1].overheated) {
+                if (nowMs - players[1].lastMineTime >= DRILL_HOLD_INTERVAL_MS) {
+                    handleMiningFor(players[1], true);
+                }
+            }
+
+            // Drill cooling & overheat damage ticks (active in ALL gamemodes)
+            const heatParams = getDrillHeatParams();
+            for (const p of activePlayers()) {
+                if (p.down) continue;
+                const coolDelay = p.overheated ? 220 : DRILL_HOLD_INTERVAL_MS + 90;
+                if (nowMs - p.lastMineTime > coolDelay && p.heat > 0) {
+                    p.heat = Math.max(0, p.heat - heatParams.coolRate);
+                    if (p.overheated && p.heat <= 35) {
+                        p.overheated = false;
+                        spawnFloatingText(p.x + p.w / 2, p.y - 16, 'COOLED', '#34d399');
+                    }
+                }
+                if (p.overheated && nowMs - p.overheatDmgTick > 460) {
+                    p.overheatDmgTick = nowMs;
+                    const dmg = heatParams.overheatDmg;
+                    p.hp = Math.max(0, p.hp - dmg);
+                    p.hitFlash = 8;
+                    spawnParticles(p.x + p.w / 2, p.y + p.h / 2, '#f97316', 10);
+                    spawnFloatingText(p.x + p.w / 2, p.y - 12, `OVERHEAT -${dmg}`, '#fb923c');
+                    triggerCanvasShake();
+                    if (p.hp <= 0) {
+                        p.down = true;
+                        p.heat = 0;
+                        p.overheated = false;
+                        if (activePlayers().every(m => m.down)) {
+                            triggerGameOver();
+                        } else {
+                            showToast(`P${p.id} overheated and is down! Touch teammate to revive.`);
+                        }
+                    }
+                }
+            }
+
+            if (deposits.length < (state.playerCount === 2 ? 9 : 7) && Math.random() > 0.98) {
+                const d = createDeposit();
+                if (d) deposits.push(d);
+            }
+
             checkAchievements();
         }
 
         function triggerBoss() {
             document.getElementById('bossWarning').style.display = 'block';
             enemies = [];
+            triggerCanvasShake();
             setTimeout(() => {
                 document.getElementById('bossWarning').style.display = 'none';
-                if(state.gameMode === 'peaceful') return;
+                if (state.gameMode === 'peaceful' || state.inMenu || state.isGameOver) return;
                 state.bossActive = true;
                 const boss = createEnemy('boss1');
-                boss.x = canvas.width / 2; boss.y = -100;
+                boss.x = canvas.width / 2;
+                boss.y = -80;
                 enemies = [boss];
                 document.getElementById('bossUI').style.display = 'block';
                 document.getElementById('bossName').textContent = boss.name;
-            }, 3000);
+            }, 2800);
         }
 
-        function handleCombat() {
-            if (state.inMenu || state.isPaused || state.isGameOver || state.gameMode === 'peaceful') return;
-            enemies.forEach((e, i) => {
-                const dist = Math.sqrt((char.x + char.w/2 - e.x)**2 + (char.y + char.h/2 - e.y)**2);
-                if (dist < 100) {
+        function handleCombatFor(miner) {
+            if (state.inMenu || state.isPaused || state.isGameOver || miner.down || state.gameMode === 'peaceful') return;
+            const cx = miner.x + miner.w / 2;
+            const cy = miner.y + miner.h / 2;
+            miner.actionAnim = 1;
+            miner.actionType = 'attack';
+            spawnShockwave(cx, cy, 102, '#fb7185');
+
+            for (let i = enemies.length - 1; i >= 0; i--) {
+                const e = enemies[i];
+                const dist = Math.hypot(cx - e.x, cy - e.y);
+                if (dist < 104 + e.size * 0.35) {
                     e.hp -= state.combatPower;
-                    spawnParticles(e.x, e.y, '#fff', 8);
+                    e.hitFlash = 6;
+                    spawnParticles(e.x, e.y, '#ffffff', 8);
+                    spawnFloatingText(e.x, e.y - 16, `-${state.combatPower}`, '#fca5a5');
                     if (e.hp <= 0) {
-                        state.money += e.reward; state.totalEarned += e.reward; state.enemiesDefeated++;
-                        if (e.isBoss) { state.bossCount++; state.bossActive = false; document.getElementById('bossUI').style.display = 'none'; }
+                        state.money += e.reward;
+                        state.totalEarned += e.reward;
+                        state.enemiesDefeated++;
+                        spawnParticles(e.x, e.y, '#f59e0b', 18);
+                        spawnFloatingText(e.x, e.y - 26, `+$${e.reward}`, '#fde047');
+                        if (e.isBoss) {
+                            state.bossCount++;
+                            state.bossActive = false;
+                            document.getElementById('bossUI').style.display = 'none';
+                            showToast('Boss Defeated! +$3,000');
+                        }
                         enemies.splice(i, 1);
                     }
                 }
-            });
+            }
         }
 
-        function handleMining() {
-            if (state.inMenu || state.isPaused || state.isGameOver) return;
-            deposits.forEach((d, i) => {
-                const dist = Math.sqrt((char.x + char.w/2 - d.x)**2 + (char.y + char.h/2 - d.y)**2);
-                if (dist < 80) {
-                    d.hp -= state.miningPower;
-                    spawnParticles(d.x, d.y, d.colors[1], 5);
-                    if (d.hp <= 0) { state.ore += d.val; state.oreMined += d.val; deposits.splice(i, 1); }
+        function handleMiningFor(miner, isHeld = false) {
+            if (state.inMenu || state.isPaused || state.isGameOver || miner.down) return;
+            const nowMs = Date.now();
+            const minInterval = isHeld ? DRILL_HOLD_INTERVAL_MS : DRILL_TAP_COOLDOWN_MS;
+            if (nowMs - miner.lastMineTime < minInterval) return;
+
+            const heatParams = getDrillHeatParams();
+            const cx = miner.x + miner.w / 2;
+            const cy = miner.y + miner.h / 2;
+
+            miner.lastMineTime = nowMs;
+            miner.heat = Math.min(100, miner.heat + heatParams.heatPerHit);
+
+            if (miner.heat >= 100) {
+                const wasOverheated = miner.overheated;
+                miner.overheated = true;
+                if (!wasOverheated) {
+                    miner.overheatDmgTick = nowMs;
+                    spawnFloatingText(cx, miner.y - 18, 'OVERHEAT!', '#ef4444');
+                    showToast(`P${miner.id} drill overheated! Let it cool down.`);
                 }
-            });
+                if (!isHeld) {
+                    const burstDmg = heatParams.overheatDmg;
+                    miner.hp = Math.max(0, miner.hp - burstDmg);
+                    miner.hitFlash = 8;
+                    spawnParticles(cx, cy, '#ef4444', 10);
+                    spawnFloatingText(cx, miner.y - 8, `-${burstDmg}`, '#f87171');
+                    triggerCanvasShake();
+                    if (miner.hp <= 0) {
+                        miner.down = true;
+                        miner.heat = 0;
+                        miner.overheated = false;
+                        if (activePlayers().every(m => m.down)) {
+                            triggerGameOver();
+                        }
+                    }
+                }
+                return;
+            }
+
+            miner.actionAnim = 1;
+            miner.actionType = 'mine';
+            spawnShockwave(cx, cy, 80, miner.heat > 75 ? '#f97316' : miner.visorColor);
+
+            for (let i = deposits.length - 1; i >= 0; i--) {
+                const d = deposits[i];
+                const dist = Math.hypot(cx - d.x, cy - d.y);
+                if (dist < 84) {
+                    d.hp -= state.miningPower;
+                    d.hitFlash = 6;
+                    spawnParticles(d.x, d.y, d.colors[1], 7);
+                    if (d.hp <= 0) {
+                        state.ore += d.val;
+                        state.oreMined += d.val;
+                        spawnParticles(d.x, d.y, d.colors[2], 16);
+                        spawnFloatingText(d.x, d.y - 14, `+${d.val} ORE`, '#7dd3fc');
+                        deposits.splice(i, 1);
+                    }
+                }
+            }
         }
 
-        function render() {
-            ctx.fillStyle = '#0c0a09'; ctx.fillRect(0,0,canvas.width,canvas.height);
-            deposits.forEach(d => drawCrystal(ctx, d.x, d.y, d.size, d.colors));
-            enemies.forEach(e => {
-                ctx.save(); ctx.translate(e.x, e.y); MOB_RENDERERS[e.type](ctx, e); ctx.restore();
+        function sellOre() {
+            if (state.ore <= 0) return;
+            const gain = state.ore * state.oreValue;
+            state.money += gain;
+            state.totalEarned += gain;
+            state.ore = 0;
+            bumpStat('money');
+            const p = players[0];
+            spawnFloatingText(p.x + p.w / 2, p.y - 16, `+$${gain}`, '#4ade80');
+            showToast(`Sold ore for +$${gain}`);
+            updateUI();
+        }
+
+        function drawMiner(miner, now) {
+            const cx = miner.x + miner.w / 2;
+            const cy = miner.y + miner.h / 2;
+            const bob = miner.down ? 0 : Math.sin(miner.bobPhase) * 2.5;
+
+            ctx.save();
+            ctx.translate(cx, cy + bob);
+
+            if (!miner.down) {
+                const grad = ctx.createRadialGradient(0, 0, 0, 0, 0, miner.lightRadius);
+                grad.addColorStop(0, miner.id === 1 ? 'rgba(56,189,248,0.16)' : 'rgba(251,191,36,0.16)');
+                grad.addColorStop(1, 'transparent');
+                ctx.fillStyle = grad;
+                ctx.beginPath();
+                ctx.arc(0, 0, miner.lightRadius, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            if (miner.down) {
+                ctx.globalAlpha = 0.55 + Math.sin(now * 0.01) * 0.25;
+                ctx.strokeStyle = '#ef4444';
+                ctx.lineWidth = 2;
+                ctx.setLineDash([4, 4]);
+                ctx.beginPath();
+                ctx.arc(0, 0, 26, 0, Math.PI * 2);
+                ctx.stroke();
+                ctx.setLineDash([]);
+            }
+
+            // Body
+            ctx.fillStyle = miner.hitFlash > 0 ? '#ef4444' : miner.bodyColor;
+            ctx.beginPath();
+            ctx.roundRect(-14, -18, 28, 34, 6);
+            ctx.fill();
+
+            // Helmet visor
+            ctx.fillStyle = miner.visorColor;
+            ctx.beginPath();
+            ctx.roundRect(-9, -23, 18, 8, 3);
+            ctx.fill();
+
+            // Action recoil accent
+            if (miner.actionAnim > 0) {
+                ctx.strokeStyle = miner.actionType === 'attack' ? '#fb7185' : miner.visorColor;
+                ctx.lineWidth = 2.5;
+                ctx.globalAlpha = miner.actionAnim;
+                ctx.beginPath();
+                ctx.arc(0, 0, 26 + (1 - miner.actionAnim) * 14, 0, Math.PI * 2);
+                ctx.stroke();
+                miner.actionAnim = Math.max(0, miner.actionAnim - 0.12);
+                ctx.globalAlpha = 1;
+            }
+
+            // Shield ring
+            if (state.shieldLevel > 0 && !miner.down) {
+                ctx.strokeStyle = `rgba(168, 85, 247, ${0.22 + Math.min(0.6, state.shieldLevel * 0.1)})`;
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.arc(0, 0, 30, 0, Math.PI * 2);
+                ctx.stroke();
+            }
+
+            // Drill heat ring around miner when warming up
+            if (!miner.down && miner.heat > 12) {
+                const heatFrac = Math.min(1, miner.heat / 100);
+                ctx.strokeStyle = miner.overheated ? '#ef4444' : miner.heat > 72 ? '#f97316' : '#fbbf24';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.arc(0, 0, 35, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * heatFrac);
+                ctx.stroke();
+            }
+
+            // Player label
+            if (state.playerCount === 2 || miner.down) {
+                ctx.fillStyle = miner.down ? '#fca5a5' : miner.visorColor;
+                ctx.font = '700 10px "JetBrains Mono", monospace';
+                ctx.textAlign = 'center';
+                ctx.fillText(miner.down ? 'REVIVE' : `P${miner.id}`, 0, -29);
+            }
+
+            ctx.restore();
+            if (miner.hitFlash > 0) miner.hitFlash -= 1;
+        }
+
+        function drawCaveEnvironment(ctx, now) {
+            // Deep stone floor gradient
+            const floorGrad = ctx.createRadialGradient(450, 300, 60, 450, 300, 520);
+            floorGrad.addColorStop(0, '#1c1917');
+            floorGrad.addColorStop(0.65, '#131110');
+            floorGrad.addColorStop(1, '#090807');
+            ctx.fillStyle = floorGrad;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Subtle stone floor pebbles
+            for (const pb of CAVE_PEBBLES) {
+                ctx.fillStyle = pb.shade;
+                ctx.beginPath();
+                ctx.arc(pb.x, pb.y, pb.r, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // Outer rock walls
+            ctx.strokeStyle = '#292524';
+            ctx.lineWidth = 84;
+            ctx.strokeRect(0, 0, canvas.width, canvas.height);
+            ctx.strokeStyle = '#44403c';
+            ctx.lineWidth = 3;
+            ctx.strokeRect(CAVE_MARGIN - 2, CAVE_MARGIN - 2, canvas.width - (CAVE_MARGIN - 2) * 2, canvas.height - (CAVE_MARGIN - 2) * 2);
+
+            // Carved tunnel openings (north, south, west, east)
+            ctx.fillStyle = '#0c0a09';
+            ctx.fillRect(408, 0, 84, CAVE_MARGIN + 2);
+            ctx.fillRect(408, canvas.height - CAVE_MARGIN - 2, 84, CAVE_MARGIN + 2);
+            ctx.fillRect(0, 258, CAVE_MARGIN + 2, 84);
+            ctx.fillRect(canvas.width - CAVE_MARGIN - 2, 258, CAVE_MARGIN + 2, 84);
+
+            // Subtle ore vein alcove markers showing where stone/gold/ruby veins naturally sit
+            for (const spot of ORE_VEIN_SPOTS) {
+                const c = spot.tier === 'ruby' ? 'rgba(239,68,68,0.16)' : spot.tier === 'gold' ? 'rgba(245,158,11,0.16)' : 'rgba(148,163,184,0.14)';
+                ctx.fillStyle = c;
+                ctx.beginPath();
+                ctx.ellipse(spot.x, spot.y, 34, 24, 0, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // Central base camp grate pad
+            ctx.save();
+            ctx.translate(450, 300);
+            ctx.fillStyle = 'rgba(30, 41, 59, 0.55)';
+            ctx.strokeStyle = 'rgba(56, 189, 248, 0.35)';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(0, 0, 56, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+            ctx.strokeStyle = 'rgba(148, 163, 184, 0.16)';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.arc(0, 0, 38, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.fillStyle = 'rgba(148, 163, 184, 0.45)';
+            ctx.font = '700 9px "JetBrains Mono", monospace';
+            ctx.textAlign = 'center';
+            ctx.fillText('BASE CAMP', 0, 4);
+            ctx.restore();
+
+            // Flickering wall torches
+            for (const t of CAVE_TORCHES) {
+                const flicker = 0.85 + Math.sin(now * 0.008 + t.x) * 0.15;
+                const glow = ctx.createRadialGradient(t.x, t.y, 2, t.x, t.y, 68 * flicker);
+                glow.addColorStop(0, 'rgba(251, 191, 36, 0.32)');
+                glow.addColorStop(1, 'transparent');
+                ctx.fillStyle = glow;
+                ctx.beginPath();
+                ctx.arc(t.x, t.y, 68 * flicker, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = '#fbbf24';
+                ctx.beginPath();
+                ctx.arc(t.x, t.y, 4, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // Solid rocky pillars inside the cavern
+            for (const p of CAVE_PILLARS) {
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.fillStyle = 'rgba(0,0,0,0.45)';
+                ctx.beginPath();
+                ctx.ellipse(4, 8, p.r * 1.05, p.r * 0.9, 0, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = '#292524';
+                ctx.strokeStyle = '#57534e';
+                ctx.lineWidth = 2.5;
+                ctx.beginPath();
+                ctx.arc(0, 0, p.r, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.fillStyle = '#3f3a37';
+                ctx.beginPath();
+                ctx.arc(-p.r * 0.22, -p.r * 0.22, p.r * 0.52, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        function render(now = performance.now()) {
+            drawCaveEnvironment(ctx, now);
+
+            // Subtle ambient cave dust
+            for (const dust of ambientDust) {
+                dust.x += dust.vx;
+                dust.y += dust.vy;
+                if (dust.y < 0) { dust.y = canvas.height; dust.x = Math.random() * canvas.width; }
+                if (dust.x < 0) dust.x = canvas.width;
+                if (dust.x > canvas.width) dust.x = 0;
+                ctx.fillStyle = `rgba(214, 211, 209, ${dust.alpha})`;
+                ctx.beginPath();
+                ctx.arc(dust.x, dust.y, dust.r, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // Shockwaves
+            for (let i = shockwaves.length - 1; i >= 0; i--) {
+                const s = shockwaves[i];
+                ctx.save();
+                ctx.globalAlpha = s.life * 0.65;
+                ctx.strokeStyle = s.color;
+                ctx.lineWidth = 2.5;
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                ctx.stroke();
+                ctx.restore();
+                s.r += (s.maxRadius - s.r) * 0.25;
+                s.life -= 0.08;
+                if (s.life <= 0) shockwaves.splice(i, 1);
+            }
+
+            deposits.forEach(d => drawCrystal(ctx, d, now));
+
+            for (const e of enemies) {
+                ctx.save();
+                ctx.translate(e.x, e.y);
+                MOB_RENDERERS[e.type](ctx, e);
+                ctx.restore();
                 if (e.isBoss) {
-                    const pct = (e.hp/e.maxHp)*100;
+                    const pct = (e.hp / e.maxHp) * 100;
                     document.getElementById('bossHPBar').style.width = Math.max(0, pct) + '%';
                     document.getElementById('bossHPText').textContent = Math.max(0, Math.ceil(e.hp));
                 }
-            });
-
-            // Draw Character
-            ctx.save(); ctx.translate(char.x + char.w/2, char.y + char.h/2);
-            const grad = ctx.createRadialGradient(0, 0, 0, 0, 0, char.lightRadius);
-            grad.addColorStop(0, 'rgba(255,255,255,0.15)'); grad.addColorStop(1, 'transparent');
-            ctx.fillStyle = grad; ctx.beginPath(); ctx.arc(0, 0, char.lightRadius, 0, Math.PI*2); ctx.fill();
-            
-            // Character visual
-            ctx.fillStyle = '#334155'; ctx.fillRect(-14, -20, 28, 35);
-            ctx.fillStyle = '#0ea5e9'; ctx.fillRect(-8, -25, 16, 6);
-            
-            // Shield effect
-            if(state.shieldLevel > 0) {
-                ctx.strokeStyle = `rgba(168, 85, 247, ${0.2 + state.shieldLevel * 0.1})`;
-                ctx.lineWidth = 2;
-                ctx.beginPath();
-                ctx.arc(0, 0, 30, 0, Math.PI*2);
-                ctx.stroke();
             }
-            ctx.restore();
 
-            particles.forEach((p, i) => {
-                ctx.globalAlpha = p.life; ctx.fillStyle = p.color; ctx.fillRect(p.x, p.y, p.size, p.size);
-                p.x += p.vx; p.y += p.vy; p.life -= 0.02;
-                if(p.life <= 0) particles.splice(i, 1);
-            });
+            activePlayers().forEach(p => drawMiner(p, now));
+
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                ctx.globalAlpha = Math.max(0, p.life);
+                ctx.fillStyle = p.color;
+                ctx.fillRect(p.x, p.y, p.size, p.size);
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vx *= 0.96;
+                p.vy *= 0.96;
+                p.life -= 0.028;
+                if (p.life <= 0) particles.splice(i, 1);
+            }
             ctx.globalAlpha = 1;
 
-            if (state.isPaused && !state.isGameOver && !state.inMenu) {
-                ctx.fillStyle = 'rgba(0,0,0,0.6)'; ctx.fillRect(0,0,canvas.width,canvas.height);
-                ctx.fillStyle = '#fff'; ctx.font = 'bold 48px Cinzel'; ctx.textAlign = 'center';
-                ctx.fillText('PAUSED', canvas.width/2, canvas.height/2);
+            for (let i = floatingTexts.length - 1; i >= 0; i--) {
+                const ft = floatingTexts[i];
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, ft.life);
+                ctx.font = '700 13px "JetBrains Mono", monospace';
+                ctx.textAlign = 'center';
+                ctx.fillStyle = '#020617';
+                ctx.fillText(ft.text, ft.x + 1, ft.y + 1);
+                ctx.fillStyle = ft.color;
+                ctx.fillText(ft.text, ft.x, ft.y);
+                ctx.restore();
+                ft.y += ft.vy;
+                ft.life -= 0.022;
+                if (ft.life <= 0) floatingTexts.splice(i, 1);
             }
+
+            if (state.isPaused && !state.isGameOver && !state.inMenu) {
+                ctx.fillStyle = 'rgba(2, 6, 23, 0.68)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.fillStyle = '#f8fafc';
+                ctx.font = 'bold 46px Cinzel, serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('PAUSED', canvas.width / 2, canvas.height / 2);
+                ctx.fillStyle = '#94a3b8';
+                ctx.font = '600 13px "Plus Jakarta Sans", sans-serif';
+                ctx.fillText('Press P to resume', canvas.width / 2, canvas.height / 2 + 34);
+            }
+
             requestAnimationFrame(render);
         }
 
-        // State Handlers
         function triggerGameOver() {
             if (state.isGameOver) return;
             state.isGameOver = true;
-            document.getElementById('gameOverOverlay').classList.remove('hidden');
-            document.getElementById('gameOverOverlay').classList.add('flex');
+            const ov = document.getElementById('gameOverOverlay');
+            ov.classList.remove('hidden');
+            ov.classList.add('flex');
             const subtext = document.getElementById('gameOverSubtext');
             if (state.gameMode === 'hardcore') {
-                subtext.innerHTML = "Your journey ends here.<br><span class='text-red-400 font-bold'>HARDCORE WIPE: All progress lost.</span>";
+                subtext.innerHTML = "Your run ends here.<br><span class='text-red-400 font-bold'>HARDCORE WIPE: All progress cleared.</span>";
             } else {
-                subtext.innerHTML = `Recovered to base.<br><span class='text-emerald-400 font-bold'>Checkpoint: Depth ${state.difficulty}</span>`;
+                subtext.innerHTML = `Recovered to surface base.<br><span class='text-emerald-400 font-bold'>Checkpoint saved at Depth ${state.difficulty}</span>`;
             }
         }
 
         function restartGame() {
-            document.getElementById('gameOverOverlay').classList.add('hidden');
-            if (state.gameMode === 'hardcore') {
-                localStorage.removeItem('miningTycoon_hardcore');
-                state = { ...initialState, gameMode: 'hardcore', inMenu: false };
+            const ov = document.getElementById('gameOverOverlay');
+            ov.classList.add('hidden');
+            ov.classList.remove('flex');
+            const mode = state.gameMode;
+            const playerCount = state.playerCount;
+            if (mode === 'hardcore') {
+                localStorage.removeItem('miningTycoon_' + mode);
+                state = { ...initialState, gameMode: mode, playerCount, inMenu: false };
             } else {
-                const currentDiff = state.difficulty;
-                const mode = state.gameMode;
-                state = { ...initialState, gameMode: mode, inMenu: false, difficulty: currentDiff };
+                state = { ...initialState, gameMode: mode, playerCount, inMenu: false, difficulty: state.difficulty };
             }
-            char.hp = 100; enemies = []; updateUI();
+            players[0] = createMiner(1, 412, 276, '#38bdf8', '#334155');
+            players[1] = createMiner(2, 460, 276, '#fbbf24', '#44403c');
+            enemies = [];
+            seedCaveDeposits();
+            document.getElementById('bossUI').style.display = 'none';
+            updateUI();
         }
 
-        function startGame(mode) {
-            state.gameMode = mode;
-            if (!loadGameData(mode)) {
-                state = { ...initialState, gameMode: mode, inMenu: false };
-                // Adjust base costs for easy mode
-                if(mode === 'easy') {
+        function startGame(mode, continueSave = false) {
+            const chosenPlayers = selectedMenuPlayers || 1;
+            const loaded = continueSave ? loadGameData(mode) : false;
+            if (!loaded) {
+                if (!continueSave) {
+                    localStorage.removeItem('miningTycoon_' + mode);
+                }
+                state = { ...initialState, gameMode: mode, playerCount: chosenPlayers, inMenu: false };
+                if (mode === 'easy') {
                     state.pickCost = 15; state.valCost = 35; state.combatCost = 30; state.healCost = 15;
                 }
+                players[0] = createMiner(1, 412, 276, '#38bdf8', '#334155');
+                players[1] = createMiner(2, 460, 276, '#fbbf24', '#44403c');
+                enemies = [];
+                seedCaveDeposits();
             }
-            state.inMenu = false; state.isPaused = false; state.isGameOver = false;
+            state.playerCount = chosenPlayers;
+            state.inMenu = false;
+            state.isPaused = false;
+            state.isGameOver = false;
+            players[0].down = false;
+            players[1].down = false;
+            players[0].overheated = false;
+            players[1].overheated = false;
+            players[0].heat = 0;
+            players[1].heat = 0;
+            if (players[0].hp <= 0) players[0].hp = 100;
+            if (players[1].hp <= 0) players[1].hp = 100;
+            if (deposits.length < 3) {
+                seedCaveDeposits();
+            }
+
             document.getElementById('mainMenu').classList.add('hidden');
             document.getElementById('modeSelectorContainer').classList.remove('hidden');
             document.getElementById('protocolSwitcher').value = mode;
-            char.hp = 100;
+            document.getElementById('activePlayersLabel').textContent = state.playerCount === 2 ? '2P CO-OP' : '1P SOLO';
+            document.getElementById('hpSegmentP2').classList.toggle('hidden', state.playerCount !== 2);
+            document.getElementById('heatSegmentP2').classList.toggle('hidden', state.playerCount !== 2);
             updateUI();
+            showToast(`${mode.toUpperCase()} · ${loaded ? 'Continued Run' : 'New Run'} (${state.playerCount}P)`);
         }
 
         function switchProtocol(newMode) {
             if (state.inMenu) return;
             saveGameData();
-            startGame(newMode);
-            showToast(`Switched to ${newMode.toUpperCase()} Protocol`);
+            startGame(newMode, Boolean(localStorage.getItem('miningTycoon_' + newMode)));
         }
 
         function saveGameData() {
-            if(state.isGameOver || state.inMenu) return;
-            const saveData = { state, char, achievements: ACHIEVEMENTS.map(a => a.earned) };
+            if (state.isGameOver || state.inMenu) return;
+            const saveData = { state, players, achievements: ACHIEVEMENTS.map(a => a.earned) };
             localStorage.setItem('miningTycoon_' + state.gameMode, JSON.stringify(saveData));
         }
 
         function loadGameData(mode) {
             const raw = localStorage.getItem('miningTycoon_' + mode);
-            if (raw) {
-                try {
-                    const data = JSON.parse(raw);
-                    state = data.state;
-                    Object.assign(char, data.char);
-                    data.achievements.forEach((earned, i) => { if(ACHIEVEMENTS[i]) ACHIEVEMENTS[i].earned = earned; });
-                    return true;
-                } catch(e) { return false; }
+            if (!raw) return false;
+            try {
+                const data = JSON.parse(raw);
+                if (!data.state) return false;
+                state = { ...initialState, ...data.state };
+                if (Array.isArray(data.players) && data.players.length === 2) {
+                    Object.assign(players[0], data.players[0]);
+                    Object.assign(players[1], data.players[1]);
+                } else if (data.char) {
+                    Object.assign(players[0], data.char);
+                }
+                if (Array.isArray(data.achievements)) {
+                    data.achievements.forEach((earned, i) => {
+                        if (ACHIEVEMENTS[i]) ACHIEVEMENTS[i].earned = earned;
+                    });
+                }
+                return true;
+            } catch {
+                return false;
             }
-            return false;
         }
 
         function updateUI() {
-            document.getElementById('money').textContent = Math.floor(state.money);
-            document.getElementById('ore').textContent = state.ore;
+            const moneyVal = Math.floor(state.money);
+            const oreVal = state.ore;
+            const sellGain = oreVal * state.oreValue;
+
+            if (lastSnapshot.money !== undefined && lastSnapshot.money !== moneyVal) bumpStat('money');
+            if (lastSnapshot.ore !== undefined && lastSnapshot.ore !== oreVal) bumpStat('ore');
+            lastSnapshot = { money: moneyVal, ore: oreVal };
+
+            document.getElementById('money').textContent = `$${moneyVal.toLocaleString()}`;
+            document.getElementById('ore').textContent = oreVal.toLocaleString();
             document.getElementById('miningPower').textContent = state.miningPower;
             document.getElementById('combatPower').textContent = state.combatPower;
-            document.getElementById('oreValue').textContent = state.oreValue;
-            document.getElementById('hp').textContent = Math.max(0, Math.floor(char.hp));
+            document.getElementById('oreValue').textContent = `${state.oreValue}x`;
             document.getElementById('difficultyLevel').textContent = state.difficulty;
-            document.getElementById('pickCost').textContent = state.pickCost;
-            document.getElementById('valCost').textContent = state.valCost;
-            document.getElementById('combatCost').textContent = state.combatCost;
-            document.getElementById('healCost').textContent = state.healCost;
-            document.getElementById('speedCost').textContent = state.speedCost;
-            document.getElementById('shieldCost').textContent = state.shieldCost;
-            
-            const hpPct = (char.hp/char.maxHp)*100;
-            document.getElementById('healthFill').style.width = Math.max(0, hpPct) + '%';
+
+            const p1Pct = Math.max(0, Math.round((players[0].hp / players[0].maxHp) * 100));
+            const p2Pct = Math.max(0, Math.round((players[1].hp / players[1].maxHp) * 100));
+            document.getElementById('hp').textContent = state.playerCount === 2 ? `${p1Pct}/${p2Pct}` : `${Math.max(0, Math.floor(players[0].hp))}`;
+
+            document.getElementById('healthFillP1').style.width = `${p1Pct}%`;
+            document.getElementById('hpLabelP1').textContent = state.playerCount === 2
+                ? (players[0].down ? 'P1 DOWN' : `P1 ${p1Pct}%`)
+                : `HULL ${p1Pct}%`;
+
+            document.getElementById('healthFillP2').style.width = `${p2Pct}%`;
+            document.getElementById('hpLabelP2').textContent = players[1].down ? 'P2 DOWN' : `P2 ${p2Pct}%`;
+
+            // Drill heat gauges
+            const h1 = Math.round(Math.max(0, Math.min(100, players[0].heat)));
+            const h2 = Math.round(Math.max(0, Math.min(100, players[1].heat)));
+            const hf1 = document.getElementById('heatFillP1');
+            const hf2 = document.getElementById('heatFillP2');
+            hf1.style.width = `${h1}%`;
+            hf1.classList.toggle('heat-overheated', players[0].overheated);
+            document.getElementById('heatLabelP1').textContent = players[0].overheated
+                ? `OVERHEAT! ${h1}%`
+                : (state.playerCount === 2 ? `P1 HEAT ${h1}%` : `DRILL HEAT ${h1}%`);
+
+            hf2.style.width = `${h2}%`;
+            hf2.classList.toggle('heat-overheated', players[1].overheated);
+            document.getElementById('heatLabelP2').textContent = players[1].overheated ? `P2 OVERHEAT! ${h2}%` : `P2 HEAT ${h2}%`;
+
+            // Exchange Ore button live formatting
+            const sellBtn = document.getElementById('sellButton');
+            sellBtn.disabled = oreVal <= 0;
+            sellBtn.classList.toggle('has-ore', oreVal > 0);
+            document.getElementById('sellPreview').textContent = `+$${sellGain.toLocaleString()}`;
+
+            // Costs & affordability highlight
+            const upgrades = [
+                ['upgradePickaxe', 'pickCost', state.pickCost],
+                ['upgradeValue', 'valCost', state.valCost],
+                ['upgradeCombat', 'combatCost', state.combatCost],
+                ['upgradeSpeed', 'speedCost', state.speedCost],
+                ['upgradeShield', 'shieldCost', state.shieldCost],
+                ['healBtn', 'healCost', state.healCost]
+            ];
+            for (const [btnId, costId, cost] of upgrades) {
+                document.getElementById(costId).textContent = cost.toLocaleString();
+                const el = document.getElementById(btnId);
+                el.classList.toggle('affordable', state.money >= cost);
+            }
         }
 
         function togglePause() {
             if (state.isGameOver || state.inMenu) return;
             state.isPaused = !state.isPaused;
-            document.getElementById('pauseButton').innerHTML = state.isPaused ? '▶ RESUME' : '⏸ PAUSE (P)';
+            document.getElementById('pauseButton').textContent = state.isPaused ? 'Resume (P)' : 'Pause (P)';
         }
 
+        let toastTimer = null;
         function showToast(msg, isAchievement = false) {
             const t = document.getElementById('toast');
-            t.innerHTML = isAchievement ? `🏆 <b>ACHIEVEMENT:</b><br>${msg}` : msg;
+            t.innerHTML = isAchievement ? `<span class="text-amber-400">TROPHY UNLOCKED</span><br>${msg}` : msg;
             t.classList.add('show');
-            setTimeout(() => t.classList.remove('show'), 3000);
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
         }
 
         function getProgress(type) {
@@ -762,63 +2004,336 @@
 
         function checkAchievements() {
             ACHIEVEMENTS.forEach(ach => {
-                if (!ach.earned && getProgress(ach.type) >= ach.target) { ach.earned = true; showToast(ach.title, true); saveGameData(); }
+                if (!ach.earned && getProgress(ach.type) >= ach.target) {
+                    ach.earned = true;
+                    showToast(ach.title, true);
+                    saveGameData();
+                }
             });
         }
 
-        // Shop Logic
         function buyHeal() {
-            if(state.money >= state.healCost && char.hp < char.maxHp) { 
-                state.money -= state.healCost; 
-                char.hp = Math.min(100, char.hp + 25); 
-                state.healsUsed++; 
-                return true;
-            }
-            return false;
+            const needy = activePlayers().filter(p => !p.down && p.hp < p.maxHp);
+            if (state.money < state.healCost || needy.length === 0) return false;
+            state.money -= state.healCost;
+            needy.forEach(p => {
+                p.hp = Math.min(p.maxHp, p.hp + 25);
+                spawnFloatingText(p.x + p.w / 2, p.y - 10, '+25 HP', '#4ade80');
+            });
+            state.healsUsed++;
+            updateUI();
+            return true;
         }
 
         // Event Listeners
+        document.getElementById('menuBtn').onclick = openMainMenu;
         document.getElementById('achievementsBtn').onclick = () => {
-            if (!state.isPaused) togglePause();
+            if (!state.inMenu && !state.isPaused) togglePause();
             document.getElementById('achievementList').innerHTML = ACHIEVEMENTS.map(ach => `
-                <div class="p-3 rounded-lg border flex items-center justify-between ${ach.earned ? 'bg-amber-900/20 border-amber-500' : 'bg-slate-800/50 border-slate-700 opacity-60'}">
-                    <div><p class="text-sm font-bold ${ach.earned ? 'text-amber-400' : 'text-slate-400'}">${ach.title}</p>
-                    <p class="text-[10px] text-slate-500">${ach.desc}</p></div>
-                    <span>${ach.earned ? '★' : '🔒'}</span>
+                <div class="p-3.5 rounded-xl border flex items-center justify-between transition-colors ${ach.earned ? 'bg-amber-900/20 border-amber-500/70' : 'bg-slate-800/45 border-slate-700 opacity-70'}">
+                    <div>
+                        <p class="text-sm font-bold ${ach.earned ? 'text-amber-400' : 'text-slate-300'}">${ach.title}</p>
+                        <p class="text-xs text-slate-400 mt-0.5">${ach.desc}</p>
+                    </div>
+                    <span class="text-sm font-bold ${ach.earned ? 'text-amber-400' : 'text-slate-500'}">${ach.earned ? 'Earned' : 'Locked'}</span>
                 </div>
             `).join('');
             document.getElementById('achievementModal').classList.replace('hidden', 'flex');
         };
-
-        document.getElementById('closeAchievements').onclick = () => document.getElementById('achievementModal').classList.replace('flex', 'hidden');
+        document.getElementById('closeAchievements').onclick = () => {
+            document.getElementById('achievementModal').classList.replace('flex', 'hidden');
+        };
         document.getElementById('pauseButton').onclick = togglePause;
-        document.getElementById('sellButton').onclick = () => { if(state.ore > 0) { const g = state.ore * state.oreValue; state.money += g; state.totalEarned += g; state.ore = 0; }};
-        
-        document.getElementById('upgradePickaxe').onclick = () => { if(state.money >= state.pickCost) { state.money -= state.pickCost; state.miningPower++; state.upgradesBought++; state.pickCost = Math.floor(state.pickCost * 1.8); }};
-        document.getElementById('upgradeCombat').onclick = () => { if(state.money >= state.combatCost) { state.money -= state.combatCost; state.combatPower += 5; state.upgradesBought++; state.combatCost = Math.floor(state.combatCost * 1.8); }};
-        document.getElementById('upgradeValue').onclick = () => { if(state.money >= state.valCost) { state.money -= state.valCost; state.oreValue++; state.upgradesBought++; state.valCost = Math.floor(state.valCost * 2); }};
-        document.getElementById('upgradeSpeed').onclick = () => { if(state.money >= state.speedCost) { state.money -= state.speedCost; state.speedLevel++; state.upgradesBought++; state.speedCost = Math.floor(state.speedCost * 2.5); }};
-        document.getElementById('upgradeShield').onclick = () => { if(state.money >= state.shieldCost) { state.money -= state.shieldCost; state.shieldLevel++; state.upgradesBought++; state.shieldCost = Math.floor(state.shieldCost * 3); }};
+        document.getElementById('sellButton').onclick = sellOre;
+
+        document.getElementById('upgradePickaxe').onclick = () => {
+            if (state.money >= state.pickCost) {
+                state.money -= state.pickCost; state.miningPower++; state.upgradesBought++;
+                state.pickCost = Math.floor(state.pickCost * 1.8);
+                bumpStat('miningPower'); updateUI();
+            }
+        };
+        document.getElementById('upgradeCombat').onclick = () => {
+            if (state.money >= state.combatCost) {
+                state.money -= state.combatCost; state.combatPower += 5; state.upgradesBought++;
+                state.combatCost = Math.floor(state.combatCost * 1.8);
+                bumpStat('combatPower'); updateUI();
+            }
+        };
+        document.getElementById('upgradeValue').onclick = () => {
+            if (state.money >= state.valCost) {
+                state.money -= state.valCost; state.oreValue++; state.upgradesBought++;
+                state.valCost = Math.floor(state.valCost * 2);
+                bumpStat('oreValue'); updateUI();
+            }
+        };
+        document.getElementById('upgradeSpeed').onclick = () => {
+            if (state.money >= state.speedCost) {
+                state.money -= state.speedCost; state.speedLevel++; state.upgradesBought++;
+                state.speedCost = Math.floor(state.speedCost * 2.5);
+                updateUI();
+            }
+        };
+        document.getElementById('upgradeShield').onclick = () => {
+            if (state.money >= state.shieldCost) {
+                state.money -= state.shieldCost; state.shieldLevel++; state.upgradesBought++;
+                state.shieldCost = Math.floor(state.shieldCost * 3);
+                updateUI();
+            }
+        };
         document.getElementById('healBtn').onclick = buyHeal;
 
         window.addEventListener('keydown', e => {
-            if (state.inMenu) return;
-            
-            // P for Pause
-            if (e.code === 'KeyP') togglePause();
-            
-            if (state.isGameOver || state.isPaused) return;
-            
-            keys[e.code] = true;
-            if (e.code === 'Space') handleMining();
-            if (e.code === 'KeyQ') handleCombat();
-            if (e.code === 'KeyS') document.getElementById('sellButton').click();
-            if (e.code === 'KeyH') buyHeal();
-        });
-        window.addEventListener('keyup', e => keys[e.code] = false);
+            if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code) && !state.inMenu) {
+                e.preventDefault();
+            }
 
-        setInterval(update, 1000/60);
-        setInterval(updateUI, 100);
+            if (state.inMenu) return;
+
+            if (e.code === 'KeyP') {
+                togglePause();
+                return;
+            }
+            if (state.isGameOver || state.isPaused) return;
+
+            keys[e.code] = true;
+
+            // Player 1 controls (ignore OS key-repeat on drill so holding mines slowly via update loop)
+            if (e.code === 'Space' && !e.repeat) handleMiningFor(players[0], false);
+            if (e.code === 'KeyQ' && !e.repeat) handleCombatFor(players[0]);
+            if (e.code === 'KeyE' && !e.repeat) sellOre();
+            if (e.code === 'KeyH' && !e.repeat) buyHeal();
+
+            // Player 2 controls (active in 2-Player mode)
+            if (state.playerCount === 2) {
+                if ((e.code === 'Enter' || e.code === 'Numpad0') && !e.repeat) handleMiningFor(players[1], false);
+                if ((e.code === 'Slash' || e.code === 'ShiftRight') && !e.repeat) handleCombatFor(players[1]);
+                if (e.code === 'Period' && !e.repeat) sellOre();
+                if (e.code === 'BracketRight' && !e.repeat) buyHeal();
+            }
+        });
+        window.addEventListener('keyup', e => {
+            keys[e.code] = false;
+        });
+
+        // Domain-warped FBM liquid swirl WebGL background (inspired by joe.talaiver.com)
+        (function initSwirlBackground() {
+            const bgCanvas = document.getElementById('swirlBg');
+            if (!bgCanvas) return;
+            const gl = bgCanvas.getContext('webgl', {
+                alpha: true,
+                antialias: false,
+                depth: false,
+                stencil: false,
+                preserveDrawingBuffer: false,
+                powerPreference: 'low-power'
+            });
+            if (!gl) {
+                bgCanvas.style.display = 'none';
+                return;
+            }
+
+            const vertSrc = `
+                attribute vec2 a_position;
+                varying vec2 v_uv;
+                void main() {
+                    v_uv = a_position * 0.5 + 0.5;
+                    gl_Position = vec4(a_position, 0.0, 1.0);
+                }
+            `;
+            const fragSrc = `
+                #ifdef GL_FRAGMENT_PRECISION_HIGH
+                precision highp float;
+                #else
+                precision mediump float;
+                #endif
+                varying vec2 v_uv;
+                uniform vec2 u_resolution;
+                uniform float u_time;
+
+                float hash(vec2 p) {
+                    p = fract(p * vec2(123.34, 456.21));
+                    p += dot(p, p + 45.32);
+                    return fract(p.x * p.y);
+                }
+
+                float noise(vec2 p) {
+                    vec2 i = floor(p);
+                    vec2 f = fract(p);
+                    vec2 u = f * f * (3.0 - 2.0 * f);
+                    float a = hash(i);
+                    float b = hash(i + vec2(1.0, 0.0));
+                    float c = hash(i + vec2(0.0, 1.0));
+                    float d = hash(i + vec2(1.0, 1.0));
+                    return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+                }
+
+                const mat2 OCTAVE_ROT = mat2(0.80, 0.60, -0.60, 0.80);
+                float fbm(vec2 p) {
+                    float val = 0.0;
+                    float amp = 0.52;
+                    for (int i = 0; i < 4; i++) {
+                        val += amp * noise(p);
+                        p = OCTAVE_ROT * p * 2.03 + vec2(17.1, 31.7);
+                        amp *= 0.5;
+                    }
+                    return val;
+                }
+
+                void main() {
+                    // Rich navy-blue swirl palette
+                    vec3 colorBg = vec3(0.012, 0.035, 0.090);       // #030917 deep abyss navy
+                    vec3 colorMid = vec3(0.039, 0.102, 0.245);      // #0A1A3F midnight navy
+                    vec3 colorRoyal = vec3(0.098, 0.255, 0.615);    // #19419D royal navy blue
+                    vec3 colorAzure = vec3(0.086, 0.455, 0.875);    // #1674DF bright azure
+                    vec3 colorSky = vec3(0.220, 0.741, 0.973);      // #38BDF8 sky cyan accent
+
+                    float aspect = u_resolution.x / max(u_resolution.y, 1.0);
+                    vec2 p = (v_uv - 0.5) * vec2(aspect, 1.0);
+                    vec2 fieldUv = p * 1.48;
+                    float t = u_time;
+
+                    vec2 q = vec2(
+                        fbm(fieldUv + vec2(t * 0.85, -t * 0.55)),
+                        fbm(fieldUv + vec2(5.2, 1.3) + vec2(-t * 0.60, t * 0.72))
+                    );
+                    vec2 r = vec2(
+                        fbm(fieldUv + 2.25 * q + vec2(1.7, 9.2) + vec2(t * 0.45, t * 0.30)),
+                        fbm(fieldUv + 2.25 * q + vec2(8.3, 2.8) + vec2(-t * 0.38, -t * 0.25))
+                    );
+                    float f = fbm(fieldUv + 1.85 * r);
+
+                    float mixA = smoothstep(0.14, 0.86, q.x * 0.70 + v_uv.x * 0.30);
+                    float mixB = smoothstep(0.20, 0.88, r.y * 0.68 + (1.0 - v_uv.y) * 0.32);
+                    vec3 swirlWash = mix(colorRoyal, colorAzure, mixA);
+                    swirlWash = mix(swirlWash, colorSky, mixB * 0.46);
+
+                    vec3 midTone = mix(colorMid, swirlWash, 0.34);
+                    vec3 col = mix(colorBg, midTone, smoothstep(0.14, 0.84, f));
+
+                    float warpFold = smoothstep(0.26, 0.90, length(q) * 0.68 + f * 0.38);
+                    col = mix(col, mix(colorMid, colorRoyal, 0.58), warpFold * 0.58);
+
+                    float ribbon = smoothstep(0.48, 0.92, length(r) * 0.62 + f * 0.48);
+                    col = mix(col, swirlWash, clamp(ribbon * 0.46, 0.0, 0.56));
+
+                    float crest = smoothstep(0.60, 0.96, q.y * 0.56 + r.x * 0.54);
+                    col = mix(col, colorSky, clamp(crest * 0.22, 0.0, 0.28));
+
+                    // Subtle framing vignette + grain dithering
+                    float vig = smoothstep(1.62, 0.22, length(p));
+                    col = mix(colorBg, col, 0.66 + 0.34 * vig);
+                    float grain = (hash(gl_FragCoord.xy + fract(t * 13.7) * 251.0) - 0.5) * 0.015;
+                    col = clamp(col + grain, 0.0, 1.0);
+                    gl_FragColor = vec4(col, 1.0);
+                }
+            `;
+
+            const compile = (type, src) => {
+                const s = gl.createShader(type);
+                if (!s) return null;
+                gl.shaderSource(s, src);
+                gl.compileShader(s);
+                if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+                    gl.deleteShader(s);
+                    return null;
+                }
+                return s;
+            };
+            const vs = compile(gl.VERTEX_SHADER, vertSrc);
+            const fs = compile(gl.FRAGMENT_SHADER, fragSrc);
+            if (!vs || !fs) { bgCanvas.style.display = 'none'; return; }
+            const prog = gl.createProgram();
+            if (!prog) { bgCanvas.style.display = 'none'; return; }
+            gl.attachShader(prog, vs);
+            gl.attachShader(prog, fs);
+            gl.linkProgram(prog);
+            if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+                gl.deleteProgram(prog);
+                bgCanvas.style.display = 'none';
+                return;
+            }
+            gl.useProgram(prog);
+
+            const buf = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+            gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+            const posLoc = gl.getAttribLocation(prog, 'a_position');
+            gl.enableVertexAttribArray(posLoc);
+            gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
+
+            const uRes = gl.getUniformLocation(prog, 'u_resolution');
+            const uTime = gl.getUniformLocation(prog, 'u_time');
+
+            const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+            let reduce = reducedMotion.matches;
+            let rafId = 0;
+            let lastTs = 0;
+            let simTime = 0;
+            let lost = false;
+
+            const resize = () => {
+                if (lost) return;
+                const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+                const w = Math.max(1, Math.floor(window.innerWidth * dpr));
+                const h = Math.max(1, Math.floor(window.innerHeight * dpr));
+                if (bgCanvas.width !== w || bgCanvas.height !== h) {
+                    bgCanvas.width = w;
+                    bgCanvas.height = h;
+                    gl.viewport(0, 0, w, h);
+                }
+                if (reduce) drawFrame(0);
+            };
+
+            const drawFrame = (t) => {
+                if (lost) return;
+                gl.uniform2f(uRes, bgCanvas.width, bgCanvas.height);
+                gl.uniform1f(uTime, t);
+                gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+            };
+
+            const tick = (ts) => {
+                rafId = 0;
+                if (lost || document.hidden || reduce) { lastTs = 0; return; }
+                const dt = lastTs ? Math.min(0.05, (ts - lastTs) * 0.001) : 1 / 60;
+                lastTs = ts;
+                simTime += dt * 0.095;
+                drawFrame(simTime);
+                rafId = requestAnimationFrame(tick);
+            };
+
+            const syncLoop = () => {
+                if (lost) return;
+                if (reduce) {
+                    if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+                    resize();
+                    drawFrame(0);
+                    return;
+                }
+                if (document.hidden) {
+                    if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+                    return;
+                }
+                if (!rafId) { lastTs = 0; rafId = requestAnimationFrame(tick); }
+            };
+
+            window.addEventListener('resize', resize, { passive: true });
+            document.addEventListener('visibilitychange', syncLoop);
+            reducedMotion.addEventListener('change', e => { reduce = e.matches; syncLoop(); });
+            bgCanvas.addEventListener('webglcontextlost', e => {
+                e.preventDefault();
+                lost = true;
+                if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+                bgCanvas.style.display = 'none';
+            });
+
+            resize();
+            syncLoop();
+        })();
+
+        setMenuStep(1);
+        setInterval(update, 1000 / 60);
+        setInterval(updateUI, 120);
         setInterval(saveGameData, 5000);
         render();
     </script>
