@@ -9,7 +9,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT1H
 X-PUBLISHED-TTL:PT1H
 BEGIN:VEVENT
 UID:mvoiu5jiwyo8e@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261026
 DTEND;VALUE=DATE:20261027
 TRANSP:TRANSPARENT
@@ -19,7 +19,7 @@ DESCRIPTION:Status: turned_in\nClass: 0403_13102Y_Honors Biology-0012_2627
 END:VEVENT
 BEGIN:VEVENT
 UID:mvpaw9oifl11w@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261026
 DTEND;VALUE=DATE:20261027
 TRANSP:TRANSPARENT
@@ -33,7 +33,7 @@ URL:https://bcpss.instructure.com/calendar?include_contexts=course_45716&m
 END:VEVENT
 BEGIN:VEVENT
 UID:mvpaw9oien351@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261027
 DTEND;VALUE=DATE:20261028
 TRANSP:TRANSPARENT
@@ -47,7 +47,7 @@ URL:https://bcpss.instructure.com/calendar?include_contexts=course_46019&m
 END:VEVENT
 BEGIN:VEVENT
 UID:mvpaw9oikt456@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261027
 DTEND;VALUE=DATE:20261028
 TRANSP:TRANSPARENT
@@ -62,7 +62,7 @@ URL:https://bcpss.instructure.com/calendar?include_contexts=course_46019&m
 END:VEVENT
 BEGIN:VEVENT
 UID:mvpdzg3dufgxo@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261028
 DTEND;VALUE=DATE:20261029
 TRANSP:TRANSPARENT
@@ -72,7 +72,7 @@ DESCRIPTION:Status: turned_in\nClass: 0403_13102Y_Honors Biology-0012_2627
 END:VEVENT
 BEGIN:VEVENT
 UID:mvpe9r74ejgyg@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261029
 DTEND;VALUE=DATE:20261030
 TRANSP:TRANSPARENT
@@ -83,7 +83,7 @@ DESCRIPTION:Status: turned_in\nClass: 0403_08105Y_Honors English I-0003_26
 END:VEVENT
 BEGIN:VEVENT
 UID:mvpfdmk371b1s@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261027
 DTEND;VALUE=DATE:20261028
 TRANSP:TRANSPARENT
@@ -93,7 +93,7 @@ DESCRIPTION:Status: turned_in\nClass: Hon. MWH\nWrite a professional refle
 END:VEVENT
 BEGIN:VEVENT
 UID:mvqoqn0clnqyu@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261002
 DTEND;VALUE=DATE:20261003
 TRANSP:TRANSPARENT
@@ -121,7 +121,7 @@ URL:https://bcpss.instructure.com/calendar?include_contexts=course_45716&m
 END:VEVENT
 BEGIN:VEVENT
 UID:mvqpdesx5e818@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261030
 DTEND;VALUE=DATE:20261031
 TRANSP:TRANSPARENT
@@ -130,7 +130,7 @@ DESCRIPTION:Status: turned_in\nClass: Hon. MWH
 END:VEVENT
 BEGIN:VEVENT
 UID:mvqtnfc8o5tli@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261027
 DTEND;VALUE=DATE:20261028
 TRANSP:TRANSPARENT
@@ -139,7 +139,7 @@ DESCRIPTION:Status: turned_in\nSteps: 0/1 done
 END:VEVENT
 BEGIN:VEVENT
 UID:mvqv1ghnqeii0@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261027
 DTEND;VALUE=DATE:20261028
 TRANSP:TRANSPARENT
@@ -153,7 +153,7 @@ URL:https://bcpss.instructure.com/calendar?include_contexts=course_45092&m
 END:VEVENT
 BEGIN:VEVENT
 UID:mvqv1ghnn3ahj@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261027
 DTEND;VALUE=DATE:20261028
 TRANSP:TRANSPARENT
@@ -167,7 +167,7 @@ URL:https://bcpss.instructure.com/calendar?include_contexts=course_45092&m
 END:VEVENT
 BEGIN:VEVENT
 UID:mvs0b359yr3kx@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261029
 DTEND;VALUE=DATE:20261030
 TRANSP:TRANSPARENT
@@ -176,7 +176,7 @@ DESCRIPTION:Status: turned_in\nClass: Hon. MWH
 END:VEVENT
 BEGIN:VEVENT
 UID:mvs5qnd0st276@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261030
 DTEND;VALUE=DATE:20261031
 TRANSP:TRANSPARENT
@@ -186,7 +186,7 @@ DESCRIPTION:Status: turned_in\nClass: 0403_13102Y_Honors Biology-0012_2627
 END:VEVENT
 BEGIN:VEVENT
 UID:mvshk0m9k2qr4@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261030
 DTEND;VALUE=DATE:20261031
 TRANSP:TRANSPARENT
@@ -196,7 +196,7 @@ DESCRIPTION:Status: turned_in\nClass: 0403_13102Y_Honors Biology-0012_2627
 END:VEVENT
 BEGIN:VEVENT
 UID:mvsjsjutwoxs4@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261029
 DTEND;VALUE=DATE:20261030
 TRANSP:TRANSPARENT
@@ -205,7 +205,7 @@ DESCRIPTION:Status: turned_in\nClass: Hon. MWH
 END:VEVENT
 BEGIN:VEVENT
 UID:mvu4gys6izpup@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261102
 DTEND;VALUE=DATE:20261103
 TRANSP:TRANSPARENT
@@ -221,7 +221,7 @@ URL:https://bcpss.instructure.com/calendar?include_contexts=course_45304&m
 END:VEVENT
 BEGIN:VEVENT
 UID:mvuud3u9h4x7n@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261030
 DTEND;VALUE=DATE:20261031
 TRANSP:TRANSPARENT
@@ -235,7 +235,7 @@ URL:https://bcpss.instructure.com/calendar?include_contexts=course_46327&m
 END:VEVENT
 BEGIN:VEVENT
 UID:mvuug7rf66v9o@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261030
 DTEND;VALUE=DATE:20261031
 TRANSP:TRANSPARENT
@@ -246,7 +246,7 @@ DESCRIPTION:Status: turned_in\nClass: AP Computer Science Principles_SY26-
 END:VEVENT
 BEGIN:VEVENT
 UID:mvuvew2c1381c@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261102
 DTEND;VALUE=DATE:20261103
 TRANSP:TRANSPARENT
@@ -257,7 +257,7 @@ DESCRIPTION:Status: turned_in\nClass: 0403_06200Y_Honors Spanish I-0005_26
 END:VEVENT
 BEGIN:VEVENT
 UID:mvyd14q0twdkh@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261030
 DTEND;VALUE=DATE:20261031
 TRANSP:TRANSPARENT
@@ -271,7 +271,7 @@ URL:https://bcpss.instructure.com/calendar?include_contexts=course_45716&m
 END:VEVENT
 BEGIN:VEVENT
 UID:mvyd50ut3ium5@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261104
 DTEND;VALUE=DATE:20261105
 TRANSP:TRANSPARENT
@@ -280,7 +280,7 @@ DESCRIPTION:Status: turned_in\nClass: 0403_13102Y_Honors Biology-0012_2627
 END:VEVENT
 BEGIN:VEVENT
 UID:mvyd8kih0msgg@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261102
 DTEND;VALUE=DATE:20261103
 TRANSP:TRANSPARENT
@@ -290,7 +290,7 @@ DESCRIPTION:Status: turned_in\nClass: 0403_06200Y_Honors Spanish I-0005_26
 END:VEVENT
 BEGIN:VEVENT
 UID:mvz7378xtnttw@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261104
 DTEND;VALUE=DATE:20261105
 TRANSP:TRANSPARENT
@@ -301,7 +301,7 @@ DESCRIPTION:Status: turned_in\nClass: 0403_11207Y_Hon Ingenuity Proj Geome
 END:VEVENT
 BEGIN:VEVENT
 UID:mvzlsftl6gd3o@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261030
 DTEND;VALUE=DATE:20261031
 TRANSP:TRANSPARENT
@@ -310,7 +310,7 @@ DESCRIPTION:Status: turned_in
 END:VEVENT
 BEGIN:VEVENT
 UID:mvzltnq2es0li@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261030
 DTEND;VALUE=DATE:20261031
 TRANSP:TRANSPARENT
@@ -319,7 +319,7 @@ DESCRIPTION:Status: turned_in\nmissing
 END:VEVENT
 BEGIN:VEVENT
 UID:mvzludph2c1ux@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261030
 DTEND;VALUE=DATE:20261031
 TRANSP:TRANSPARENT
@@ -328,7 +328,7 @@ DESCRIPTION:Status: turned_in\nmissing
 END:VEVENT
 BEGIN:VEVENT
 UID:mvznihjq0cl7k@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261102
 DTEND;VALUE=DATE:20261103
 TRANSP:TRANSPARENT
@@ -342,7 +342,7 @@ URL:https://bcpss.instructure.com/calendar?include_contexts=course_45092&m
 END:VEVENT
 BEGIN:VEVENT
 UID:mvznihjqxiz5y@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261102
 DTEND;VALUE=DATE:20261103
 TRANSP:TRANSPARENT
@@ -356,7 +356,7 @@ URL:https://bcpss.instructure.com/calendar?include_contexts=course_45092&m
 END:VEVENT
 BEGIN:VEVENT
 UID:mw3l3wqevp3xg@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261110
 DTEND;VALUE=DATE:20261111
 TRANSP:TRANSPARENT
@@ -366,7 +366,7 @@ DESCRIPTION:Status: turned_in\nClass: Hon. MWH\nFrom Textbook Notes: pages
 END:VEVENT
 BEGIN:VEVENT
 UID:mw6il7wkhx6zk@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261104
 DTEND;VALUE=DATE:20261105
 TRANSP:TRANSPARENT
@@ -380,7 +380,7 @@ URL:https://bcpss.instructure.com/calendar?include_contexts=course_45716&m
 END:VEVENT
 BEGIN:VEVENT
 UID:mw6il7wkq02ug@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261105
 DTEND;VALUE=DATE:20261106
 TRANSP:TRANSPARENT
@@ -400,7 +400,7 @@ URL:https://bcpss.instructure.com/calendar?include_contexts=course_46019&m
 END:VEVENT
 BEGIN:VEVENT
 UID:mw6il7wksyc4t@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261105
 DTEND;VALUE=DATE:20261106
 TRANSP:TRANSPARENT
@@ -418,7 +418,7 @@ URL:https://bcpss.instructure.com/calendar?include_contexts=course_46327&m
 END:VEVENT
 BEGIN:VEVENT
 UID:mw9gh6lclt04r@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261109
 DTEND;VALUE=DATE:20261110
 TRANSP:TRANSPARENT
@@ -432,7 +432,7 @@ URL:https://bcpss.instructure.com/calendar?include_contexts=course_45716&m
 END:VEVENT
 BEGIN:VEVENT
 UID:mw9gh6lcq1aff@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261110
 DTEND;VALUE=DATE:20261111
 TRANSP:TRANSPARENT
@@ -447,7 +447,7 @@ URL:https://bcpss.instructure.com/calendar?include_contexts=course_46019&m
 END:VEVENT
 BEGIN:VEVENT
 UID:mw9gh6lcmd54j@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261110
 DTEND;VALUE=DATE:20261111
 TRANSP:TRANSPARENT
@@ -463,7 +463,7 @@ URL:https://bcpss.instructure.com/calendar?include_contexts=course_46019&m
 END:VEVENT
 BEGIN:VEVENT
 UID:mw9gh6lcun8xs@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261110
 DTEND;VALUE=DATE:20261111
 TRANSP:TRANSPARENT
@@ -484,7 +484,7 @@ URL:https://bcpss.instructure.com/calendar?include_contexts=course_46019&m
 END:VEVENT
 BEGIN:VEVENT
 UID:mw9glr2fcxmnu@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261111
 DTEND;VALUE=DATE:20261112
 TRANSP:TRANSPARENT
@@ -494,7 +494,7 @@ DESCRIPTION:Status: turned_in\nClass: 0403_13102Y_Honors Biology-0012_2627
 END:VEVENT
 BEGIN:VEVENT
 UID:mw9gu70qa8qo9@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261113
 DTEND;VALUE=DATE:20261114
 TRANSP:TRANSPARENT
@@ -503,7 +503,7 @@ DESCRIPTION:Status: turned_in\nClass: 0403_13102Y_Honors Biology-0012_2627
 END:VEVENT
 BEGIN:VEVENT
 UID:mw9qkrtzsf1fi@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261110
 DTEND;VALUE=DATE:20261111
 TRANSP:TRANSPARENT
@@ -518,7 +518,7 @@ URL:https://bcpss.instructure.com/calendar?include_contexts=course_45304&m
 END:VEVENT
 BEGIN:VEVENT
 UID:mw9qkrtztzyb8@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261110
 DTEND;VALUE=DATE:20261111
 TRANSP:TRANSPARENT
@@ -532,7 +532,7 @@ URL:https://bcpss.instructure.com/calendar?include_contexts=course_46019&m
 END:VEVENT
 BEGIN:VEVENT
 UID:mw9qfjyxc4amp@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261110
 DTEND;VALUE=DATE:20261111
 TRANSP:TRANSPARENT
@@ -546,7 +546,7 @@ URL:https://bcpss.instructure.com/calendar?include_contexts=course_46019&m
 END:VEVENT
 BEGIN:VEVENT
 UID:mw9qfjyxquro3@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261111
 DTEND;VALUE=DATE:20261112
 TRANSP:TRANSPARENT
@@ -568,7 +568,7 @@ URL:https://bcpss.instructure.com/calendar?include_contexts=course_46327&m
 END:VEVENT
 BEGIN:VEVENT
 UID:mwcafsz7v8yw2@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261112
 DTEND;VALUE=DATE:20261113
 TRANSP:TRANSPARENT
@@ -596,7 +596,7 @@ URL:https://bcpss.instructure.com/calendar?include_contexts=course_45716&m
 END:VEVENT
 BEGIN:VEVENT
 UID:mwcafsz77f0mz@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261112
 DTEND;VALUE=DATE:20261113
 TRANSP:TRANSPARENT
@@ -612,7 +612,7 @@ URL:https://bcpss.instructure.com/calendar?include_contexts=course_46019&m
 END:VEVENT
 BEGIN:VEVENT
 UID:mwca733dcdy96@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261113
 DTEND;VALUE=DATE:20261114
 TRANSP:TRANSPARENT
@@ -623,7 +623,7 @@ DESCRIPTION:Status: turned_in\nClass: 0403_11207Y_Hon Ingenuity Proj Geome
 END:VEVENT
 BEGIN:VEVENT
 UID:mwcl35tiuc0z8@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261112
 DTEND;VALUE=DATE:20261113
 TRANSP:TRANSPARENT
@@ -637,7 +637,7 @@ URL:https://bcpss.instructure.com/calendar?include_contexts=course_46019&m
 END:VEVENT
 BEGIN:VEVENT
 UID:mwcl35tidpn4z@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261112
 DTEND;VALUE=DATE:20261113
 TRANSP:TRANSPARENT
@@ -654,7 +654,7 @@ URL:https://bcpss.instructure.com/calendar?include_contexts=course_46019&m
 END:VEVENT
 BEGIN:VEVENT
 UID:mwdkqqublyopz@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261116
 DTEND;VALUE=DATE:20261117
 TRANSP:TRANSPARENT
@@ -665,7 +665,7 @@ DESCRIPTION:Status: turned_in\nDue at 08:00\nClass: 0403_11207Y_Hon Ingenu
 END:VEVENT
 BEGIN:VEVENT
 UID:mwdxguj9cdy5m@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261111
 DTEND;VALUE=DATE:20261112
 TRANSP:TRANSPARENT
@@ -681,7 +681,7 @@ URL:https://bcpss.instructure.com/calendar?include_contexts=course_45716&m
 END:VEVENT
 BEGIN:VEVENT
 UID:mwdxguj9n5874@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261112
 DTEND;VALUE=DATE:20261113
 TRANSP:TRANSPARENT
@@ -695,7 +695,7 @@ URL:https://bcpss.instructure.com/calendar?include_contexts=course_45092&m
 END:VEVENT
 BEGIN:VEVENT
 UID:mwdxguj9dumm2@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261112
 DTEND;VALUE=DATE:20261113
 TRANSP:TRANSPARENT
@@ -709,7 +709,7 @@ URL:https://bcpss.instructure.com/calendar?include_contexts=course_45092&m
 END:VEVENT
 BEGIN:VEVENT
 UID:mwdxguj9src41@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261112
 DTEND;VALUE=DATE:20261113
 TRANSP:TRANSPARENT
@@ -731,7 +731,7 @@ URL:https://bcpss.instructure.com/calendar?include_contexts=course_45092&m
 END:VEVENT
 BEGIN:VEVENT
 UID:mwdxguj9is2g4@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261116
 DTEND;VALUE=DATE:20261117
 TRANSP:TRANSPARENT
@@ -747,7 +747,7 @@ URL:https://bcpss.instructure.com/calendar?include_contexts=course_45304&m
 END:VEVENT
 BEGIN:VEVENT
 UID:mwi642w1zjaq3@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261113
 DTEND;VALUE=DATE:20261114
 TRANSP:TRANSPARENT
@@ -761,7 +761,7 @@ URL:https://bcpss.instructure.com/calendar?include_contexts=course_45716&m
 END:VEVENT
 BEGIN:VEVENT
 UID:mwi642w1p9dfe@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261113
 DTEND;VALUE=DATE:20261114
 TRANSP:TRANSPARENT
@@ -776,7 +776,7 @@ URL:https://bcpss.instructure.com/calendar?include_contexts=course_46019&m
 END:VEVENT
 BEGIN:VEVENT
 UID:mwi642w1oeuux@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261113
 DTEND;VALUE=DATE:20261114
 TRANSP:TRANSPARENT
@@ -793,7 +793,7 @@ URL:https://bcpss.instructure.com/calendar?include_contexts=course_46019&m
 END:VEVENT
 BEGIN:VEVENT
 UID:mwi642w15beyb@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261113
 DTEND;VALUE=DATE:20261114
 TRANSP:TRANSPARENT
@@ -807,7 +807,7 @@ URL:https://bcpss.instructure.com/calendar?include_contexts=course_46019&m
 END:VEVENT
 BEGIN:VEVENT
 UID:mwkra1nq1i720@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261117
 DTEND;VALUE=DATE:20261118
 TRANSP:TRANSPARENT
@@ -821,7 +821,7 @@ URL:https://bcpss.instructure.com/calendar?include_contexts=course_46327&m
 END:VEVENT
 BEGIN:VEVENT
 UID:mwkstgkgvrqyc@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261117
 DTEND;VALUE=DATE:20261118
 TRANSP:TRANSPARENT
@@ -835,7 +835,7 @@ URL:https://bcpss.instructure.com/calendar?include_contexts=course_45716&m
 END:VEVENT
 BEGIN:VEVENT
 UID:mwkuf7va8z2c2@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261117
 DTEND;VALUE=DATE:20261118
 TRANSP:TRANSPARENT
@@ -849,7 +849,7 @@ URL:https://bcpss.instructure.com/calendar?include_contexts=course_46019&m
 END:VEVENT
 BEGIN:VEVENT
 UID:mwn2vvrw3h685@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261117
 DTEND;VALUE=DATE:20261118
 TRANSP:TRANSPARENT
@@ -863,7 +863,7 @@ URL:https://bcpss.instructure.com/calendar?include_contexts=course_46019&m
 END:VEVENT
 BEGIN:VEVENT
 UID:mwn2vvrw7f0ar@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261117
 DTEND;VALUE=DATE:20261118
 TRANSP:TRANSPARENT
@@ -877,7 +877,7 @@ URL:https://bcpss.instructure.com/calendar?include_contexts=course_46019&m
 END:VEVENT
 BEGIN:VEVENT
 UID:mwn2vvrwshvhs@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261117
 DTEND;VALUE=DATE:20261118
 TRANSP:TRANSPARENT
@@ -891,7 +891,7 @@ URL:https://bcpss.instructure.com/calendar?include_contexts=course_46019&m
 END:VEVENT
 BEGIN:VEVENT
 UID:mwn2vvrwurvr9@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261120
 DTEND;VALUE=DATE:20261121
 TRANSP:TRANSPARENT
@@ -905,7 +905,7 @@ URL:https://bcpss.instructure.com/calendar?include_contexts=course_45304&m
 END:VEVENT
 BEGIN:VEVENT
 UID:mwn2vvrw8jox4@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261202
 DTEND;VALUE=DATE:20261203
 TRANSP:TRANSPARENT
@@ -925,7 +925,7 @@ URL:https://bcpss.instructure.com/calendar?include_contexts=course_46327&m
 END:VEVENT
 BEGIN:VEVENT
 UID:mx4o2395obt3n@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261119
 DTEND;VALUE=DATE:20261120
 TRANSP:TRANSPARENT
@@ -939,7 +939,7 @@ URL:https://bcpss.instructure.com/calendar?include_contexts=course_45716&m
 END:VEVENT
 BEGIN:VEVENT
 UID:mx4o2395m6593@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261119
 DTEND;VALUE=DATE:20261120
 TRANSP:TRANSPARENT
@@ -953,7 +953,7 @@ URL:https://bcpss.instructure.com/calendar?include_contexts=course_46019&m
 END:VEVENT
 BEGIN:VEVENT
 UID:mx4o2395mqvzl@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261120
 DTEND;VALUE=DATE:20261121
 TRANSP:TRANSPARENT
@@ -966,7 +966,7 @@ URL:https://bcpss.instructure.com/calendar?include_contexts=course_46019&m
 END:VEVENT
 BEGIN:VEVENT
 UID:mx4o23955m9ix@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261120
 DTEND;VALUE=DATE:20261121
 TRANSP:TRANSPARENT
@@ -980,7 +980,7 @@ URL:https://bcpss.instructure.com/calendar?include_contexts=course_46019&m
 END:VEVENT
 BEGIN:VEVENT
 UID:mx4o2395pak6a@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261120
 DTEND;VALUE=DATE:20261121
 TRANSP:TRANSPARENT
@@ -993,7 +993,7 @@ URL:https://bcpss.instructure.com/calendar?include_contexts=course_46019&m
 END:VEVENT
 BEGIN:VEVENT
 UID:mx4o2395e9r3c@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261120
 DTEND;VALUE=DATE:20261121
 TRANSP:TRANSPARENT
@@ -1014,7 +1014,7 @@ URL:https://bcpss.instructure.com/calendar?include_contexts=course_45092&m
 END:VEVENT
 BEGIN:VEVENT
 UID:mx4o23958wjie@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261123
 DTEND;VALUE=DATE:20261124
 TRANSP:TRANSPARENT
@@ -1028,7 +1028,7 @@ URL:https://bcpss.instructure.com/calendar?include_contexts=course_45716&m
 END:VEVENT
 BEGIN:VEVENT
 UID:mx4o2395vwmep@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261124
 DTEND;VALUE=DATE:20261125
 TRANSP:TRANSPARENT
@@ -1054,7 +1054,7 @@ URL:https://bcpss.instructure.com/calendar?include_contexts=course_45716&m
 END:VEVENT
 BEGIN:VEVENT
 UID:mx4o2395crlru@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261124
 DTEND;VALUE=DATE:20261125
 TRANSP:TRANSPARENT
@@ -1069,7 +1069,7 @@ URL:https://bcpss.instructure.com/calendar?include_contexts=course_45304&m
 END:VEVENT
 BEGIN:VEVENT
 UID:mx4o2395li6rr@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261124
 DTEND;VALUE=DATE:20261125
 TRANSP:TRANSPARENT
@@ -1083,7 +1083,7 @@ URL:https://bcpss.instructure.com/calendar?include_contexts=course_46019&m
 END:VEVENT
 BEGIN:VEVENT
 UID:mx4o2395djype@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261124
 DTEND;VALUE=DATE:20261125
 TRANSP:TRANSPARENT
@@ -1097,7 +1097,7 @@ URL:https://bcpss.instructure.com/calendar?include_contexts=course_46019&m
 END:VEVENT
 BEGIN:VEVENT
 UID:mx4o23957g4sb@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261124
 DTEND;VALUE=DATE:20261125
 TRANSP:TRANSPARENT
@@ -1110,7 +1110,7 @@ URL:https://bcpss.instructure.com/calendar?include_contexts=course_46019&m
 END:VEVENT
 BEGIN:VEVENT
 UID:mx4o23956yd04@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261124
 DTEND;VALUE=DATE:20261125
 TRANSP:TRANSPARENT
@@ -1125,7 +1125,7 @@ URL:https://bcpss.instructure.com/calendar?include_contexts=course_45092&m
 END:VEVENT
 BEGIN:VEVENT
 UID:mx4o2395yfqu1@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261130
 DTEND;VALUE=DATE:20261201
 TRANSP:TRANSPARENT
@@ -1139,7 +1139,7 @@ URL:https://bcpss.instructure.com/calendar?include_contexts=course_45716&m
 END:VEVENT
 BEGIN:VEVENT
 UID:mx4o2395t32a1@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261201
 DTEND;VALUE=DATE:20261202
 TRANSP:TRANSPARENT
@@ -1166,7 +1166,7 @@ URL:https://bcpss.instructure.com/calendar?include_contexts=course_46019&m
 END:VEVENT
 BEGIN:VEVENT
 UID:mx4o2395bh7un@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261201
 DTEND;VALUE=DATE:20261202
 TRANSP:TRANSPARENT
@@ -1193,7 +1193,7 @@ URL:https://bcpss.instructure.com/calendar?include_contexts=course_46019&m
 END:VEVENT
 BEGIN:VEVENT
 UID:mx4o23953t9uh@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261201
 DTEND;VALUE=DATE:20261202
 TRANSP:TRANSPARENT
@@ -1206,7 +1206,7 @@ URL:https://bcpss.instructure.com/calendar?include_contexts=course_46019&m
 END:VEVENT
 BEGIN:VEVENT
 UID:mx72nquef2we9@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261202
 DTEND;VALUE=DATE:20261203
 TRANSP:TRANSPARENT
@@ -1220,7 +1220,7 @@ URL:https://bcpss.instructure.com/calendar?include_contexts=course_45716&m
 END:VEVENT
 BEGIN:VEVENT
 UID:mx8zg6kpic64w@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261217
 DTEND;VALUE=DATE:20261218
 TRANSP:TRANSPARENT
@@ -1239,7 +1239,7 @@ URL:https://bcpss.instructure.com/calendar?include_contexts=course_45304&m
 END:VEVENT
 BEGIN:VEVENT
 UID:mx8zgbcf2ccrx@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261206
 DTEND;VALUE=DATE:20261207
 TRANSP:TRANSPARENT
@@ -1248,7 +1248,7 @@ DESCRIPTION:Status: turned_in
 END:VEVENT
 BEGIN:VEVENT
 UID:mx9fq1wwizpup@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261204
 DTEND;VALUE=DATE:20261205
 TRANSP:TRANSPARENT
@@ -1262,7 +1262,7 @@ URL:https://bcpss.instructure.com/calendar?include_contexts=course_45716&m
 END:VEVENT
 BEGIN:VEVENT
 UID:mxep8y699okvh@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261207
 DTEND;VALUE=DATE:20261208
 TRANSP:TRANSPARENT
@@ -1276,7 +1276,7 @@ URL:https://bcpss.instructure.com/calendar?include_contexts=course_45092&m
 END:VEVENT
 BEGIN:VEVENT
 UID:mxep8y69kquh7@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261207
 DTEND;VALUE=DATE:20261208
 TRANSP:TRANSPARENT
@@ -1290,7 +1290,7 @@ URL:https://bcpss.instructure.com/calendar?include_contexts=course_45092&m
 END:VEVENT
 BEGIN:VEVENT
 UID:mxep8y691ex6x@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261207
 DTEND;VALUE=DATE:20261208
 TRANSP:TRANSPARENT
@@ -1313,7 +1313,7 @@ URL:https://bcpss.instructure.com/calendar?include_contexts=course_45092&m
 END:VEVENT
 BEGIN:VEVENT
 UID:mxep8y69umjsk@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261207
 DTEND;VALUE=DATE:20261208
 TRANSP:TRANSPARENT
@@ -1336,7 +1336,7 @@ URL:https://bcpss.instructure.com/calendar?include_contexts=course_45092&m
 END:VEVENT
 BEGIN:VEVENT
 UID:mxep8y69z3o2m@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261207
 DTEND;VALUE=DATE:20261208
 TRANSP:TRANSPARENT
@@ -1354,7 +1354,7 @@ URL:https://bcpss.instructure.com/calendar?include_contexts=course_45092&m
 END:VEVENT
 BEGIN:VEVENT
 UID:mxep8y69ebwqa@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261209
 DTEND;VALUE=DATE:20261210
 TRANSP:TRANSPARENT
@@ -1381,7 +1381,7 @@ URL:https://bcpss.instructure.com/calendar?include_contexts=course_45716&m
 END:VEVENT
 BEGIN:VEVENT
 UID:mxhhupskfbint@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261208
 DTEND;VALUE=DATE:20261209
 TRANSP:TRANSPARENT
@@ -1395,7 +1395,7 @@ URL:https://bcpss.instructure.com/calendar?include_contexts=course_45716&m
 END:VEVENT
 BEGIN:VEVENT
 UID:mxhhz6w4qeh4r@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261210
 DTEND;VALUE=DATE:20261211
 TRANSP:TRANSPARENT
@@ -1405,7 +1405,7 @@ DESCRIPTION:Status: turned_in\nClass: AP Computer Science Principles_SY26-
 END:VEVENT
 BEGIN:VEVENT
 UID:mxhhzwkmk6zh4@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261215
 DTEND;VALUE=DATE:20261216
 TRANSP:TRANSPARENT
@@ -1414,7 +1414,7 @@ DESCRIPTION:Status: doing\nClass: 0403_06200Y_Honors Spanish I-0005_2627
 END:VEVENT
 BEGIN:VEVENT
 UID:mxhi1iqc1t2jf@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261211
 DTEND;VALUE=DATE:20261212
 TRANSP:TRANSPARENT
@@ -1423,7 +1423,7 @@ DESCRIPTION:Status: turned_in\nClass: Hon. MWH\nSteps: 0/1 done
 END:VEVENT
 BEGIN:VEVENT
 UID:mxhiadwyzkaxi@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261211
 DTEND;VALUE=DATE:20261212
 TRANSP:TRANSPARENT
@@ -1432,7 +1432,7 @@ DESCRIPTION:Status: turned_in\nClass: Hon. MWH
 END:VEVENT
 BEGIN:VEVENT
 UID:mxj14pki87j5f@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261210
 DTEND;VALUE=DATE:20261211
 TRANSP:TRANSPARENT
@@ -1446,7 +1446,7 @@ URL:https://bcpss.instructure.com/calendar?include_contexts=course_45716&m
 END:VEVENT
 BEGIN:VEVENT
 UID:mxj14u46x71l4@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261217
 DTEND;VALUE=DATE:20261218
 TRANSP:TRANSPARENT
@@ -1455,7 +1455,7 @@ DESCRIPTION:Status: todo\nClass: Hon. MWH
 END:VEVENT
 BEGIN:VEVENT
 UID:mxnr8dkumgnh4@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261211
 DTEND;VALUE=DATE:20261212
 TRANSP:TRANSPARENT
@@ -1470,7 +1470,7 @@ URL:https://bcpss.instructure.com/calendar?include_contexts=course_45092&m
 END:VEVENT
 BEGIN:VEVENT
 UID:mxnrgdd5gm53d@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261214
 DTEND;VALUE=DATE:20261215
 TRANSP:TRANSPARENT
@@ -1484,7 +1484,7 @@ URL:https://bcpss.instructure.com/calendar?include_contexts=course_45716&m
 END:VEVENT
 BEGIN:VEVENT
 UID:mxnrgdd5qjj08@roman.talaiver.com
-DTSTAMP:20261214T210531Z
+DTSTAMP:20261231T161259Z
 DTSTART;VALUE=DATE:20261215
 DTEND;VALUE=DATE:20261216
 TRANSP:TRANSPARENT
@@ -1494,5 +1494,197 @@ DESCRIPTION:Status: turned_in\nClass: AP Computer Science Principles_SY26-
  month=12&year=2026#assignment_2649753
 URL:https://bcpss.instructure.com/calendar?include_contexts=course_46019&m
  onth=12&year=2026#assignment_2649753
+END:VEVENT
+BEGIN:VEVENT
+UID:mybrj4vaj01e4@roman.talaiver.com
+DTSTAMP:20261231T161259Z
+DTSTART;VALUE=DATE:20261215
+DTEND;VALUE=DATE:20261216
+TRANSP:TRANSPARENT
+SUMMARY:HW: Examen Unidad 2 (0403_06200Y_Honors Spanish I-0005_2627)
+DESCRIPTION:Status: todo\nClass: 0403_06200Y_Honors Spanish I-0005_2627\nh
+ ttps://bcpss.instructure.com/calendar?include_contexts=course_45092&month
+ =12&year=2026#assignment_2651664
+URL:https://bcpss.instructure.com/calendar?include_contexts=course_45092&m
+ onth=12&year=2026#assignment_2651664
+END:VEVENT
+BEGIN:VEVENT
+UID:mybrj4va4jfso@roman.talaiver.com
+DTSTAMP:20261231T161259Z
+DTSTART;VALUE=DATE:20261216
+DTEND;VALUE=DATE:20261217
+TRANSP:TRANSPARENT
+SUMMARY:Classwork: CW #28-Special Parallelograms - (Wayground) (0403_11207
+ Y_Hon Ingenuity Proj Geometry-0001_2627)
+DESCRIPTION:Status: todo\nClass: 0403_11207Y_Hon Ingenuity Proj Geometry-0
+ 001_2627\nhttps://bcpss.instructure.com/calendar?include_contexts=course_
+ 45716&month=12&year=2026#assignment_2652297
+URL:https://bcpss.instructure.com/calendar?include_contexts=course_45716&m
+ onth=12&year=2026#assignment_2652297
+END:VEVENT
+BEGIN:VEVENT
+UID:mybrj4vawzuyu@roman.talaiver.com
+DTSTAMP:20261231T161259Z
+DTSTART;VALUE=DATE:20261217
+DTEND;VALUE=DATE:20261218
+TRANSP:TRANSPARENT
+SUMMARY:HW: Un sueter feo de navidad (0403_06200Y_Honors Spanish I-0005_26
+ 27)
+DESCRIPTION:Status: todo\nClass: 0403_06200Y_Honors Spanish I-0005_2627\nC
+ hristmas in Latin America – Research Assignment for an UGLY Sweater\n\nOb
+ jective\n\nUse Google to research how Christmas (la Navidad) is celebrate
+ d in the Latin American country you chose at the beginning of the year.\n
+ \n* Open Google and search using your country's name along with specific 
+ keywords (for example: "Christmas traditions in [Country]"\, "traditional
+  Christmas food in [Country]"\, or "December holidays in [Country]").\n\n
+ * Use reliable sources such as cultural websites\, travel guides\, encycl
+ opedias\, or news articles—avoid relying only on quick search snippets or
+  unverified blogs.\n\n* Answer all 8 questions below in your own words IN
+  ENGLISH using complete sentences. Be sure to include specific details an
+ d local Spanish terms where appropriate.\n\nResearch Questions\n\n* Tradi
+ tions: What are two Christmas traditions in this country?\n\n* Food & Dri
+ nk: Name two traditional Christmas foods and one traditional drink.\n\n* 
+ Music & Dance: What music\, dances\, or songs are part of the celebration
+ ?\n\nhttps://bcpss.instructure.com/calendar?include_contexts=course_45092
+ &month=12&year=2026#assignment_2653664
+URL:https://bcpss.instructure.com/calendar?include_contexts=course_45092&m
+ onth=12&year=2026#assignment_2653664
+END:VEVENT
+BEGIN:VEVENT
+UID:mybrj4vanpmvo@roman.talaiver.com
+DTSTAMP:20261231T161259Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20261219
+TRANSP:TRANSPARENT
+SUMMARY:Classwork: CW #29 - Properties of Trapezoids - (Wayground) (0403_1
+ 1207Y_Hon Ingenuity Proj Geometry-0001_2627)
+DESCRIPTION:Status: todo\nClass: 0403_11207Y_Hon Ingenuity Proj Geometry-0
+ 001_2627\nhttps://bcpss.instructure.com/calendar?include_contexts=course_
+ 45716&month=12&year=2026#assignment_2654113
+URL:https://bcpss.instructure.com/calendar?include_contexts=course_45716&m
+ onth=12&year=2026#assignment_2654113
+END:VEVENT
+BEGIN:VEVENT
+UID:mybrj4vadpkza@roman.talaiver.com
+DTSTAMP:20261231T161259Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20261219
+TRANSP:TRANSPARENT
+SUMMARY:HW: 12/18 Closure (AP Computer Science Principles_SY26-27)
+DESCRIPTION:Status: todo\nClass: AP Computer Science Principles_SY26-27\nh
+ ttps://bcpss.instructure.com/calendar?include_contexts=course_46019&month
+ =12&year=2026#assignment_2654448
+URL:https://bcpss.instructure.com/calendar?include_contexts=course_46019&m
+ onth=12&year=2026#assignment_2654448
+END:VEVENT
+BEGIN:VEVENT
+UID:mybrj4va7jbw6@roman.talaiver.com
+DTSTAMP:20261231T161259Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20261219
+TRANSP:TRANSPARENT
+SUMMARY:Quiz: Homeostasis Storyline Quiz 1 (P2-Honors Biology-Avery) (0403
+ _13102Y_Honors Biology-0012_2627)
+DESCRIPTION:Status: todo\nDue at 11:00\nClass: 0403_13102Y_Honors Biology-
+ 0012_2627\nhttps://bcpss.instructure.com/calendar?include_contexts=course
+ _46327&month=12&year=2026#assignment_2647714
+URL:https://bcpss.instructure.com/calendar?include_contexts=course_46327&m
+ onth=12&year=2026#assignment_2647714
+END:VEVENT
+BEGIN:VEVENT
+UID:mybrj4vauqlcz@roman.talaiver.com
+DTSTAMP:20261231T161259Z
+DTSTART;VALUE=DATE:20261221
+DTEND;VALUE=DATE:20261222
+TRANSP:TRANSPARENT
+SUMMARY:Project: Unit II Honors Presentational Speaking Progress Monitor (
+ 0403_06200Y_Honors Spanish I-0005_2627)
+DESCRIPTION:Status: todo\nClass: 0403_06200Y_Honors Spanish I-0005_2627\nY
+ our Scenario:\n\nBaltimore City Public Schools has decided to create a we
+ bsite for the ESOL Newcomer Student Center that includes videos in Spanis
+ h for parents who don’t speak English.  They have asked Spanish classes t
+ hroughout the district to create videos to show what typical American sch
+ ools are like in the district. They will choose the best videos to be pub
+ lished on the website. \n\nAfter introducing your school\, you will want 
+ to include: \n\n* Descriptions of classes offered at your school \n\n* In
+ formation about the schedule at your school \n\n* Tell what the teachers 
+ are like \n\nBe sure to include anything else you think might be helpful 
+ for parents to learn and why they should send their children to school in
+  BCPSS. \n\nYour Task:\n\nCreate a video in Spanish that introduces your 
+ school to Spanish-speaking parents. Your goal is to welcome and inform fa
+ milies\, and help them feel confident about sending their children to a B
+ altimore City school.\n\nWhat to Include:\n\nIn your video\, say:\n\n* An
+  i\nhttps://bcpss.instructure.com/calendar?include_contexts=course_45092&
+ month=12&year=2026#assignment_1404791
+URL:https://bcpss.instructure.com/calendar?include_contexts=course_45092&m
+ onth=12&year=2026#assignment_1404791
+END:VEVENT
+BEGIN:VEVENT
+UID:mybrj4vag1l6t@roman.talaiver.com
+DTSTAMP:20261231T161259Z
+DTSTART;VALUE=DATE:20261221
+DTEND;VALUE=DATE:20261222
+TRANSP:TRANSPARENT
+SUMMARY:Project: Unit II Honors Presentational Writing Progress Monitor (0
+ 403_06200Y_Honors Spanish I-0005_2627)
+DESCRIPTION:Status: todo\nClass: 0403_06200Y_Honors Spanish I-0005_2627\nY
+ our Scenario:\n\nYou and your best friend are going to a school in Ecuado
+ r for a short home stay next summer. In order to introduce yourselves\, y
+ ou and your host family have decided to exchange profiles via e-mail.  Yo
+ u have offered to include your friend’s profile in your letter because hi
+ s/her computer crashed last week. \n\nYour Task:\n\nWrite an email in Spa
+ nish to your future host family. Include a short profile about yourself a
+ nd your best friend\, so your hosts know who you both are before you arri
+ ve.\n\nWhat to Include:\n\nIn your email\, tell:\n\n* Your names\n\n* You
+ r ages\n\n* Where you are from\n\n* Your physical characteristics (hair\,
+  eyes\, height\, etc.)\n\n* Your personality traits (friendly\, shy\, spo
+ rty\, funny\, etc.)\n\n* Your favorite school subjects\n\nYou can also in
+ clude anything else in Spanish that you think your host family should kno
+ w about you.\n\nHow to Submit Your Email:\n\n* Click “Start Assignment.”\
+ n\n* In the submission window\, type your note in Spanish directly into t
+ he box.\n\n* Click “\nhttps://bcpss.instructure.com/calendar?include_cont
+ exts=course_45092&month=12&year=2026#assignment_1404796
+URL:https://bcpss.instructure.com/calendar?include_contexts=course_45092&m
+ onth=12&year=2026#assignment_1404796
+END:VEVENT
+BEGIN:VEVENT
+UID:mybrj4vap64ik@roman.talaiver.com
+DTSTAMP:20261231T161259Z
+DTSTART;VALUE=DATE:20261221
+DTEND;VALUE=DATE:20261222
+TRANSP:TRANSPARENT
+SUMMARY:HW: 12/18 Warm Up (AP Computer Science Principles_SY26-27)
+DESCRIPTION:Status: todo\nClass: AP Computer Science Principles_SY26-27\nh
+ ttps://bcpss.instructure.com/calendar?include_contexts=course_46019&month
+ =12&year=2026#assignment_2654417
+URL:https://bcpss.instructure.com/calendar?include_contexts=course_46019&m
+ onth=12&year=2026#assignment_2654417
+END:VEVENT
+BEGIN:VEVENT
+UID:mybrj4vawrnoc@roman.talaiver.com
+DTSTAMP:20261231T161259Z
+DTSTART;VALUE=DATE:20261221
+DTEND;VALUE=DATE:20261222
+TRANSP:TRANSPARENT
+SUMMARY:HW: 12/18 Knowledge Check (AP Computer Science Principles_SY26-27)
+DESCRIPTION:Status: todo\nClass: AP Computer Science Principles_SY26-27\nh
+ ttps://bcpss.instructure.com/calendar?include_contexts=course_46019&month
+ =12&year=2026#assignment_2654437
+URL:https://bcpss.instructure.com/calendar?include_contexts=course_46019&m
+ onth=12&year=2026#assignment_2654437
+END:VEVENT
+BEGIN:VEVENT
+UID:mybrj4vahph5q@roman.talaiver.com
+DTSTAMP:20261231T161259Z
+DTSTART;VALUE=DATE:20261221
+DTEND;VALUE=DATE:20261222
+TRANSP:TRANSPARENT
+SUMMARY:HW: 12/18 AP Style Questions (AP Computer Science Principles_SY26-
+ 27)
+DESCRIPTION:Status: todo\nClass: AP Computer Science Principles_SY26-27\nh
+ ttps://bcpss.instructure.com/calendar?include_contexts=course_46019&month
+ =12&year=2026#assignment_2654452
+URL:https://bcpss.instructure.com/calendar?include_contexts=course_46019&m
+ onth=12&year=2026#assignment_2654452
 END:VEVENT
 END:VCALENDAR
