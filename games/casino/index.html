@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roman's Casino</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+        html, body {
+            background: #030917;
+            color: #f8fafc;
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            margin: 0;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .display-font { font-family: 'Cinzel', serif; }
+        .mono-font { font-family: 'JetBrains Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+
+        /* Non-reactive navy-blue swirl background matching portfolio */
+        .swirl-fallback {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background:
+                radial-gradient(ellipse 78% 62% at 18% 22%, rgba(29, 78, 216, 0.42), transparent 64%),
+                radial-gradient(ellipse 72% 58% at 82% 30%, rgba(14, 165, 233, 0.34), transparent 66%),
+                radial-gradient(ellipse 68% 54% at 50% 82%, rgba(30, 58, 138, 0.48), transparent 68%),
+                linear-gradient(160deg, #030917 0%, #091736 52%, #030917 100%);
+            animation: swirlFallbackShift 20s ease-in-out infinite alternate;
+        }
+
+        @keyframes swirlFallbackShift {
+            0% { filter: brightness(0.95) saturate(1.05); }
+            100% { filter: brightness(1.12) saturate(1.22); }
+        }
+
+        .swirl-bg {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+            pointer-events: none;
+            display: block;
+            background: transparent;
+            border: none;
+        }
+
+        .swirl-veil {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background: radial-gradient(circle at 50% 45%, rgba(3, 9, 23, 0) 0%, rgba(3, 9, 23, 0.3) 100%);
+        }
+
+        .glass-panel {
+            background: linear-gradient(155deg, rgba(8, 20, 44, 0.64), rgba(3, 9, 23, 0.78));
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            box-shadow: 0 28px 64px -20px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(125, 211, 252, 0.12);
+        }
+
+        .tab-btn {
+            transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+        }
+        .tab-btn:hover { transform: translateY(-1px); }
+        .tab-btn[aria-selected="true"] {
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.28), rgba(29, 78, 216, 0.34));
+            border-color: rgba(56, 189, 248, 0.72);
+            color: #f0f9ff;
+            box-shadow: 0 6px 20px -8px rgba(56, 189, 248, 0.65);
+        }
+
+        .action-btn {
+            transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1), filter 0.18s ease, box-shadow 0.2s ease;
+        }
+        .action-btn:hover:not(:disabled) {
+            transform: translateY(-1px);
+            filter: brightness(1.08);
+        }
+        .action-btn:active:not(:disabled) { transform: scale(0.98); }
+        .action-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+        .chip-btn {
+            transition: transform 0.14s ease, border-color 0.16s ease, background-color 0.16s ease;
+        }
+        .chip-btn:hover:not(:disabled) {
+            transform: translateY(-1px);
+            border-color: rgba(125, 211, 252, 0.65);
+            background-color: rgba(14, 165, 233, 0.18);
+        }
+
+        /* 3D Coin Flip */
+        .coin-stage { perspective: 900px; }
+        .coin-disc {
+            width: 124px;
+            height: 124px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 1.15s cubic-bezier(0.18, 0.85, 0.28, 1);
+        }
+        .coin-face {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            box-shadow: inset 0 0 0 5px rgba(255, 255, 255, 0.18), 0 18px 36px -10px rgba(0, 0, 0, 0.7);
+        }
+        .coin-heads {
+            background: radial-gradient(circle at 32% 28%, #fef08a, #f59e0b 58%, #92400e 100%);
+            color: #451a03;
+            border: 3px solid #fde68a;
+        }
+        .coin-tails {
+            background: radial-gradient(circle at 32% 28%, #e0f2fe, #38bdf8 55%, #0c4a6e 100%);
+            color: #082f49;
+            border: 3px solid #bae6fd;
+            transform: rotateY(180deg);
+        }
+
+        /* Slot Reel */
+        .slot-reel {
+            background: linear-gradient(180deg, #020617 0%, #0f172a 24%, #1e293b 50%, #0f172a 76%, #020617 100%);
+            border: 2px solid rgba(56, 189, 248, 0.35);
+            box-shadow: inset 0 10px 24px rgba(0, 0, 0, 0.85), inset 0 -10px 24px rgba(0, 0, 0, 0.85);
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        .slot-reel.spinning {
+            border-color: rgba(251, 191, 36, 0.65);
+        }
+        .slot-reel.jackpot {
+            border-color: #fbbf24;
+            box-shadow: inset 0 0 24px rgba(251, 191, 36, 0.45), 0 0 24px rgba(251, 191, 36, 0.55);
+        }
+
+        /* Dice pop */
+        @keyframes diceShake {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(-10deg) scale(1.06); }
+            50% { transform: rotate(9deg) scale(0.96); }
+            75% { transform: rotate(-6deg) scale(1.04); }
+        }
+        .dice-rolling { animation: diceShake 0.16s linear infinite; }
+
+        /* Result banner entrance */
+        @keyframes resultPop {
+            0% { opacity: 0; transform: translateY(8px) scale(0.97); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .result-pop { animation: resultPop 0.28s cubic-bezier(0.16, 1, 0.3, 1); }
+
+        @keyframes balanceFlashWin {
+            0%, 100% { color: #f8fafc; }
+            40% { color: #34d399; }
+        }
+        @keyframes balanceFlashLoss {
+            0%, 100% { color: #f8fafc; }
+            40% { color: #f87171; }
+        }
+        .flash-win { animation: balanceFlashWin 0.65s ease; }
+        .flash-loss { animation: balanceFlashLoss 0.65s ease; }
+
+        .horse-track-bar {
+            transition: width 0.08s linear;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-thumb { background: rgba(56, 189, 248, 0.35); border-radius: 999px; }
+    </style>
+</head>
+<body class="p-4 sm:p-6 flex items-center justify-center">
+    <div class="swirl-fallback" aria-hidden="true"></div>
+    <canvas id="swirlBg" class="swirl-bg" aria-hidden="true"></canvas>
+    <div class="swirl-veil" aria-hidden="true"></div>
+
+    <div class="glass-panel relative z-10 w-full max-w-6xl rounded-3xl p-5 sm:p-7">
+        <!-- Header -->
+        <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-sky-400/15">
+            <div>
+                <div class="flex items-center gap-3">
+                    <a href="/" class="text-xs font-semibold text-blue-200/70 hover:text-sky-300 transition-colors whitespace-nowrap">← Home</a>
+                    <span class="text-sky-500/40" aria-hidden="true">|</span>
+                    <span class="text-[11px] font-semibold tracking-[0.18em] uppercase text-sky-400/90">Start $200,000 · No Debt</span>
+                </div>
+                <h1 class="display-font text-2xl sm:text-4xl font-bold tracking-[0.14em] text-white mt-1.5">ROMAN'S CASINO</h1>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+                <div class="px-4 py-2.5 rounded-xl bg-slate-950/65 border border-sky-400/25 min-w-[180px]">
+                    <div class="text-[10px] font-semibold tracking-[0.16em] uppercase text-blue-200/65">Balance</div>
+                    <div id="balanceDisplay" class="mono-font text-2xl font-bold text-white leading-tight">$200,000</div>
+                </div>
+                <button type="button" onclick="resetGame()" class="action-btn px-3.5 py-2.5 rounded-xl bg-slate-900/75 hover:bg-slate-800/80 border border-slate-600/50 text-xs font-semibold text-slate-200 whitespace-nowrap">
+                    Reset ($200K)
+                </button>
+            </div>
+        </header>
+
+        <!-- Stats Row -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 my-5">
+            <div class="rounded-xl bg-slate-950/45 border border-sky-400/15 px-3.5 py-2.5">
+                <div class="text-[10px] uppercase tracking-wider text-blue-200/60 font-semibold">Net Profit</div>
+                <div id="statNet" class="mono-font text-base font-bold text-slate-200 mt-0.5">$0</div>
+            </div>
+            <div class="rounded-xl bg-slate-950/45 border border-sky-400/15 px-3.5 py-2.5">
+                <div class="text-[10px] uppercase tracking-wider text-blue-200/60 font-semibold">W / L</div>
+                <div id="statWL" class="mono-font text-base font-bold text-slate-200 mt-0.5">0 / 0</div>
+            </div>
+            <div class="rounded-xl bg-slate-950/45 border border-sky-400/15 px-3.5 py-2.5">
+                <div class="text-[10px] uppercase tracking-wider text-blue-200/60 font-semibold">Biggest Win</div>
+                <div id="statBiggest" class="mono-font text-base font-bold text-amber-300 mt-0.5">$0</div>
+            </div>
+            <div class="rounded-xl bg-slate-950/45 border border-sky-400/15 px-3.5 py-2.5">
+                <div class="text-[10px] uppercase tracking-wider text-blue-200/60 font-semibold">Rounds</div>
+                <div id="statRounds" class="mono-font text-base font-bold text-sky-300 mt-0.5">0</div>
+            </div>
+        </div>
+
+        <!-- Game Navigation Tabs -->
+        <nav role="tablist" aria-label="Casino games" class="grid grid-cols-2 sm:grid-cols-5 gap-2 mb-5">
+            <button type="button" role="tab" data-game="dice" aria-selected="true" onclick="selectGame('dice')" class="tab-btn rounded-xl border border-slate-700/70 bg-slate-950/50 px-3 py-2.5 text-sm font-semibold text-slate-300 flex items-center justify-center gap-2">
+                <span>1. Dice</span>
+            </button>
+            <button type="button" role="tab" data-game="sports" aria-selected="false" onclick="selectGame('sports')" class="tab-btn rounded-xl border border-slate-700/70 bg-slate-950/50 px-3 py-2.5 text-sm font-semibold text-slate-300 flex items-center justify-center gap-2">
+                <span>2. Sports</span>
+            </button>
+            <button type="button" role="tab" data-game="horse" aria-selected="false" onclick="selectGame('horse')" class="tab-btn rounded-xl border border-slate-700/70 bg-slate-950/50 px-3 py-2.5 text-sm font-semibold text-slate-300 flex items-center justify-center gap-2">
+                <span>3. Horses</span>
+            </button>
+            <button type="button" role="tab" data-game="coin" aria-selected="false" onclick="selectGame('coin')" class="tab-btn rounded-xl border border-slate-700/70 bg-slate-950/50 px-3 py-2.5 text-sm font-semibold text-slate-300 flex items-center justify-center gap-2">
+                <span>4. Coin Flip</span>
+            </button>
+            <button type="button" role="tab" data-game="slots" aria-selected="false" onclick="selectGame('slots')" class="tab-btn col-span-2 sm:col-span-1 rounded-xl border border-slate-700/70 bg-slate-950/50 px-3 py-2.5 text-sm font-semibold text-slate-300 flex items-center justify-center gap-2">
+                <span>5. Slots</span>
+            </button>
+        </nav>
+
+        <!-- Main Layout: Active Table + History Ledger -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+            <section class="lg:col-span-2 rounded-2xl bg-slate-950/55 border border-sky-400/20 p-5 flex flex-col gap-5">
+                <!-- Shared Bet Controls -->
+                <div class="rounded-xl bg-[#040d21]/80 border border-sky-400/15 p-4 flex flex-col gap-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <label for="betInput" class="text-xs font-semibold uppercase tracking-[0.14em] text-blue-200/75">Wager Amount ($)</label>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span id="maxWagerHint" class="text-[11px] font-semibold text-blue-200/60 mono-font">Max: $250,000</span>
+                            <span id="debtWarning" class="hidden text-[11px] font-semibold text-amber-300">Exceeds balance — may put you in debt</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-2.5">
+                        <div class="relative flex-1">
+                            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-sky-400 font-bold mono-font">$</span>
+                            <input id="betInput" type="number" step="1" min="0" value="5000" oninput="onBetChange()" class="mono-font w-full bg-slate-950 border border-sky-500/30 focus:border-sky-400 focus:outline-none rounded-xl pl-8 pr-4 py-2.5 text-lg font-bold text-white">
+                        </div>
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <button type="button" onclick="setBet(1000)" class="chip-btn px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs font-bold text-blue-100 mono-font">$1K</button>
+                            <button type="button" onclick="setBet(5000)" class="chip-btn px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs font-bold text-blue-100 mono-font">$5K</button>
+                            <button type="button" onclick="setBet(25000)" class="chip-btn px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs font-bold text-blue-100 mono-font">$25K</button>
+                            <button type="button" onclick="setBetHalf()" class="chip-btn px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs font-bold text-sky-300">50%</button>
+                            <button type="button" onclick="setBetMax()" class="chip-btn px-3 py-2 rounded-lg bg-amber-500/15 border border-amber-400/40 text-xs font-bold text-amber-300">ALL IN</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 1. DICE ROLLER -->
+                <div id="panel-dice" class="game-panel flex flex-col gap-4">
+                    <div class="flex flex-wrap items-start justify-between gap-2">
+                        <div>
+                            <h2 class="text-xl font-bold text-white">Dice Roller</h2>
+                            <p class="text-xs text-blue-200/70 mt-0.5">Pick any die with 2+ sides and a lucky number. Hit it to win <span class="text-sky-300 font-semibold">bet × sides</span>.</p>
+                        </div>
+                        <span id="diceOddsLabel" class="mono-font text-xs font-semibold text-sky-300 bg-sky-500/10 border border-sky-400/25 px-2.5 py-1 rounded-lg">d6 · 6x payout</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="rounded-xl bg-slate-900/65 border border-slate-800 p-3.5">
+                            <label for="diceSides" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2">Sides (d_)</label>
+                            <div class="flex gap-2">
+                                <input id="diceSides" type="number" min="2" step="1" value="6" oninput="syncDiceConfig()" class="mono-font w-24 bg-slate-950 border border-slate-700 focus:border-sky-400 focus:outline-none rounded-lg px-3 py-2 text-base font-bold text-white">
+                                <div class="flex flex-wrap gap-1.5">
+                                    <button type="button" onclick="quickSides(4)" class="chip-btn px-2.5 py-1 rounded-md bg-slate-950 border border-slate-700 text-xs font-semibold text-slate-300 mono-font">d4</button>
+                                    <button type="button" onclick="quickSides(6)" class="chip-btn px-2.5 py-1 rounded-md bg-slate-950 border border-slate-700 text-xs font-semibold text-slate-300 mono-font">d6</button>
+                                    <button type="button" onclick="quickSides(12)" class="chip-btn px-2.5 py-1 rounded-md bg-slate-950 border border-slate-700 text-xs font-semibold text-slate-300 mono-font">d12</button>
+                                    <button type="button" onclick="quickSides(20)" class="chip-btn px-2.5 py-1 rounded-md bg-slate-950 border border-slate-700 text-xs font-semibold text-slate-300 mono-font">d20</button>
+                                    <button type="button" onclick="quickSides(100)" class="chip-btn px-2.5 py-1 rounded-md bg-slate-950 border border-slate-700 text-xs font-semibold text-slate-300 mono-font">d100</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="rounded-xl bg-slate-900/65 border border-slate-800 p-3.5">
+                            <label for="diceLucky" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2">Lucky Number (1 – <span id="diceMaxSpan">6</span>)</label>
+                            <input id="diceLucky" type="number" min="1" max="6" step="1" value="6" oninput="syncDiceConfig()" class="mono-font w-full bg-slate-950 border border-slate-700 focus:border-sky-400 focus:outline-none rounded-lg px-3 py-2 text-base font-bold text-white">
+                        </div>
+                    </div>
+
+                    <div class="rounded-2xl bg-[#040d21]/75 border border-sky-400/15 py-7 flex flex-col items-center justify-center gap-4">
+                        <div id="diceFace" class="w-24 h-24 rounded-2xl bg-gradient-to-br from-sky-400/20 to-blue-700/35 border-2 border-sky-400/60 flex items-center justify-center mono-font text-4xl font-bold text-white shadow-xl shadow-sky-950/60">
+                            ?
+                        </div>
+                        <button type="button" id="diceRollBtn" onclick="playDice()" class="action-btn px-8 py-3 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 text-white font-bold tracking-wide shadow-lg shadow-blue-950/70">
+                            Roll Dice
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 2. SPORTS BETTING -->
+                <div id="panel-sports" class="game-panel hidden flex flex-col gap-4">
+                    <div class="flex flex-wrap items-start justify-between gap-2">
+                        <div>
+                            <h2 class="text-xl font-bold text-white">Sports Betting</h2>
+                            <p class="text-xs text-blue-200/70 mt-0.5">Pick a league, choose your side in the matchup, and double your wager (<span class="text-sky-300 font-semibold">2x payout</span>).</p>
+                        </div>
+                        <span class="mono-font text-xs font-semibold text-sky-300 bg-sky-500/10 border border-sky-400/25 px-2.5 py-1 rounded-lg">50/50 · 2x payout</span>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-2">
+                        <button type="button" data-sport="football" onclick="selectSport('football')" class="sport-btn chip-btn rounded-xl py-2.5 px-3 text-sm font-semibold border border-sky-400/60 bg-sky-500/20 text-white">Football (32)</button>
+                        <button type="button" data-sport="soccer" onclick="selectSport('soccer')" class="sport-btn chip-btn rounded-xl py-2.5 px-3 text-sm font-semibold border border-slate-700 bg-slate-900/70 text-slate-300">Soccer (9)</button>
+                        <button type="button" data-sport="basketball" onclick="selectSport('basketball')" class="sport-btn chip-btn rounded-xl py-2.5 px-3 text-sm font-semibold border border-slate-700 bg-slate-900/70 text-slate-300">Basketball (30)</button>
+                    </div>
+
+                    <div class="rounded-2xl bg-[#040d21]/75 border border-sky-400/15 p-5 flex flex-col gap-4">
+                        <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.16em] text-blue-200/60 font-semibold">
+                            <span id="sportLeagueLabel">NFL Matchup</span>
+                            <button type="button" onclick="rollMatchup()" class="text-sky-400 hover:text-sky-300 font-semibold normal-case tracking-normal">New matchup ↻</button>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-11 gap-3 items-center">
+                            <button type="button" id="teamBtn1" onclick="pickTeam(1)" class="sm:col-span-5 chip-btn p-4 rounded-xl border-2 border-sky-400/70 bg-sky-500/15 text-left">
+                                <div class="text-[10px] uppercase tracking-wider text-sky-300 font-bold">Team 1</div>
+                                <div id="teamName1" class="text-base sm:text-lg font-bold text-white mt-1">—</div>
+                            </button>
+                            <div class="sm:col-span-1 text-center font-bold text-slate-500 text-xs tracking-widest">VS</div>
+                            <button type="button" id="teamBtn2" onclick="pickTeam(2)" class="sm:col-span-5 chip-btn p-4 rounded-xl border-2 border-slate-700 bg-slate-900/70 text-left">
+                                <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Team 2</div>
+                                <div id="teamName2" class="text-base sm:text-lg font-bold text-white mt-1">—</div>
+                            </button>
+                        </div>
+
+                        <div class="flex justify-center pt-1">
+                            <button type="button" id="sportsBetBtn" onclick="playSports()" class="action-btn px-8 py-3 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 text-white font-bold tracking-wide shadow-lg shadow-blue-950/70">
+                                Place Bet & Simulate Game
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. HORSE RACING -->
+                <div id="panel-horse" class="game-panel hidden flex flex-col gap-4">
+                    <div class="flex flex-wrap items-start justify-between gap-2">
+                        <div>
+                            <h2 class="text-xl font-bold text-white">Horse Racing</h2>
+                            <p class="text-xs text-blue-200/70 mt-0.5">Choose Horse <span class="text-sky-300 font-semibold">#1 through #9</span>. Win the race for a <span class="text-sky-300 font-semibold">9x payout</span>.</p>
+                        </div>
+                        <span class="mono-font text-xs font-semibold text-sky-300 bg-sky-500/10 border border-sky-400/25 px-2.5 py-1 rounded-lg">1 in 9 · 9x payout</span>
+                    </div>
+
+                    <div id="horseTrack" class="rounded-2xl bg-[#040d21]/80 border border-sky-400/15 p-3.5 space-y-1.5">
+                        <!-- Rendered by JS -->
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div class="text-xs text-blue-200/80">
+                            Selected: <span id="selectedHorseLabel" class="font-bold text-amber-300 mono-font">Horse #1</span>
+                        </div>
+                        <button type="button" id="horseRaceBtn" onclick="playHorse()" class="action-btn px-8 py-3 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 text-white font-bold tracking-wide shadow-lg shadow-blue-950/70">
+                            Start Race
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 4. COIN FLIP -->
+                <div id="panel-coin" class="game-panel hidden flex flex-col gap-4">
+                    <div class="flex flex-wrap items-start justify-between gap-2">
+                        <div>
+                            <h2 class="text-xl font-bold text-white">Coin Flip</h2>
+                            <p class="text-xs text-blue-200/70 mt-0.5">Call Heads or Tails. Land it right to win <span class="text-sky-300 font-semibold">bet × 2</span>.</p>
+                        </div>
+                        <span class="mono-font text-xs font-semibold text-sky-300 bg-sky-500/10 border border-sky-400/25 px-2.5 py-1 rounded-lg">50/50 · 2x payout</span>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <button type="button" id="coinHeadsBtn" onclick="pickCoin(1)" class="chip-btn rounded-xl border-2 border-amber-400/70 bg-amber-500/15 py-3 px-4 font-bold text-amber-200">Heads (1)</button>
+                        <button type="button" id="coinTailsBtn" onclick="pickCoin(2)" class="chip-btn rounded-xl border-2 border-slate-700 bg-slate-900/70 py-3 px-4 font-bold text-slate-300">Tails (2)</button>
+                    </div>
+
+                    <div class="rounded-2xl bg-[#040d21]/75 border border-sky-400/15 py-8 flex flex-col items-center justify-center gap-6">
+                        <div class="coin-stage">
+                            <div id="coinDisc" class="coin-disc">
+                                <div class="coin-face coin-heads">
+                                    <span class="display-font text-3xl">H</span>
+                                    <span class="text-[10px] tracking-[0.18em] uppercase mt-0.5">Heads</span>
+                                </div>
+                                <div class="coin-face coin-tails">
+                                    <span class="display-font text-3xl">T</span>
+                                    <span class="text-[10px] tracking-[0.18em] uppercase mt-0.5">Tails</span>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="button" id="coinFlipBtn" onclick="playCoin()" class="action-btn px-8 py-3 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 text-white font-bold tracking-wide shadow-lg shadow-blue-950/70">
+                            Flip Coin
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 5. SLOT MACHINE -->
+                <div id="panel-slots" class="game-panel hidden flex flex-col gap-4">
+                    <div class="flex flex-wrap items-start justify-between gap-2">
+                        <div>
+                            <h2 class="text-xl font-bold text-white">Slot Machine</h2>
+                            <p class="text-xs text-blue-200/70 mt-0.5">Digits <span class="mono-font text-sky-300 font-semibold">1–8</span>. Hit any triple (<span class="mono-font text-amber-300 font-semibold">111–888</span>) to win <span class="text-amber-300 font-semibold">bet × 64</span>.</p>
+                        </div>
+                        <span class="mono-font text-xs font-semibold text-amber-300 bg-amber-500/10 border border-amber-400/30 px-2.5 py-1 rounded-lg">Triple · 64x payout</span>
+                    </div>
+
+                    <div class="rounded-2xl bg-[#040d21]/80 border border-sky-400/15 py-8 px-4 flex flex-col items-center justify-center gap-6">
+                        <div class="grid grid-cols-3 gap-3 sm:gap-5 w-full max-w-sm">
+                            <div id="reel0" class="slot-reel h-28 sm:h-32 rounded-2xl flex items-center justify-center mono-font text-5xl sm:text-6xl font-bold text-sky-300">7</div>
+                            <div id="reel1" class="slot-reel h-28 sm:h-32 rounded-2xl flex items-center justify-center mono-font text-5xl sm:text-6xl font-bold text-sky-300">7</div>
+                            <div id="reel2" class="slot-reel h-28 sm:h-32 rounded-2xl flex items-center justify-center mono-font text-5xl sm:text-6xl font-bold text-sky-300">7</div>
+                        </div>
+                        <button type="button" id="slotSpinBtn" onclick="playSlots()" class="action-btn px-9 py-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 text-slate-950 font-bold tracking-wide shadow-lg shadow-orange-950/60">
+                            Spin Reels
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Result Banner -->
+                <div id="resultBanner" class="hidden rounded-xl border p-4 text-sm leading-relaxed">
+                    <div id="resultTitle" class="font-bold text-base"></div>
+                    <div id="resultBody" class="text-xs mt-1 opacity-90"></div>
+                </div>
+            </section>
+
+            <!-- Activity Ledger -->
+            <aside class="rounded-2xl bg-slate-950/55 border border-sky-400/20 p-5 flex flex-col">
+                <div class="flex items-center justify-between pb-3 border-b border-sky-400/15">
+                    <h3 class="text-xs font-bold uppercase tracking-[0.16em] text-sky-300">Recent Bets</h3>
+                    <button type="button" onclick="clearHistory()" class="text-[11px] font-semibold text-slate-400 hover:text-slate-200 transition-colors">Clear</button>
+                </div>
+                <div id="historyList" class="mt-3 space-y-2 max-h-[420px] overflow-y-auto pr-1 flex-1">
+                    <p class="text-xs text-slate-500 py-8 text-center">No bets placed yet. Pick a game and place your first wager.</p>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <!-- Game Over Overlay -->
+    <div id="gameOverOverlay" class="hidden fixed inset-0 z-50 bg-[#020617]/85 backdrop-blur-md items-center justify-center p-4">
+        <div class="glass-panel max-w-md w-full rounded-3xl p-7 text-center border-2 border-red-500/45">
+            <h2 class="display-font text-3xl font-bold text-red-400 tracking-[0.12em]">GAME OVER</h2>
+            <p class="text-sm text-blue-100/80 mt-2">You are out of money.</p>
+            <div class="my-5 py-4 px-5 rounded-2xl bg-slate-950/75 border border-red-500/30">
+                <div class="text-[10px] uppercase tracking-[0.18em] text-slate-400 font-semibold">Final Balance</div>
+                <div id="gameOverBalance" class="mono-font text-3xl font-bold text-red-400 mt-1">$0</div>
+            </div>
+            <div class="flex flex-col gap-2.5">
+                <button type="button" onclick="resetGame()" class="action-btn w-full py-3 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 text-white font-bold">
+                    Play Again ($200,000)
+                </button>
+                <a href="/" class="w-full py-2.5 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-slate-700 text-slate-300 text-sm font-semibold transition-colors">
+                    Return Home
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Exact team rosters from original Python script
+        const TEAMS = {
+            football: [
+                "Arizona Cardinals", "Atlanta Falcons", "Baltimore Ravens", "Buffalo Bills",
+                "Carolina Panthers", "Chicago Bears", "Cincinnati Bengals", "Cleveland Browns",
+                "Dallas Cowboys", "Denver Broncos", "Detroit Lions", "Green Bay Packers",
+                "Houston Texans", "Indianapolis Colts", "Jacksonville Jaguars", "Kansas City Chiefs",
+                "Las Vegas Raiders", "Los Angeles Chargers", "Los Angeles Rams", "Miami Dolphins",
+                "Minnesota Vikings", "New England Patriots", "New Orleans Saints", "New York Giants",
+                "New York Jets", "Philadelphia Eagles", "Pittsburgh Steelers", "San Francisco 49ers",
+                "Seattle Seahawks", "Tampa Bay Buccaneers", "Tennessee Titans", "Washington Commanders"
+            ],
+            soccer: [
+                "Real Madrid", "Barcelona", "Manchester United", "Liverpool",
+                "Bayern Munich", "Paris Saint-Germain", "Manchester City", "Arsenal", "Chelsea"
+            ],
+            basketball: [
+                "Atlanta Hawks", "Boston Celtics", "Brooklyn Nets", "Charlotte Hornets",
+                "Chicago Bulls", "Cleveland Cavaliers", "Dallas Mavericks", "Denver Nuggets",
+                "Detroit Pistons", "Golden State Warriors", "Houston Rockets", "Indiana Pacers",
+                "Los Angeles Clippers", "Los Angeles Lakers", "Memphis Grizzlies", "Miami Heat",
+                "Milwaukee Bucks", "Minnesota Timberwolves", "New Orleans Pelicans", "New York Knicks",
+                "Oklahoma City Thunder", "Orlando Magic", "Philadelphia 76ers", "Phoenix Suns",
+                "Portland Trail Blazers", "Sacramento Kings", "San Antonio Spurs", "Toronto Raptors",
+                "Utah Jazz", "Washington Wizards"
+            ]
+        };
+
+        const SPORT_LABELS = {
+            football: "NFL Matchup",
+            soccer: "Soccer Matchup",
+            basketball: "NBA Matchup"
+        };
+
+        const SLOT_DIGITS = ['1', '2', '3', '4', '5', '6', '7', '8'];
+        const JACKPOTS = new Set([111, 222, 333, 444, 555, 666, 777, 888]);
+        const STARTING_MONEY = 200000;
+        const SAVE_KEY = 'romansCasino_v1';
+
+        let state = {
+            money: STARTING_MONEY,
+            wins: 0,
+            losses: 0,
+            biggestWin: 0,
+            rounds: 0,
+            history: []
+        };
+
+        let activeGame = 'dice';
+        let activeSport = 'football';
+        let matchup = ['', ''];
+        let pickedTeam = 1;
+        let selectedHorse = 1;
+        let coinSide = 1; // 1 = Heads, 2 = Tails
+        let coinRotation = 0;
+        let isBusy = false;
+
+        function randInt(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+
+        function secureChoice(arr) {
+            if (window.crypto && window.crypto.getRandomValues) {
+                const buf = new Uint32Array(1);
+                window.crypto.getRandomValues(buf);
+                return arr[buf[0] % arr.length];
+            }
+            return arr[Math.floor(Math.random() * arr.length)];
+        }
+
+        function fmtMoney(n) {
+            const abs = Math.abs(Math.round(n)).toLocaleString();
+            return n < 0 ? `-$${abs}` : `$${abs}`;
+        }
+
+        const MAX_DEBT_ALLOWANCE = 50000;
+
+        function getMaxWager() {
+            return Math.max(0, Math.floor(state.money + MAX_DEBT_ALLOWANCE));
+        }
+
+        function getBet() {
+            const val = parseInt(document.getElementById('betInput').value, 10);
+            if (!Number.isFinite(val)) return 0;
+            return Math.abs(val);
+        }
+
+        function setBet(val) {
+            const maxWager = getMaxWager();
+            const clamped = Math.min(maxWager, Math.max(0, Math.floor(val)));
+            document.getElementById('betInput').value = clamped;
+            onBetChange();
+        }
+        function setBetHalf() {
+            if (state.money > 0) setBet(Math.max(1, Math.floor(state.money / 2)));
+        }
+        function setBetMax() {
+            if (state.money > 0) setBet(Math.floor(state.money));
+        }
+
+        function onBetChange() {
+            if (isBusy) return;
+            const bet = getBet();
+            const maxWager = getMaxWager();
+            const input = document.getElementById('betInput');
+            input.max = maxWager;
+            const hint = document.getElementById('maxWagerHint');
+            if (hint) hint.textContent = `Max: ${fmtMoney(maxWager)}`;
+
+            const warn = document.getElementById('debtWarning');
+            if (bet > maxWager && state.money > 0) {
+                warn.textContent = `Max wager is ${fmtMoney(maxWager)} (balance + $50,000)`;
+                warn.className = 'text-[11px] font-semibold text-red-400';
+            } else if (bet > state.money && state.money > 0) {
+                warn.textContent = 'Exceeds balance — may put you in debt';
+                warn.className = 'text-[11px] font-semibold text-amber-300';
+            } else {
+                warn.className = 'hidden text-[11px] font-semibold text-amber-300';
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(SAVE_KEY, JSON.stringify(state));
+            } catch {}
+        }
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(SAVE_KEY);
+                if (!raw) return;
+                const parsed = JSON.parse(raw);
+                if (parsed && typeof parsed.money === 'number') {
+                    state = {
+                        money: parsed.money,
+                        wins: parsed.wins || 0,
+                        losses: parsed.losses || 0,
+                        biggestWin: parsed.biggestWin || 0,
+                        rounds: parsed.rounds || 0,
+                        history: Array.isArray(parsed.history) ? parsed.history.slice(0, 30) : []
+                    };
+                }
+            } catch {}
+        }
+
+        function updateUI(flashType = null) {
+            const balEl = document.getElementById('balanceDisplay');
+            balEl.textContent = fmtMoney(state.money);
+            balEl.classList.remove('flash-win', 'flash-loss');
+            if (state.money < 0) {
+                balEl.classList.add('text-red-400');
+                balEl.classList.remove('text-white');
+            } else {
+                balEl.classList.remove('text-red-400');
+                balEl.classList.add('text-white');
+            }
+            if (flashType) {
+                void balEl.offsetWidth;
+                balEl.classList.add(flashType === 'win' ? 'flash-win' : 'flash-loss');
+            }
+
+            const net = state.money - STARTING_MONEY;
+            const netEl = document.getElementById('statNet');
+            netEl.textContent = (net > 0 ? '+' : '') + fmtMoney(net);
+            netEl.className = `mono-font text-base font-bold mt-0.5 ${net > 0 ? 'text-emerald-400' : net < 0 ? 'text-red-400' : 'text-slate-200'}`;
+
+            document.getElementById('statWL').textContent = `${state.wins} / ${state.losses}`;
+            document.getElementById('statBiggest').textContent = fmtMoney(state.biggestWin);
+            document.getElementById('statRounds').textContent = state.rounds.toLocaleString();
+
+            const list = document.getElementById('historyList');
+            if (state.history.length === 0) {
+                list.innerHTML = '<p class="text-xs text-slate-500 py-8 text-center">No bets placed yet. Pick a game and place your first wager.</p>';
+            } else {
+                list.innerHTML = state.history.map(item => `
+                    <div class="rounded-lg bg-slate-900/70 border ${item.won ? 'border-emerald-500/25' : 'border-slate-800'} px-3 py-2 flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <div class="text-xs font-semibold text-slate-200 truncate">${item.game}</div>
+                            <div class="text-[11px] text-slate-400 truncate">${item.detail}</div>
+                        </div>
+                        <div class="mono-font text-xs font-bold shrink-0 ${item.won ? 'text-emerald-400' : 'text-red-400'}">
+                            ${item.won ? '+' + fmtMoney(item.delta) : '-' + fmtMoney(Math.abs(item.delta))}
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            onBetChange();
+
+            const ov = document.getElementById('gameOverOverlay');
+            if (state.money <= 0 && !isBusy) {
+                document.getElementById('gameOverBalance').textContent = fmtMoney(state.money);
+                ov.classList.remove('hidden');
+                ov.classList.add('flex');
+            } else {
+                ov.classList.add('hidden');
+                ov.classList.remove('flex');
+            }
+        }
+
+        function showResult(won, title, body) {
+            const banner = document.getElementById('resultBanner');
+            banner.classList.remove('hidden', 'result-pop', 'bg-emerald-950/55', 'border-emerald-500/45', 'text-emerald-100', 'bg-slate-900/75', 'border-slate-700', 'text-slate-200');
+            void banner.offsetWidth;
+            if (won) {
+                banner.classList.add('bg-emerald-950/55', 'border-emerald-500/45', 'text-emerald-100', 'result-pop');
+            } else {
+                banner.classList.add('bg-slate-900/75', 'border-slate-700', 'text-slate-200', 'result-pop');
+            }
+            document.getElementById('resultTitle').textContent = title;
+            document.getElementById('resultBody').textContent = body;
+        }
+
+        function recordOutcome(game, detail, bet, payout) {
+            const won = payout > 0;
+            const netDelta = payout - bet;
+            state.rounds++;
+            if (won) {
+                state.wins++;
+                if (payout > state.biggestWin) state.biggestWin = payout;
+            } else {
+                state.losses++;
+            }
+            state.history.unshift({ game, detail, won, delta: won ? payout : bet });
+            if (state.history.length > 30) state.history.pop();
+            saveState();
+            updateUI(won ? 'win' : netDelta < 0 ? 'loss' : null);
+        }
+
+        function setBusy(flag) {
+            isBusy = flag;
+            ['diceRollBtn', 'sportsBetBtn', 'horseRaceBtn', 'coinFlipBtn', 'slotSpinBtn'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.disabled = flag;
+            });
+        }
+
+        function ensureCanBet() {
+            if (isBusy || state.money <= 0) return false;
+            const bet = getBet();
+            const maxWager = getMaxWager();
+            if (bet <= 0) {
+                showResult(false, 'Enter a valid wager', 'Bet an amount greater than $0 to play.');
+                return false;
+            }
+            if (bet > maxWager) {
+                showResult(false, 'Wager exceeds limit', `Maximum allowed wager is ${fmtMoney(maxWager)} (your balance + $50,000).`);
+                return false;
+            }
+            return true;
+        }
+
+        function selectGame(game) {
+            if (isBusy) return;
+            activeGame = game;
+            document.querySelectorAll('[role="tab"]').forEach(btn => {
+                btn.setAttribute('aria-selected', btn.dataset.game === game ? 'true' : 'false');
+            });
+            document.querySelectorAll('.game-panel').forEach(panel => {
+                panel.classList.toggle('hidden', panel.id !== `panel-${game}`);
+            });
+            document.getElementById('resultBanner').classList.add('hidden');
+            if (game === 'sports' && !matchup[0]) rollMatchup();
+        }
+
+        function resetGame() {
+            if (isBusy) return;
+            state = { money: STARTING_MONEY, wins: 0, losses: 0, biggestWin: 0, rounds: 0, history: [] };
+            saveState();
+            document.getElementById('resultBanner').classList.add('hidden');
+            document.getElementById('diceFace').textContent = '?';
+            resetHorseBars();
+            updateUI();
+        }
+
+        function clearHistory() {
+            state.history = [];
+            saveState();
+            updateUI();
+        }
+
+        // --- 1. DICE ROLLER ---
+        function quickSides(s) {
+            document.getElementById('diceSides').value = s;
+            const luckyEl = document.getElementById('diceLucky');
+            if (parseInt(luckyEl.value, 10) > s) luckyEl.value = s;
+            syncDiceConfig();
+        }
+
+        function syncDiceConfig() {
+            let sides = parseInt(document.getElementById('diceSides').value, 10);
+            if (!Number.isFinite(sides) || sides <= 1) sides = 2;
+            const luckyEl = document.getElementById('diceLucky');
+            luckyEl.max = sides;
+            let lucky = parseInt(luckyEl.value, 10);
+            if (!Number.isFinite(lucky) || lucky < 1) lucky = 1;
+            if (lucky > sides) lucky = sides;
+            document.getElementById('diceMaxSpan').textContent = sides;
+            document.getElementById('diceOddsLabel').textContent = `d${sides} · ${sides}x payout`;
+            return { sides, lucky };
+        }
+
+        function playDice() {
+            if (!ensureCanBet()) return;
+            const { sides, lucky } = syncDiceConfig();
+            document.getElementById('diceSides').value = sides;
+            document.getElementById('diceLucky').value = lucky;
+            const bet = getBet();
+            setBusy(true);
+            state.money -= bet;
+            updateUI();
+
+            const face = document.getElementById('diceFace');
+            face.classList.add('dice-rolling');
+            let ticks = 0;
+            const timer = setInterval(() => {
+                face.textContent = randInt(1, sides);
+                ticks++;
+                if (ticks >= 10) {
+                    clearInterval(timer);
+                    face.classList.remove('dice-rolling');
+                    const roll = randInt(1, sides);
+                    face.textContent = roll;
+                    const payout = roll === lucky ? bet * sides : 0;
+                    if (payout > 0) {
+                        state.money += payout;
+                        showResult(true, `Jackpot! You rolled ${roll}`, `You hit your lucky number ${lucky} on a d${sides} and made a whopping ${fmtMoney(payout)}!`);
+                    } else {
+                        showResult(false, `You rolled a ${roll}`, `Needed ${lucky} on a d${sides}. Better luck next roll.`);
+                    }
+                    setBusy(false);
+                    recordOutcome(`Dice (d${sides})`, `Rolled ${roll} (picked ${lucky})`, bet, payout);
+                }
+            }, 55);
+        }
+
+        // --- 2. SPORTS BETTING ---
+        function selectSport(sport) {
+            if (isBusy) return;
+            activeSport = sport;
+            document.querySelectorAll('.sport-btn').forEach(btn => {
+                const active = btn.dataset.sport === sport;
+                btn.className = active
+                    ? 'sport-btn chip-btn rounded-xl py-2.5 px-3 text-sm font-semibold border border-sky-400/60 bg-sky-500/20 text-white'
+                    : 'sport-btn chip-btn rounded-xl py-2.5 px-3 text-sm font-semibold border border-slate-700 bg-slate-900/70 text-slate-300';
+            });
+            document.getElementById('sportLeagueLabel').textContent = SPORT_LABELS[sport];
+            rollMatchup();
+        }
+
+        function rollMatchup() {
+            const list = TEAMS[activeSport];
+            const t1 = list[randInt(0, list.length - 1)];
+            let t2 = list[randInt(0, list.length - 1)];
+            while (t2 === t1) t2 = list[randInt(0, list.length - 1)];
+            matchup = [t1, t2];
+            document.getElementById('teamName1').textContent = t1;
+            document.getElementById('teamName2').textContent = t2;
+            pickTeam(pickedTeam);
+        }
+
+        function pickTeam(num) {
+            pickedTeam = num;
+            const b1 = document.getElementById('teamBtn1');
+            const b2 = document.getElementById('teamBtn2');
+            b1.className = num === 1
+                ? 'sm:col-span-5 chip-btn p-4 rounded-xl border-2 border-sky-400 bg-sky-500/20 text-left'
+                : 'sm:col-span-5 chip-btn p-4 rounded-xl border-2 border-slate-700 bg-slate-900/70 text-left';
+            b2.className = num === 2
+                ? 'sm:col-span-5 chip-btn p-4 rounded-xl border-2 border-sky-400 bg-sky-500/20 text-left'
+                : 'sm:col-span-5 chip-btn p-4 rounded-xl border-2 border-slate-700 bg-slate-900/70 text-left';
+        }
+
+        function playSports() {
+            if (!ensureCanBet()) return;
+            if (!matchup[0]) rollMatchup();
+            const bet = getBet();
+            const chosenTeam = matchup[pickedTeam - 1];
+            setBusy(true);
+            state.money -= bet;
+            updateUI();
+
+            setTimeout(() => {
+                const win = randInt(1, 2);
+                const winningTeam = matchup[win - 1];
+                const payout = win === pickedTeam ? bet * 2 : 0;
+                if (payout > 0) {
+                    state.money += payout;
+                    showResult(true, `${winningTeam} wins!`, `Since ${chosenTeam} won, you make ${fmtMoney(payout)}!`);
+                } else {
+                    showResult(false, `${winningTeam} wins!`, `Your team (${chosenTeam}) did not win. Maybe next time?`);
+                }
+                setBusy(false);
+                recordOutcome(SPORT_LABELS[activeSport].replace(' Matchup', ''), `${winningTeam} beat ${matchup[win === 1 ? 1 : 0]}`, bet, payout);
+                rollMatchup();
+            }, 520);
+        }
+
+        // --- 3. HORSE RACING ---
+        const HORSE_COLORS = [
+            'bg-sky-400', 'bg-blue-400', 'bg-indigo-400',
+            'bg-cyan-400', 'bg-emerald-400', 'bg-amber-400',
+            'bg-orange-400', 'bg-rose-400', 'bg-violet-400'
+        ];
+
+        function buildHorseTrack() {
+            const track = document.getElementById('horseTrack');
+            track.innerHTML = Array.from({ length: 9 }, (_, idx) => {
+                const num = idx + 1;
+                const isSel = num === selectedHorse;
+                return `
+                    <button type="button" onclick="pickHorse(${num})" data-horse="${num}" class="horse-row w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg border ${isSel ? 'border-amber-400/75 bg-amber-500/12' : 'border-slate-800/80 bg-slate-900/50 hover:border-slate-700'} transition-colors text-left">
+                        <span class="mono-font text-xs font-bold w-6 shrink-0 ${isSel ? 'text-amber-300' : 'text-slate-300'}">#${num}</span>
+                        <div class="relative flex-1 h-4 bg-slate-950/90 rounded-full overflow-hidden border border-slate-800">
+                            <div id="horseBar${num}" class="horse-track-bar h-full ${HORSE_COLORS[idx]} rounded-full" style="width: 6%"></div>
+                        </div>
+                        <span id="horseTag${num}" class="text-[10px] font-bold w-9 text-right ${isSel ? 'text-amber-300' : 'text-slate-500'}">${isSel ? 'PICK' : ''}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function resetHorseBars() {
+            for (let i = 1; i <= 9; i++) {
+                const bar = document.getElementById(`horseBar${i}`);
+                if (bar) bar.style.width = '6%';
+            }
+        }
+
+        function pickHorse(num) {
+            if (isBusy) return;
+            selectedHorse = num;
+            document.getElementById('selectedHorseLabel').textContent = `Horse #${num}`;
+            buildHorseTrack();
+        }
+
+        function playHorse() {
+            if (!ensureCanBet()) return;
+            const bet = getBet();
+            const picked = selectedHorse;
+            setBusy(true);
+            state.money -= bet;
+            updateUI();
+
+            const winner = randInt(1, 9);
+            const progress = Array(9).fill(6);
+            // Pre-decide winner's pace so the visual always finishes honestly with `winner` crossing 100% first
+            const timer = setInterval(() => {
+                let done = false;
+                for (let i = 0; i < 9; i++) {
+                    const isWin = (i + 1) === winner;
+                    const step = isWin ? (2.6 + Math.random() * 2.2) : (1.7 + Math.random() * 2.5);
+                    progress[i] = Math.min(isWin ? 100 : 94, progress[i] + step);
+                    const bar = document.getElementById(`horseBar${i + 1}`);
+                    if (bar) bar.style.width = `${progress[i].toFixed(1)}%`;
+                    if (isWin && progress[i] >= 100) done = true;
+                }
+                if (done) {
+                    clearInterval(timer);
+                    const payout = winner === picked ? bet * 9 : 0;
+                    if (payout > 0) {
+                        state.money += payout;
+                        showResult(true, `Horse #${winner} won!`, `Since your horse (#${picked}) won, you make ${fmtMoney(payout)}!`);
+                    } else {
+                        showResult(false, `Horse #${winner} won!`, `Your horse (#${picked}) did not win. Maybe next time?`);
+                    }
+                    setBusy(false);
+                    recordOutcome('Horse Racing', `Winner #${winner} (picked #${picked})`, bet, payout);
+                }
+            }, 50);
+        }
+
+        // --- 4. COIN FLIP ---
+        function pickCoin(side) {
+            if (isBusy) return;
+            coinSide = side;
+            document.getElementById('coinHeadsBtn').className = side === 1
+                ? 'chip-btn rounded-xl border-2 border-amber-400/75 bg-amber-500/18 py-3 px-4 font-bold text-amber-200'
+                : 'chip-btn rounded-xl border-2 border-slate-700 bg-slate-900/70 py-3 px-4 font-bold text-slate-300';
+            document.getElementById('coinTailsBtn').className = side === 2
+                ? 'chip-btn rounded-xl border-2 border-sky-400/75 bg-sky-500/18 py-3 px-4 font-bold text-sky-200'
+                : 'chip-btn rounded-xl border-2 border-slate-700 bg-slate-900/70 py-3 px-4 font-bold text-slate-300';
+        }
+
+        function playCoin() {
+            if (!ensureCanBet()) return;
+            const bet = getBet();
+            const picked = coinSide;
+            setBusy(true);
+            state.money -= bet;
+            updateUI();
+
+            const flip = randInt(1, 2); // 1 = Heads, 2 = Tails
+            const targetMod = flip === 1 ? 0 : 180;
+            const currentMod = coinRotation % 360;
+            let delta = targetMod - currentMod;
+            if (delta < 0) delta += 360;
+            coinRotation += 1440 + delta;
+            document.getElementById('coinDisc').style.transform = `rotateY(${coinRotation}deg)`;
+
+            setTimeout(() => {
+                const label = flip === 1 ? 'Heads' : 'Tails';
+                const pickLabel = picked === 1 ? 'Heads' : 'Tails';
+                const payout = flip === picked ? bet * 2 : 0;
+                if (payout > 0) {
+                    state.money += payout;
+                    showResult(true, `It's ${label}! Jackpot!`, `You called ${pickLabel} and made a whopping ${fmtMoney(payout)}!`);
+                } else {
+                    showResult(false, `It's ${label}!`, `Aw man! Maybe next time?`);
+                }
+                setBusy(false);
+                recordOutcome('Coin Flip', `${label} (called ${pickLabel})`, bet, payout);
+            }, 1180);
+        }
+
+        // --- 5. SLOT MACHINE ---
+        function playSlots() {
+            if (!ensureCanBet()) return;
+            const bet = getBet();
+            setBusy(true);
+            state.money -= bet;
+            updateUI();
+
+            const finalDigits = [secureChoice(SLOT_DIGITS), secureChoice(SLOT_DIGITS), secureChoice(SLOT_DIGITS)];
+            const reels = [0, 1, 2].map(i => document.getElementById(`reel${i}`));
+            reels.forEach(r => {
+                r.classList.remove('jackpot');
+                r.classList.add('spinning');
+            });
+
+            const timers = [];
+            [0, 1, 2].forEach(i => {
+                timers[i] = setInterval(() => {
+                    reels[i].textContent = secureChoice(SLOT_DIGITS);
+                }, 55);
+            });
+
+            const finishReel = (i, delay) => setTimeout(() => {
+                clearInterval(timers[i]);
+                reels[i].textContent = finalDigits[i];
+                reels[i].classList.remove('spinning');
+                if (i === 2) {
+                    const resultStr = finalDigits.join('');
+                    const resultNum = parseInt(resultStr, 10);
+                    const won = JACKPOTS.has(resultNum);
+                    const payout = won ? bet * 64 : 0;
+                    if (won) {
+                        reels.forEach(r => r.classList.add('jackpot'));
+                        state.money += payout;
+                        showResult(true, `[${resultStr}] — JACKPOT!`, `Three of a kind! You made a whopping ${fmtMoney(payout)}!`);
+                    } else {
+                        showResult(
+                            false,
+                            `[${resultStr}]`,
+                            "The slot machine must hate you. Surely that's what it is. It must be. It's not like a 1 in 512 chance or anything."
+                        );
+                    }
+                    setBusy(false);
+                    recordOutcome('Slot Machine', `Rolled [${resultStr}]`, bet, payout);
+                }
+            }, delay);
+
+            finishReel(0, 480);
+            finishReel(1, 820);
+            finishReel(2, 1180);
+        }
+
+        // Init
+        loadState();
+        buildHorseTrack();
+        syncDiceConfig();
+        rollMatchup();
+        updateUI();
+
+        // Ambient non-reactive navy-blue swirl WebGL background
+        (function initSwirlBackground() {
+            const bgCanvas = document.getElementById('swirlBg');
+            if (!bgCanvas) return;
+            const gl = bgCanvas.getContext('webgl', {
+                alpha: true, antialias: false, depth: false, stencil: false, preserveDrawingBuffer: false, powerPreference: 'low-power'
+            });
+            if (!gl) { bgCanvas.style.display = 'none'; return; }
+
+            const vertSrc = `
+                attribute vec2 a_position;
+                varying vec2 v_uv;
+                void main() {
+                    v_uv = a_position * 0.5 + 0.5;
+                    gl_Position = vec4(a_position, 0.0, 1.0);
+                }
+            `;
+            const fragSrc = `
+                #ifdef GL_FRAGMENT_PRECISION_HIGH
+                precision highp float;
+                #else
+                precision mediump float;
+                #endif
+                varying vec2 v_uv;
+                uniform vec2 u_resolution;
+                uniform float u_time;
+
+                float hash(vec2 p) {
+                    p = fract(p * vec2(123.34, 456.21));
+                    p += dot(p, p + 45.32);
+                    return fract(p.x * p.y);
+                }
+                float noise(vec2 p) {
+                    vec2 i = floor(p);
+                    vec2 f = fract(p);
+                    vec2 u = f * f * (3.0 - 2.0 * f);
+                    return mix(
+                        mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x),
+                        mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x),
+                        u.y
+                    );
+                }
+                const mat2 OCTAVE_ROT = mat2(0.80, 0.60, -0.60, 0.80);
+                float fbm(vec2 p) {
+                    float val = 0.0;
+                    float amp = 0.52;
+                    for (int i = 0; i < 4; i++) {
+                        val += amp * noise(p);
+                        p = OCTAVE_ROT * p * 2.03 + vec2(17.1, 31.7);
+                        amp *= 0.5;
+                    }
+                    return val;
+                }
+                void main() {
+                    vec3 colorBg = vec3(0.012, 0.035, 0.090);
+                    vec3 colorMid = vec3(0.039, 0.102, 0.245);
+                    vec3 colorRoyal = vec3(0.098, 0.255, 0.615);
+                    vec3 colorAzure = vec3(0.086, 0.455, 0.875);
+                    vec3 colorSky = vec3(0.220, 0.741, 0.973);
+
+                    float aspect = u_resolution.x / max(u_resolution.y, 1.0);
+                    vec2 p = (v_uv - 0.5) * vec2(aspect, 1.0);
+                    vec2 fieldUv = p * 1.48;
+                    float t = u_time;
+
+                    vec2 q = vec2(fbm(fieldUv + vec2(t * 0.85, -t * 0.55)), fbm(fieldUv + vec2(5.2, 1.3) + vec2(-t * 0.60, t * 0.72)));
+                    vec2 r = vec2(fbm(fieldUv + 2.25 * q + vec2(1.7, 9.2) + vec2(t * 0.45, t * 0.30)), fbm(fieldUv + 2.25 * q + vec2(8.3, 2.8) + vec2(-t * 0.38, -t * 0.25)));
+                    float f = fbm(fieldUv + 1.85 * r);
+
+                    float mixA = smoothstep(0.14, 0.86, q.x * 0.70 + v_uv.x * 0.30);
+                    float mixB = smoothstep(0.20, 0.88, r.y * 0.68 + (1.0 - v_uv.y) * 0.32);
+                    vec3 swirlWash = mix(mix(colorRoyal, colorAzure, mixA), colorSky, mixB * 0.46);
+                    vec3 col = mix(colorBg, mix(colorMid, swirlWash, 0.34), smoothstep(0.14, 0.84, f));
+                    col = mix(col, mix(colorMid, colorRoyal, 0.58), smoothstep(0.26, 0.90, length(q) * 0.68 + f * 0.38) * 0.58);
+                    col = mix(col, swirlWash, clamp(smoothstep(0.48, 0.92, length(r) * 0.62 + f * 0.48) * 0.46, 0.0, 0.56));
+                    col = mix(col, colorSky, clamp(smoothstep(0.60, 0.96, q.y * 0.56 + r.x * 0.54) * 0.22, 0.0, 0.28));
+
+                    float vig = smoothstep(1.62, 0.22, length(p));
+                    col = mix(colorBg, col, 0.66 + 0.34 * vig);
+                    col = clamp(col + (hash(gl_FragCoord.xy + fract(t * 13.7) * 251.0) - 0.5) * 0.015, 0.0, 1.0);
+                    gl_FragColor = vec4(col, 1.0);
+                }
+            `;
+
+            const compile = (type, src) => {
+                const s = gl.createShader(type);
+                if (!s) return null;
+                gl.shaderSource(s, src);
+                gl.compileShader(s);
+                if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { gl.deleteShader(s); return null; }
+                return s;
+            };
+            const vs = compile(gl.VERTEX_SHADER, vertSrc);
+            const fs = compile(gl.FRAGMENT_SHADER, fragSrc);
+            if (!vs || !fs) { bgCanvas.style.display = 'none'; return; }
+            const prog = gl.createProgram();
+            if (!prog) { bgCanvas.style.display = 'none'; return; }
+            gl.attachShader(prog, vs);
+            gl.attachShader(prog, fs);
+            gl.linkProgram(prog);
+            if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { gl.deleteProgram(prog); bgCanvas.style.display = 'none'; return; }
+            gl.useProgram(prog);
+
+            const buf = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+            gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+            const posLoc = gl.getAttribLocation(prog, 'a_position');
+            gl.enableVertexAttribArray(posLoc);
+            gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
+
+            const uRes = gl.getUniformLocation(prog, 'u_resolution');
+            const uTime = gl.getUniformLocation(prog, 'u_time');
+            const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+            let reduce = reducedMotion.matches, rafId = 0, lastTs = 0, simTime = 0, lost = false;
+
+            const resize = () => {
+                if (lost) return;
+                const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+                const w = Math.max(1, Math.floor(window.innerWidth * dpr));
+                const h = Math.max(1, Math.floor(window.innerHeight * dpr));
+                if (bgCanvas.width !== w || bgCanvas.height !== h) {
+                    bgCanvas.width = w; bgCanvas.height = h;
+                    gl.viewport(0, 0, w, h);
+                }
+                if (reduce) drawFrame(0);
+            };
+            const drawFrame = (t) => {
+                if (lost) return;
+                gl.uniform2f(uRes, bgCanvas.width, bgCanvas.height);
+                gl.uniform1f(uTime, t);
+                gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+            };
+            const tick = (ts) => {
+                rafId = 0;
+                if (lost || document.hidden || reduce) { lastTs = 0; return; }
+                const dt = lastTs ? Math.min(0.05, (ts - lastTs) * 0.001) : 1 / 60;
+                lastTs = ts;
+                simTime += dt * 0.095;
+                drawFrame(simTime);
+                rafId = requestAnimationFrame(tick);
+            };
+            const syncLoop = () => {
+                if (lost) return;
+                if (reduce) { if (rafId) { cancelAnimationFrame(rafId); rafId = 0; } resize(); drawFrame(0); return; }
+                if (document.hidden) { if (rafId) { cancelAnimationFrame(rafId); rafId = 0; } return; }
+                if (!rafId) { lastTs = 0; rafId = requestAnimationFrame(tick); }
+            };
+
+            window.addEventListener('resize', resize, { passive: true });
+            document.addEventListener('visibilitychange', syncLoop);
+            reducedMotion.addEventListener('change', e => { reduce = e.matches; syncLoop(); });
+            bgCanvas.addEventListener('webglcontextlost', e => { e.preventDefault(); lost = true; if (rafId) { cancelAnimationFrame(rafId); rafId = 0; } bgCanvas.style.display = 'none'; });
+            resize();
+            syncLoop();
+        })();
+    </script>
+</body>
+</html>
