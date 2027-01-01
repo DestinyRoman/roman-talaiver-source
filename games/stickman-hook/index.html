@@ -1,0 +1,2291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Stickman Hook</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap');
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #1a1f2e;
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: none;
+        }
+
+        .display-font {
+            font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .mono-font {
+            font-family: 'JetBrains Mono', ui-monospace, monospace;
+            font-variant-numeric: tabular-nums;
+        }
+
+        #gameCanvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+            touch-action: none;
+        }
+
+        .hud-btn {
+            transition: transform 0.14s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.16s ease, border-color 0.16s ease;
+        }
+        .hud-btn:hover:not(:disabled) {
+            transform: translateY(-1px);
+        }
+        .hud-btn:active:not(:disabled) {
+            transform: scale(0.96);
+        }
+        .hud-btn:focus-visible {
+            outline: 2px solid #fff;
+            outline-offset: 2px;
+        }
+
+        @keyframes popIn {
+            0% { opacity: 0; transform: translateY(10px) scale(0.96); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .pop-in {
+            animation: popIn 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes floatCue {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        .float-cue {
+            animation: floatCue 1.5s ease-in-out infinite;
+        }
+
+        .skin-card {
+            transition: transform 0.14s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.16s ease, background-color 0.16s ease;
+        }
+        .skin-card:hover:not(:disabled) {
+            transform: translateY(-2px);
+        }
+
+        .lvl-btn {
+            transition: transform 0.12s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.14s ease, border-color 0.14s ease;
+        }
+        .lvl-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- Single-Row Top HUD -->
+    <header class="fixed top-0 inset-x-0 z-20 pointer-events-none px-4 sm:px-6 pt-3 pb-2">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-4 sm:gap-8">
+            <!-- Zone 1: Home + Title -->
+            <div class="flex items-center gap-3 pointer-events-auto shrink-0">
+                <a href="/" class="hud-btn px-3 py-1.5 rounded-lg bg-slate-950/50 hover:bg-slate-950/75 text-white text-xs font-semibold backdrop-blur-md whitespace-nowrap shrink-0 border border-white/15">
+                    ← Home
+                </a>
+                <span class="display-font text-lg sm:text-xl font-bold text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.35)] whitespace-nowrap shrink-0 hidden sm:inline">
+                    Stickman Hook
+                </span>
+            </div>
+
+            <!-- Zone 2: Level Progress Track -->
+            <div class="flex-1 max-w-md flex flex-col items-center gap-1 min-w-0">
+                <div class="flex items-center justify-center gap-2 text-xs font-bold text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.45)] whitespace-nowrap">
+                    <span id="hudLevelLabel" class="display-font text-sm tracking-wide">Level 1</span>
+                    <span aria-hidden="true" class="opacity-65">·</span>
+                    <span id="hudTimer" class="mono-font opacity-95">0.0s</span>
+                    <span id="hudFlipWrap" class="hidden items-center gap-2">
+                        <span aria-hidden="true" class="opacity-65">·</span>
+                        <span id="hudFlips" class="mono-font text-amber-200">0 flips</span>
+                    </span>
+                </div>
+                <div class="relative w-full h-2.5 rounded-full bg-slate-950/35 backdrop-blur-sm border border-white/25 overflow-hidden">
+                    <div id="hudProgressFill" class="h-full rounded-full bg-white transition-none" style="width: 0%;"></div>
+                    <div class="absolute right-0 top-0 bottom-0 w-2.5" style="background: repeating-conic-gradient(#0f172a 0% 25%, #ffffff 0% 50%) 0 / 5px 5px;"></div>
+                </div>
+            </div>
+
+            <!-- Zone 3: Actions -->
+            <div class="flex items-center gap-2 pointer-events-auto shrink-0">
+                <button type="button" id="btnLevels" class="hud-btn px-3 py-1.5 rounded-lg bg-slate-950/50 hover:bg-slate-950/75 text-white text-xs font-semibold backdrop-blur-md whitespace-nowrap shrink-0 border border-white/15">
+                    Levels
+                </button>
+                <button type="button" id="btnSkins" class="hud-btn px-3 py-1.5 rounded-lg bg-slate-950/50 hover:bg-slate-950/75 text-white text-xs font-semibold backdrop-blur-md whitespace-nowrap shrink-0 border border-white/15">
+                    Skins
+                </button>
+                <button type="button" id="btnRestart" title="Restart Level (R)" class="hud-btn px-3 py-1.5 rounded-lg bg-slate-950/50 hover:bg-slate-950/75 text-white text-xs font-semibold backdrop-blur-md whitespace-nowrap shrink-0 border border-white/15 hidden sm:inline-flex">
+                    Restart
+                </button>
+                <button type="button" id="btnSound" aria-pressed="true" title="Toggle Sound (M)" class="hud-btn px-3 py-1.5 rounded-lg bg-slate-950/50 hover:bg-slate-950/75 text-white text-xs font-semibold backdrop-blur-md whitespace-nowrap shrink-0 border border-white/15">
+                    Sound: On
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Title Screen Overlay (transparent over live swinging demo) -->
+    <div id="titleOverlay" class="fixed inset-0 z-10 flex flex-col items-center justify-between py-20 px-4 pointer-events-none">
+        <div class="mt-4 text-center pop-in">
+            <h1 class="display-font text-5xl sm:text-7xl font-bold text-white tracking-tight drop-shadow-[0_6px_0_rgba(15,23,42,0.28)]" style="text-wrap: balance;">
+                Stickman Hook
+            </h1>
+            <p class="mt-2 text-sm sm:text-base font-semibold text-white/95 drop-shadow-[0_2px_8px_rgba(15,23,42,0.35)]">
+                Hold to hook · Release to fly · Reach the checkered line
+            </p>
+        </div>
+
+        <div class="flex flex-col items-center gap-3 pointer-events-auto mb-2 pop-in">
+            <button type="button" id="btnPlay" class="hud-btn display-font px-12 py-4 rounded-2xl bg-white hover:bg-amber-50 text-slate-900 text-2xl font-bold tracking-wide shadow-[0_8px_0_rgba(15,23,42,0.25),0_18px_36px_rgba(0,0,0,0.28)] active:translate-y-1 whitespace-nowrap">
+                Play Level 1
+            </button>
+            <p class="text-xs font-semibold text-white/90 drop-shadow-[0_1px_4px_rgba(0,0,0,0.45)]">
+                Click / Tap / Space to swing · R to restart
+            </p>
+        </div>
+    </div>
+
+    <!-- Brief Level Reset / Flip Pop Banner -->
+    <div id="airToast" class="hidden fixed left-1/2 top-24 -translate-x-1/2 z-20 pointer-events-none text-center">
+        <div id="airToastText" class="display-font text-2xl sm:text-3xl font-bold text-white drop-shadow-[0_3px_0_rgba(15,23,42,0.35)] pop-in"></div>
+    </div>
+
+    <!-- Level Complete Overlay -->
+    <div id="completeOverlay" class="hidden fixed inset-0 z-30 items-center justify-center p-4 bg-slate-950/35 backdrop-blur-[2px]">
+        <div class="pop-in w-full max-w-sm rounded-3xl bg-white text-slate-900 p-7 text-center shadow-[0_28px_64px_-16px_rgba(15,23,42,0.55)]">
+            <div id="completeStars" class="flex items-center justify-center gap-2 text-3xl mb-1" aria-label="Stars earned"></div>
+            <h2 id="completeTitle" class="display-font text-3xl font-bold tracking-tight text-slate-900">Level 1 Complete</h2>
+            <p id="completeSubtitle" class="text-xs font-semibold text-slate-500 mt-1">Checkered line crossed</p>
+
+            <div class="grid grid-cols-3 gap-3 my-6 py-4 border-y border-slate-100">
+                <div>
+                    <div class="text-[11px] font-semibold text-slate-400">Time</div>
+                    <div id="statTime" class="mono-font text-lg font-bold text-slate-900 mt-0.5">0.0s</div>
+                </div>
+                <div>
+                    <div class="text-[11px] font-semibold text-slate-400">Flips</div>
+                    <div id="statFlips" class="mono-font text-lg font-bold text-slate-900 mt-0.5">0</div>
+                </div>
+                <div>
+                    <div class="text-[11px] font-semibold text-slate-400">Best</div>
+                    <div id="statBest" class="mono-font text-lg font-bold text-emerald-600 mt-0.5">0.0s</div>
+                </div>
+            </div>
+
+            <div id="unlockNotice" class="hidden mb-4 text-xs font-bold text-amber-700 bg-amber-50 rounded-xl px-3 py-2 border border-amber-200"></div>
+
+            <div class="flex items-center gap-3">
+                <button type="button" id="btnReplay" class="hud-btn flex-1 py-3 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-bold whitespace-nowrap">
+                    Replay
+                </button>
+                <button type="button" id="btnNextLevel" class="hud-btn display-font flex-[1.5] py-3 px-5 rounded-xl bg-rose-500 hover:bg-rose-600 text-white text-lg font-bold shadow-[0_4px_0_#be123c] whitespace-nowrap">
+                    Next Level
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Levels Modal -->
+    <div id="levelsModal" class="hidden fixed inset-0 z-40 items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+        <div class="pop-in w-full max-w-2xl max-h-[85vh] flex flex-col rounded-3xl bg-white text-slate-900 p-6 shadow-2xl">
+            <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+                <div>
+                    <h2 class="display-font text-2xl font-bold text-slate-900">Select Level</h2>
+                    <p id="levelsSummary" class="text-xs font-medium text-slate-500 mt-0.5">25 handcrafted courses + endless mode</p>
+                </div>
+                <button type="button" id="btnCloseLevels" class="hud-btn px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 whitespace-nowrap">
+                    Close
+                </button>
+            </div>
+            <div id="levelsGrid" class="grid grid-cols-5 sm:grid-cols-5 gap-2.5 mt-4 overflow-y-auto pr-1"></div>
+        </div>
+    </div>
+
+    <!-- Skins Modal -->
+    <div id="skinsModal" class="hidden fixed inset-0 z-40 items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+        <div class="pop-in w-full max-w-2xl max-h-[85vh] flex flex-col rounded-3xl bg-white text-slate-900 p-6 shadow-2xl">
+            <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+                <div>
+                    <h2 class="display-font text-2xl font-bold text-slate-900">Character Skins</h2>
+                    <p class="text-xs font-medium text-slate-500 mt-0.5">Unlock more looks by completing levels</p>
+                </div>
+                <button type="button" id="btnCloseSkins" class="hud-btn px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 whitespace-nowrap">
+                    Close
+                </button>
+            </div>
+            <div id="skinsGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4 overflow-y-auto pr-1"></div>
+        </div>
+    </div>
+
+    <script>
+    (() => {
+        'use strict';
+
+        // ============================================================
+        // 1. Storage & Persistent Progress
+        // ============================================================
+        const SAVE_KEY = 'stickman_hook_save_v1';
+        const defaultSave = () => ({
+            currentLevel: 1,
+            maxCompleted: 0,
+            bestTimes: {},
+            bestStars: {},
+            totalFlips: 0,
+            skin: 'classic',
+            sound: true,
+        });
+
+        let save = loadSave();
+        function loadSave() {
+            try {
+                const raw = localStorage.getItem(SAVE_KEY);
+                if (!raw) return defaultSave();
+                return { ...defaultSave(), ...JSON.parse(raw) };
+            } catch {
+                return defaultSave();
+            }
+        }
+        function persistSave() {
+            try {
+                localStorage.setItem(SAVE_KEY, JSON.stringify(save));
+            } catch { /* ignore storage errors */ }
+        }
+
+        // ============================================================
+        // 2. Color Themes (Iconic vibrant Stickman Hook palettes)
+        // ============================================================
+        const THEMES = [
+            {
+                name: 'Coral Sunset',
+                skyTop: '#ff9a8b', skyMid: '#ff6a88', skyBot: '#ff99ac',
+                hillFar: 'rgba(255,255,255,0.16)', hillNear: 'rgba(136,19,55,0.14)',
+                accent: '#fff5f7', rope: '#1f2937', padTop: '#ff3b5c', padSide: '#ffffff',
+                hookOuter: 'rgba(255,255,255,0.92)', hookInner: '#1e293b',
+            },
+            {
+                name: 'Sky Breeze',
+                skyTop: '#4facfe', skyMid: '#38bdf8', skyBot: '#a5f3fc',
+                hillFar: 'rgba(255,255,255,0.20)', hillNear: 'rgba(12,74,110,0.14)',
+                accent: '#f0f9ff', rope: '#0f172a', padTop: '#f97316', padSide: '#ffffff',
+                hookOuter: 'rgba(255,255,255,0.95)', hookInner: '#0f172a',
+            },
+            {
+                name: 'Mint Horizon',
+                skyTop: '#34d399', skyMid: '#2dd4bf', skyBot: '#a7f3d0',
+                hillFar: 'rgba(255,255,255,0.18)', hillNear: 'rgba(6,78,59,0.15)',
+                accent: '#ecfdf5', rope: '#1e293b', padTop: '#ef4444', padSide: '#ffffff',
+                hookOuter: 'rgba(255,255,255,0.94)', hookInner: '#1e293b',
+            },
+            {
+                name: 'Amber Dusk',
+                skyTop: '#fbbf24', skyMid: '#fb923c', skyBot: '#f87171',
+                hillFar: 'rgba(255,255,255,0.18)', hillNear: 'rgba(124,45,18,0.16)',
+                accent: '#fffbeb', rope: '#1e293b', padTop: '#2563eb', padSide: '#ffffff',
+                hookOuter: 'rgba(255,255,255,0.95)', hookInner: '#1e293b',
+            },
+            {
+                name: 'Lavender Glow',
+                skyTop: '#a78bfa', skyMid: '#c084fc', skyBot: '#f9a8d4',
+                hillFar: 'rgba(255,255,255,0.17)', hillNear: 'rgba(88,28,135,0.16)',
+                accent: '#faf5ff', rope: '#1e1b4b', padTop: '#facc15', padSide: '#ffffff',
+                hookOuter: 'rgba(255,255,255,0.95)', hookInner: '#1e1b4b',
+            },
+            {
+                name: 'Electric Berry',
+                skyTop: '#f43f5e', skyMid: '#ec4899', skyBot: '#fb923c',
+                hillFar: 'rgba(255,255,255,0.16)', hillNear: 'rgba(131,24,67,0.16)',
+                accent: '#fff1f2', rope: '#0f172a', padTop: '#fde047', padSide: '#ffffff',
+                hookOuter: 'rgba(255,255,255,0.95)', hookInner: '#0f172a',
+            },
+        ];
+
+        function themeForLevel(lvl) {
+            return THEMES[Math.floor((lvl - 1) / 2) % THEMES.length];
+        }
+
+        // ============================================================
+        // 3. Skins (Live vector drawn — no external assets)
+        // ============================================================
+        const SKINS = [
+            { id: 'classic', name: 'Classic', body: '#ff3b5c', limbs: '#1e293b', head: '#1e293b', outline: '#ffffff', trail: '#ff3b5c', unlockAt: 0, accessory: 'none' },
+            { id: 'cobalt',  name: 'Cobalt',  body: '#2563eb', limbs: '#0f172a', head: '#0f172a', outline: '#e0f2fe', trail: '#38bdf8', unlockAt: 0, accessory: 'band' },
+            { id: 'mint',    name: 'Mint',    body: '#10b981', limbs: '#064e3b', head: '#064e3b', outline: '#d1fae5', trail: '#34d399', unlockAt: 0, accessory: 'cap' },
+            { id: 'ninja',   name: 'Shadow',  body: '#1e293b', limbs: '#0f172a', head: '#0f172a', outline: '#f8fafc', trail: '#ef4444', unlockAt: 2, accessory: 'ninja' },
+            { id: 'spider',  name: 'Webber',  body: '#dc2626', limbs: '#1d4ed8', head: '#dc2626', outline: '#ffffff', trail: '#60a5fa', unlockAt: 4, accessory: 'mask' },
+            { id: 'solar',   name: 'Solar',   body: '#f59e0b', limbs: '#78350f', head: '#f59e0b', outline: '#fef3c7', trail: '#fde047', unlockAt: 6, accessory: 'crown' },
+            { id: 'cosmo',   name: 'Cosmo',   body: '#f8fafc', limbs: '#475569', head: '#f8fafc', outline: '#38bdf8', trail: '#38bdf8', unlockAt: 8, accessory: 'visor' },
+            { id: 'neon',    name: 'Plasma',  body: '#a855f7', limbs: '#3b0764', head: '#1e1b4b', outline: '#f0abfc', trail: '#e879f9', unlockAt: 10, accessory: 'band' },
+        ];
+
+        function getSkin() {
+            return SKINS.find(s => s.id === save.skin) || SKINS[0];
+        }
+
+        function isSkinUnlocked(skin) {
+            return skin.unlockAt <= save.maxCompleted;
+        }
+
+        // ============================================================
+        // 4. Web Audio API Sound Engine (zero external files)
+        // ============================================================
+        let audioCtx = null;
+        function ensureAudio() {
+            if (!save.sound) return null;
+            if (!audioCtx) {
+                const AC = window.AudioContext || window.webkitAudioContext;
+                if (!AC) return null;
+                audioCtx = new AC();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume().catch(() => {});
+            }
+            return audioCtx;
+        }
+
+        function playHookSound() {
+            const ctx = ensureAudio(); if (!ctx) return;
+            const t = ctx.currentTime;
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(340, t);
+            osc.frequency.exponentialRampToValueAtTime(640, t + 0.065);
+            g.gain.setValueAtTime(0.11, t);
+            g.gain.exponentialRampToValueAtTime(0.001, t + 0.09);
+            osc.connect(g).connect(ctx.destination);
+            osc.start(t); osc.stop(t + 0.1);
+        }
+
+        function playReleaseSound(speed) {
+            const ctx = ensureAudio(); if (!ctx) return;
+            const t = ctx.currentTime;
+            const dur = 0.14;
+            const bufferSize = Math.floor(ctx.sampleRate * dur);
+            const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+            const data = buffer.getChannelData(0);
+            for (let i = 0; i < bufferSize; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / bufferSize);
+            const src = ctx.createBufferSource();
+            src.buffer = buffer;
+            const filter = ctx.createBiquadFilter();
+            filter.type = 'bandpass';
+            const pitch = Math.min(1800, 600 + speed * 0.9);
+            filter.frequency.setValueAtTime(pitch * 0.55, t);
+            filter.frequency.exponentialRampToValueAtTime(pitch * 1.35, t + dur);
+            filter.Q.value = 1.6;
+            const g = ctx.createGain();
+            g.gain.setValueAtTime(Math.min(0.13, 0.04 + speed / 10000), t);
+            g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+            src.connect(filter).connect(g).connect(ctx.destination);
+            src.start(t);
+        }
+
+        function playBounceSound() {
+            const ctx = ensureAudio(); if (!ctx) return;
+            const t = ctx.currentTime;
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(190, t);
+            osc.frequency.exponentialRampToValueAtTime(520, t + 0.12);
+            osc.frequency.exponentialRampToValueAtTime(280, t + 0.24);
+            g.gain.setValueAtTime(0.16, t);
+            g.gain.exponentialRampToValueAtTime(0.001, t + 0.26);
+            osc.connect(g).connect(ctx.destination);
+            osc.start(t); osc.stop(t + 0.27);
+        }
+
+        function playBumperSound() {
+            const ctx = ensureAudio(); if (!ctx) return;
+            const t = ctx.currentTime;
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(520, t);
+            osc.frequency.exponentialRampToValueAtTime(860, t + 0.08);
+            g.gain.setValueAtTime(0.13, t);
+            g.gain.exponentialRampToValueAtTime(0.001, t + 0.14);
+            osc.connect(g).connect(ctx.destination);
+            osc.start(t); osc.stop(t + 0.15);
+        }
+
+        function playBoostSound() {
+            const ctx = ensureAudio(); if (!ctx) return;
+            const t = ctx.currentTime;
+            [440, 660, 880].forEach((freq, i) => {
+                const osc = ctx.createOscillator();
+                const g = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, t + i * 0.035);
+                osc.frequency.exponentialRampToValueAtTime(freq * 1.25, t + i * 0.035 + 0.14);
+                g.gain.setValueAtTime(0.08, t + i * 0.035);
+                g.gain.exponentialRampToValueAtTime(0.001, t + i * 0.035 + 0.18);
+                osc.connect(g).connect(ctx.destination);
+                osc.start(t + i * 0.035); osc.stop(t + i * 0.035 + 0.2);
+            });
+        }
+
+        function playFinishSound() {
+            const ctx = ensureAudio(); if (!ctx) return;
+            const t = ctx.currentTime;
+            const notes = [523.25, 659.25, 783.99, 1046.5];
+            notes.forEach((f, i) => {
+                const osc = ctx.createOscillator();
+                const g = ctx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(f, t + i * 0.075);
+                g.gain.setValueAtTime(0.14, t + i * 0.075);
+                g.gain.exponentialRampToValueAtTime(0.001, t + i * 0.075 + 0.45);
+                osc.connect(g).connect(ctx.destination);
+                osc.start(t + i * 0.075); osc.stop(t + i * 0.075 + 0.48);
+            });
+        }
+
+        function playResetSound() {
+            const ctx = ensureAudio(); if (!ctx) return;
+            const t = ctx.currentTime;
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(220, t);
+            osc.frequency.exponentialRampToValueAtTime(95, t + 0.18);
+            g.gain.setValueAtTime(0.11, t);
+            g.gain.exponentialRampToValueAtTime(0.001, t + 0.2);
+            osc.connect(g).connect(ctx.destination);
+            osc.start(t); osc.stop(t + 0.22);
+        }
+
+        // ============================================================
+        // 5. Level Blueprints (25 handcrafted + endless procedural)
+        // ============================================================
+        // Coordinate space: y=0 top, y=460 start pad, floorY=760 abyss.
+        // Helper constructors make layouts readable and easy to verify.
+        const H = (x, y, extra = {}) => ({ x, y, baseX: x, baseY: y, r: 15, moveAmpX: 0, moveAmpY: 0, moveSpeed: 0, movePhase: 0, ...extra });
+        const P = (x, y, w = 135, angleDeg = 0, power = 860) => ({ x, y, w, h: 26, angle: angleDeg * Math.PI / 180, power, squish: 0 });
+        const B = (x, y, r = 34, power = 760) => ({ x, y, r, power, pulse: 0 });
+        const R = (x, y, angleDeg = -18, power = 980) => ({ x, y, r: 46, angle: angleDeg * Math.PI / 180, power, cooldown: 0 });
+        const W = (x, y, w, h, angleDeg = 0) => ({ x, y, w, h, angle: angleDeg * Math.PI / 180 });
+
+        function makeLevel(def) {
+            return {
+                id: def.id,
+                spawn: { x: 120, y: 260 },
+                floorY: def.floorY ?? 760,
+                finishX: def.finishX,
+                parTime: def.parTime,
+                hooks: def.hooks || [],
+                pads: [P(120, 465, 130, 0, 740), ...(def.pads || [])],
+                bumpers: def.bumpers || [],
+                rings: def.rings || [],
+                walls: def.walls || [],
+                tutorial: !!def.tutorial,
+            };
+        }
+
+        const HANDCRAFTED_LEVELS = [
+            // Level 1: Iconic breezy intro — 3 clean hooks
+            () => makeLevel({
+                id: 1, finishX: 1620, parTime: 4.5, tutorial: true,
+                hooks: [H(340, 175), H(740, 175), H(1140, 175)],
+                pads: [],
+            }),
+            // Level 2: Bounce pad alley under hooks
+            () => makeLevel({
+                id: 2, finishX: 1960, parTime: 5.2,
+                hooks: [H(350, 190), H(820, 150), H(1280, 195), H(1640, 165)],
+                pads: [P(580, 520, 150, 0, 880), P(1060, 540, 150, 0, 900)],
+            }),
+            // Level 3: Ascending stairs
+            () => makeLevel({
+                id: 3, finishX: 2150, parTime: 5.8,
+                hooks: [H(340, 260), H(700, 180), H(1060, 100), H(1460, 155), H(1820, 210)],
+                pads: [P(520, 560, 140, -10, 880), P(1280, 480, 140, 8, 860)],
+            }),
+            // Level 4: Angled spring ramps
+            () => makeLevel({
+                id: 4, finishX: 2240, parTime: 5.6,
+                hooks: [H(340, 180), H(940, 175), H(1560, 165), H(1920, 190)],
+                pads: [P(610, 500, 165, 22, 950), P(1240, 510, 165, 20, 960)],
+            }),
+            // Level 5: Pinball bumpers intro
+            () => makeLevel({
+                id: 5, finishX: 2320, parTime: 6.0,
+                hooks: [H(340, 185), H(760, 185), H(1220, 150), H(1680, 185), H(2020, 175)],
+                bumpers: [B(545, 420, 38, 820), B(990, 440, 42, 850), B(1460, 405, 38, 820)],
+                pads: [P(1000, 610, 150, 0, 920)],
+            }),
+            // Level 6: Moving hooks intro
+            () => makeLevel({
+                id: 6, finishX: 2380, parTime: 6.4,
+                hooks: [
+                    H(350, 185),
+                    H(780, 180, { moveAmpY: 75, moveSpeed: 1.9, movePhase: 0 }),
+                    H(1220, 180, { moveAmpX: 80, moveSpeed: 1.6, movePhase: 1.2 }),
+                    H(1680, 175, { moveAmpY: 85, moveSpeed: 2.1, movePhase: 2.4 }),
+                    H(2060, 180),
+                ],
+                pads: [P(990, 580, 160, 0, 930)],
+            }),
+            // Level 7: Speed boost rings!
+            () => makeLevel({
+                id: 7, finishX: 2640, parTime: 5.2,
+                hooks: [H(340, 185), H(1060, 180), H(1820, 180), H(2300, 195)],
+                rings: [R(680, 290, -14, 1080), R(1440, 270, -12, 1120)],
+                pads: [P(680, 540, 150, 16, 900), P(1440, 540, 150, 16, 900)],
+            }),
+            // Level 8: Canyon dive & trampoline vault
+            () => makeLevel({
+                id: 8, finishX: 2560, parTime: 6.6,
+                hooks: [H(340, 160), H(740, 320), H(1280, 120), H(1760, 300), H(2220, 150)],
+                pads: [P(980, 560, 155, 22, 1040), P(1540, 560, 155, 0, 960), P(2000, 540, 155, 20, 1020)],
+            }),
+            // Level 9: High wire & low pads
+            () => makeLevel({
+                id: 9, finishX: 2680, parTime: 6.8,
+                hooks: [H(340, 120), H(800, 100), H(1260, 140), H(1720, 100), H(2180, 120)],
+                pads: [P(560, 590, 130, 0, 990), P(1040, 590, 130, 0, 990), P(1500, 590, 130, 0, 990), P(1960, 590, 130, 0, 990)],
+                bumpers: [B(1260, 410, 40, 820)],
+            }),
+            // Level 10: Bounce chain extravaganza
+            () => makeLevel({
+                id: 10, finishX: 2740, parTime: 6.5,
+                hooks: [H(340, 190), H(1420, 160), H(2380, 185)],
+                pads: [
+                    P(560, 500, 145, 26, 940),
+                    P(880, 440, 145, 24, 960),
+                    P(1180, 520, 145, 18, 990),
+                    P(1760, 490, 145, 26, 960),
+                    P(2080, 450, 145, 22, 980),
+                ],
+                rings: [R(1030, 260, -18, 1050), R(1920, 260, -15, 1060)],
+            }),
+            // Level 11: Bumper garden
+            () => makeLevel({
+                id: 11, finishX: 2780, parTime: 7.2,
+                hooks: [H(340, 185), H(790, 165), H(1280, 195), H(1760, 155), H(2240, 185), H(2520, 190)],
+                bumpers: [
+                    B(560, 420, 40, 860), B(690, 500, 34, 800),
+                    B(1020, 440, 42, 860), B(1520, 415, 42, 880),
+                    B(1980, 460, 40, 840), B(2120, 355, 32, 790),
+                ],
+                pads: [P(1280, 595, 160, 0, 960)],
+            }),
+            // Level 12: Pendulum dance (moving hooks)
+            () => makeLevel({
+                id: 12, finishX: 2860, parTime: 7.6,
+                hooks: [
+                    H(350, 180),
+                    H(780, 160, { moveAmpX: 90, moveSpeed: 1.8, movePhase: 0.4 }),
+                    H(1240, 200, { moveAmpY: 95, moveSpeed: 2.2, movePhase: 1.5 }),
+                    H(1720, 150, { moveAmpX: 100, moveSpeed: 2.0, movePhase: 2.7 }),
+                    H(2180, 190, { moveAmpY: 90, moveSpeed: 2.3, movePhase: 0.8 }),
+                    H(2560, 175),
+                ],
+                pads: [P(1010, 575, 145, 0, 930), P(1950, 575, 145, 0, 940)],
+            }),
+            // Level 13: Ricochet walls
+            () => makeLevel({
+                id: 13, finishX: 2820, parTime: 7.4,
+                hooks: [H(340, 190), H(820, 170), H(1360, 170), H(1900, 170), H(2420, 185)],
+                walls: [
+                    W(610, 260, 26, 200, 12),
+                    W(1100, 360, 26, 210, -10),
+                    W(1640, 240, 26, 200, 14),
+                    W(2160, 360, 26, 200, -12),
+                ],
+                pads: [P(600, 580, 150, 14, 960), P(1640, 580, 150, 16, 980)],
+            }),
+            // Level 14: Triple hoop velocity run
+            () => makeLevel({
+                id: 14, finishX: 3200, parTime: 5.8,
+                hooks: [H(340, 185), H(1160, 185), H(2060, 185), H(2860, 185)],
+                rings: [
+                    R(720, 270, -12, 1140),
+                    R(1600, 250, -10, 1180),
+                    R(2460, 260, -14, 1200),
+                ],
+                pads: [P(720, 560, 155, 18, 920), P(1600, 560, 155, 18, 920), P(2460, 560, 155, 18, 920)],
+            }),
+            // Level 15: Sky islands
+            () => makeLevel({
+                id: 15, finishX: 2980, parTime: 7.5,
+                hooks: [
+                    H(350, 195), H(740, 105), H(1150, 290), H(1560, 95),
+                    H(1980, 285), H(2400, 105), H(2720, 190),
+                ],
+                pads: [P(950, 570, 130, 18, 1020), P(1780, 570, 130, 18, 1020)],
+                bumpers: [B(550, 360, 30, 760), B(1360, 350, 34, 800), B(2200, 360, 34, 800)],
+            }),
+            // Level 16: Pinball canyon
+            () => makeLevel({
+                id: 16, finishX: 3060, parTime: 7.8,
+                hooks: [H(340, 190), H(940, 165), H(1620, 165), H(2300, 165), H(2760, 180)],
+                bumpers: [
+                    B(540, 360, 36, 860), B(690, 480, 42, 920), B(830, 360, 32, 820),
+                    B(1240, 440, 44, 930), B(1410, 350, 36, 860),
+                    B(1940, 470, 44, 940), B(2100, 355, 36, 860),
+                ],
+                pads: [P(640, 610, 145, 22, 990), P(1300, 610, 145, 20, 990), P(1980, 610, 145, 20, 990)],
+            }),
+            // Level 17: Synchronized movers
+            () => makeLevel({
+                id: 17, finishX: 3180, parTime: 8.2,
+                hooks: [
+                    H(350, 185),
+                    H(790, 175, { moveAmpY: 110, moveSpeed: 2.3, movePhase: 0 }),
+                    H(1250, 175, { moveAmpY: 110, moveSpeed: 2.3, movePhase: Math.PI }),
+                    H(1710, 175, { moveAmpX: 95, moveSpeed: 2.1, movePhase: 0.7 }),
+                    H(2170, 175, { moveAmpY: 110, moveSpeed: 2.4, movePhase: 0.2 }),
+                    H(2640, 175, { moveAmpY: 110, moveSpeed: 2.4, movePhase: Math.PI }),
+                    H(2940, 185),
+                ],
+                rings: [R(1480, 300, -14, 1020), R(2410, 300, -14, 1040)],
+                pads: [P(1020, 595, 140, 0, 960), P(1940, 595, 140, 0, 960)],
+            }),
+            // Level 18: Angled ramp gauntlet
+            () => makeLevel({
+                id: 18, finishX: 3260, parTime: 7.4,
+                hooks: [H(340, 190), H(1160, 165), H(2020, 165), H(2900, 180)],
+                pads: [
+                    P(590, 500, 150, 26, 980), P(890, 440, 150, 22, 990),
+                    P(1440, 510, 150, 26, 990), P(1740, 445, 150, 22, 1000),
+                    P(2300, 505, 150, 26, 1000), P(2600, 435, 150, 22, 1000),
+                ],
+                bumpers: [B(1590, 320, 32, 820), B(2450, 310, 32, 820)],
+            }),
+            // Level 19: High arches & bumper saves
+            () => makeLevel({
+                id: 19, finishX: 3280, parTime: 8.0,
+                hooks: [
+                    H(350, 160), H(820, 90), H(1290, 230, { moveAmpY: 70, moveSpeed: 2.0 }),
+                    H(1780, 90), H(2280, 220, { moveAmpX: 80, moveSpeed: 2.0 }),
+                    H(2780, 110), H(3060, 185),
+                ],
+                walls: [W(1050, 420, 24, 175, -14), W(2030, 410, 24, 175, 14)],
+                bumpers: [B(580, 420, 36, 860), B(1540, 430, 38, 900), B(2540, 420, 38, 900)],
+                pads: [P(1050, 610, 150, 16, 1010), P(2030, 610, 150, 16, 1010)],
+            }),
+            // Level 20: Turbo slingshot
+            () => makeLevel({
+                id: 20, finishX: 3680, parTime: 6.4,
+                hooks: [H(340, 180), H(1220, 160), H(2140, 175), H(3040, 160), H(3420, 180)],
+                rings: [
+                    R(740, 260, -14, 1220),
+                    R(1680, 250, -12, 1240),
+                    R(2580, 245, -14, 1260),
+                ],
+                bumpers: [B(1000, 430, 36, 860), B(1910, 430, 36, 860), B(2820, 430, 36, 860)],
+                pads: [P(740, 560, 150, 20, 960), P(1680, 560, 150, 20, 960), P(2580, 560, 150, 20, 960)],
+            }),
+            // Level 21: Vertical wall maze
+            () => makeLevel({
+                id: 21, finishX: 3340, parTime: 8.4,
+                hooks: [
+                    H(350, 180), H(860, 160), H(1380, 195), H(1920, 150),
+                    H(2440, 195), H(2960, 160),
+                ],
+                walls: [
+                    W(610, 330, 26, 220, 0),
+                    W(1120, 210, 26, 190, 0),
+                    W(1650, 360, 26, 220, 0),
+                    W(2180, 220, 26, 190, 0),
+                    W(2700, 350, 26, 220, 0),
+                ],
+                pads: [P(610, 595, 160, 15, 1020), P(1650, 595, 160, 15, 1020), P(2700, 595, 160, 15, 1020)],
+            }),
+            // Level 22: Dancing anchors
+            () => makeLevel({
+                id: 22, finishX: 3480, parTime: 8.8,
+                hooks: [
+                    H(340, 185),
+                    H(780, 160, { moveAmpX: 100, moveAmpY: 60, moveSpeed: 2.0, movePhase: 0 }),
+                    H(1280, 180, { moveAmpX: 90, moveAmpY: 80, moveSpeed: 2.2, movePhase: 1.4 }),
+                    H(1780, 155, { moveAmpX: 105, moveAmpY: 65, moveSpeed: 2.3, movePhase: 2.8 }),
+                    H(2280, 185, { moveAmpX: 95, moveAmpY: 85, moveSpeed: 2.4, movePhase: 4.1 }),
+                    H(2780, 160, { moveAmpY: 95, moveSpeed: 2.5, movePhase: 0.9 }),
+                    H(3220, 180),
+                ],
+                bumpers: [B(1030, 440, 38, 880), B(2030, 440, 38, 880), B(3000, 440, 38, 880)],
+                pads: [P(1530, 595, 145, 0, 990), P(2530, 595, 145, 0, 990)],
+            }),
+            // Level 23: Cloud climber
+            () => makeLevel({
+                id: 23, finishX: 3560, parTime: 8.6,
+                hooks: [
+                    H(340, 250), H(740, 150), H(1160, 70),
+                    H(1620, 240, { moveAmpY: 60, moveSpeed: 1.9 }),
+                    H(2080, 120), H(2520, 60),
+                    H(2980, 220, { moveAmpX: 70, moveSpeed: 2.1 }),
+                    H(3320, 140),
+                ],
+                rings: [R(1380, 210, 10, 960), R(2740, 180, 12, 980)],
+                pads: [P(520, 560, 145, 22, 1020), P(1840, 560, 145, 24, 1050)],
+            }),
+            // Level 24: Arcade medley
+            () => makeLevel({
+                id: 24, finishX: 3820, parTime: 8.5,
+                hooks: [
+                    H(340, 185), H(840, 155, { moveAmpY: 80, moveSpeed: 2.2 }),
+                    H(1520, 175), H(2220, 165, { moveAmpX: 90, moveSpeed: 2.1 }),
+                    H(2960, 170), H(3520, 185),
+                ],
+                rings: [R(1180, 260, -14, 1180), R(2580, 250, -14, 1200)],
+                pads: [
+                    P(580, 535, 145, 22, 980), P(1870, 530, 150, 24, 1020),
+                    P(3240, 530, 150, 22, 1000),
+                ],
+                bumpers: [B(1180, 440, 38, 860), B(1710, 380, 34, 830), B(2580, 440, 38, 880)],
+                walls: [W(1380, 380, 24, 160, 12), W(2780, 370, 24, 160, -12)],
+            }),
+            // Level 25: Grand Finale
+            () => makeLevel({
+                id: 25, finishX: 4320, parTime: 9.8,
+                hooks: [
+                    H(340, 185),
+                    H(780, 160, { moveAmpY: 90, moveSpeed: 2.2, movePhase: 0 }),
+                    H(1460, 140),
+                    H(1940, 190, { moveAmpX: 95, moveSpeed: 2.3, movePhase: 1.1 }),
+                    H(2680, 150),
+                    H(3180, 185, { moveAmpY: 95, moveSpeed: 2.5, movePhase: 2.2 }),
+                    H(3860, 155),
+                    H(4100, 185),
+                ],
+                rings: [R(1120, 250, -15, 1200), R(2310, 260, -14, 1220), R(3520, 250, -15, 1240)],
+                pads: [
+                    P(560, 540, 150, 22, 1000),
+                    P(1700, 550, 150, 20, 1020),
+                    P(2930, 550, 150, 22, 1020),
+                    P(3520, 560, 150, 18, 990),
+                ],
+                bumpers: [
+                    B(1120, 440, 40, 880), B(2130, 430, 40, 880),
+                    B(2480, 360, 34, 820), B(3520, 440, 40, 900),
+                ],
+                walls: [W(1310, 380, 24, 150, 10), W(2800, 390, 24, 150, -10)],
+            }),
+        ];
+
+        function generateProceduralLevel(id) {
+            // Deterministic seeded generator so endless levels are replayable!
+            let seed = id * 2654435761 >>> 0;
+            const rand = () => {
+                seed = (1664525 * seed + 1013904223) >>> 0;
+                return seed / 4294967296;
+            };
+            const segments = Math.min(11, 6 + Math.floor((id - 25) / 3));
+            const hooks = [];
+            const pads = [];
+            const bumpers = [];
+            const rings = [];
+            const walls = [];
+            let x = 350;
+
+            for (let i = 0; i < segments; i++) {
+                const y = 110 + rand() * 140;
+                const moveChance = i > 0 ? rand() : 0;
+                const extra = {};
+                if (moveChance > 0.65) {
+                    extra.moveAmpY = 55 + rand() * 55;
+                    extra.moveSpeed = 1.8 + rand() * 0.9;
+                    extra.movePhase = rand() * Math.PI * 2;
+                } else if (moveChance > 0.45) {
+                    extra.moveAmpX = 50 + rand() * 55;
+                    extra.moveSpeed = 1.6 + rand() * 0.8;
+                    extra.movePhase = rand() * Math.PI * 2;
+                }
+                hooks.push(H(x, y, extra));
+
+                const nextStep = 400 + rand() * 130;
+                const feature = rand();
+                if (feature < 0.35 && i < segments - 1) {
+                    pads.push(P(x + nextStep * 0.5, 500 + rand() * 80, 145, (rand() * 22), 950 + rand() * 80));
+                } else if (feature < 0.62 && i < segments - 1) {
+                    bumpers.push(B(x + nextStep * 0.5, 360 + rand() * 120, 34 + rand() * 10, 840 + rand() * 90));
+                } else if (feature < 0.82 && i < segments - 1) {
+                    rings.push(R(x + nextStep * 0.5, 240 + rand() * 90, -10 - rand() * 10, 1120 + rand() * 100));
+                    x += 120;
+                } else if (i < segments - 1) {
+                    walls.push(W(x + nextStep * 0.5, 280 + rand() * 130, 24, 175, (rand() - 0.5) * 24));
+                    pads.push(P(x + nextStep * 0.5, 585, 145, 12, 980));
+                }
+                x += nextStep;
+            }
+            return makeLevel({
+                id, finishX: x + 150, parTime: Math.round((segments * 1.15) * 10) / 10,
+                hooks, pads, bumpers, rings, walls,
+            });
+        }
+
+        function buildLevel(id) {
+            if (id >= 1 && id <= HANDCRAFTED_LEVELS.length) return HANDCRAFTED_LEVELS[id - 1]();
+            return generateProceduralLevel(id);
+        }
+
+        // ============================================================
+        // 6. Canvas Setup & DOM References
+        // ============================================================
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+
+        const hudLevelLabel = document.getElementById('hudLevelLabel');
+        const hudTimer = document.getElementById('hudTimer');
+        const hudFlipWrap = document.getElementById('hudFlipWrap');
+        const hudFlips = document.getElementById('hudFlips');
+        const hudProgressFill = document.getElementById('hudProgressFill');
+        const titleOverlay = document.getElementById('titleOverlay');
+        const btnPlay = document.getElementById('btnPlay');
+        const btnRestart = document.getElementById('btnRestart');
+        const btnSound = document.getElementById('btnSound');
+        const btnLevels = document.getElementById('btnLevels');
+        const btnSkins = document.getElementById('btnSkins');
+        const levelsModal = document.getElementById('levelsModal');
+        const btnCloseLevels = document.getElementById('btnCloseLevels');
+        const levelsGrid = document.getElementById('levelsGrid');
+        const skinsModal = document.getElementById('skinsModal');
+        const btnCloseSkins = document.getElementById('btnCloseSkins');
+        const skinsGrid = document.getElementById('skinsGrid');
+        const completeOverlay = document.getElementById('completeOverlay');
+        const completeStars = document.getElementById('completeStars');
+        const completeTitle = document.getElementById('completeTitle');
+        const completeSubtitle = document.getElementById('completeSubtitle');
+        const statTime = document.getElementById('statTime');
+        const statFlips = document.getElementById('statFlips');
+        const statBest = document.getElementById('statBest');
+        const unlockNotice = document.getElementById('unlockNotice');
+        const btnReplay = document.getElementById('btnReplay');
+        const btnNextLevel = document.getElementById('btnNextLevel');
+        const airToast = document.getElementById('airToast');
+        const airToastText = document.getElementById('airToastText');
+
+        let viewW = window.innerWidth;
+        let viewH = window.innerHeight;
+        let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        function resizeCanvas() {
+            viewW = window.innerWidth;
+            viewH = window.innerHeight;
+            dpr = Math.min(window.devicePixelRatio || 1, 2);
+            canvas.width = Math.floor(viewW * dpr);
+            canvas.height = Math.floor(viewH * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        // ============================================================
+        // 7. Game State & Physics Constants
+        // ============================================================
+        const GRAVITY = 1520;
+        const PLAYER_R = 16;
+        const MAX_HOOK_RANGE = 475;
+        const MIN_ROPE = 88;
+        const FIXED_DT = 1 / 120;
+
+        let gameState = 'TITLE_MENU'; // 'TITLE_MENU' | 'PLAYING' | 'ROUND_SUMMARY'
+        let level = buildLevel(save.currentLevel || 1);
+        let theme = themeForLevel(level.id);
+        let worldTime = 0;
+        let levelTime = 0;
+        let timerStarted = false;
+        let flips = 0;
+        let rotAccum = 0;
+        let isHolding = false;
+        let activeHook = null;
+        let targetHook = null;
+        let ropeLen = 0;
+        let tutorialStep = 0; // 0 = show hold, 1 = show release, 2 = done
+        let resetFlash = 0;
+        let screenShake = 0;
+        let toastTimer = 0;
+        let confetti = [];
+        let particles = [];
+        let trail = [];
+        let finishCelebrateTimer = 0;
+
+        const player = {
+            x: level.spawn.x,
+            y: level.spawn.y,
+            vx: 250,
+            vy: -220,
+            angle: 0,
+            angVel: 0,
+            squashX: 1,
+            squashY: 1,
+            poseSwing: 0,
+            onFinish: false,
+            lastPadHit: -1,
+        };
+
+        const cam = {
+            x: 340,
+            y: 300,
+            zoom: 1,
+        };
+
+        function updatePlayButtonLabel() {
+            const next = Math.max(1, save.currentLevel || 1);
+            btnPlay.textContent = next > 1 ? `Continue Level ${next}` : 'Play Level 1';
+        }
+
+        function showAirToast(text, color = '#ffffff') {
+            airToastText.textContent = text;
+            airToastText.style.color = color;
+            airToast.classList.remove('hidden');
+            airToastText.classList.remove('pop-in');
+            void airToastText.offsetWidth;
+            airToastText.classList.add('pop-in');
+            toastTimer = 0.9;
+        }
+
+        function spawnParticles(x, y, color, count = 12, speed = 260, size = 5) {
+            for (let i = 0; i < count; i++) {
+                const a = Math.random() * Math.PI * 2;
+                const s = speed * (0.4 + Math.random() * 0.8);
+                particles.push({
+                    x, y,
+                    vx: Math.cos(a) * s,
+                    vy: Math.sin(a) * s - 40,
+                    size: size * (0.6 + Math.random() * 0.8),
+                    color,
+                    life: 0.32 + Math.random() * 0.35,
+                    maxLife: 0.67,
+                    ring: false,
+                });
+            }
+        }
+
+        function spawnRingWave(x, y, color, maxSize = 60) {
+            particles.push({
+                x, y, vx: 0, vy: 0, size: 12, maxSize, color, life: 0.3, maxLife: 0.3, ring: true,
+            });
+        }
+
+        function spawnConfetti(x, y) {
+            const cols = ['#ff3b5c', '#fde047', '#38bdf8', '#34d399', '#a855f7', '#ffffff', '#fb923c'];
+            for (let i = 0; i < 95; i++) {
+                const a = -Math.PI * 0.9 + Math.random() * Math.PI * 1.1;
+                const spd = 220 + Math.random() * 680;
+                confetti.push({
+                    x: x + (Math.random() - 0.5) * 30,
+                    y: y + (Math.random() - 0.5) * 180,
+                    vx: Math.cos(a) * spd + 120,
+                    vy: Math.sin(a) * spd - 200,
+                    w: 7 + Math.random() * 7,
+                    h: 5 + Math.random() * 9,
+                    rot: Math.random() * Math.PI * 2,
+                    rotV: (Math.random() - 0.5) * 14,
+                    color: cols[Math.floor(Math.random() * cols.length)],
+                    life: 2.2 + Math.random() * 1.8,
+                });
+            }
+        }
+
+        // ============================================================
+        // 8. Level Lifecycle
+        // ============================================================
+        function loadLevel(id, resetState = true) {
+            save.currentLevel = id;
+            persistSave();
+            level = buildLevel(id);
+            theme = themeForLevel(id);
+            confetti = [];
+            particles = [];
+            trail = [];
+            activeHook = null;
+            isHolding = false;
+            levelTime = 0;
+            timerStarted = false;
+            flips = 0;
+            rotAccum = 0;
+            tutorialStep = level.tutorial ? 0 : 2;
+            finishCelebrateTimer = 0;
+
+            player.x = level.spawn.x;
+            player.y = level.spawn.y;
+            player.vx = 250;
+            player.vy = -210;
+            player.angle = 0;
+            player.angVel = 5;
+            player.squashX = 1;
+            player.squashY = 1;
+            player.poseSwing = 0;
+            player.onFinish = false;
+
+            cam.x = player.x + 280;
+            cam.y = 310;
+            cam.zoom = getBaseZoom();
+
+            hudLevelLabel.textContent = `Level ${level.id}`;
+            hudTimer.textContent = '0.0s';
+            hudFlipWrap.classList.add('hidden');
+            hudFlipWrap.classList.remove('flex');
+            hudProgressFill.style.width = '0%';
+
+            if (resetState) {
+                completeOverlay.classList.add('hidden');
+                completeOverlay.classList.remove('flex');
+                if (gameState !== 'TITLE_MENU') {
+                    gameState = 'PLAYING';
+                    titleOverlay.classList.add('hidden');
+                }
+            }
+            updateHooks(0);
+            targetHook = findBestHook();
+            updatePlayButtonLabel();
+        }
+
+        function startPlayFromTitle() {
+            ensureAudio();
+            titleOverlay.classList.add('hidden');
+            gameState = 'PLAYING';
+            loadLevel(save.currentLevel || 1, true);
+            // Smooth gentle launch
+            player.vx = 265;
+            player.vy = -260;
+        }
+
+        function restartLevel(isFall = false) {
+            if (isFall) {
+                playResetSound();
+                resetFlash = 0.28;
+                screenShake = 8;
+            }
+            const curId = level.id;
+            loadLevel(curId, true);
+            player.vx = 260;
+            player.vy = -240;
+            if (isFall) showAirToast('Try Again!', '#fef2f2');
+        }
+
+        function finishLevel() {
+            if (player.onFinish) return;
+            player.onFinish = true;
+            gameState = 'ROUND_SUMMARY';
+            isHolding = false;
+            activeHook = null;
+            finishCelebrateTimer = 0.45;
+            playFinishSound();
+            spawnConfetti(level.finishX, player.y);
+
+            const t = Math.round(levelTime * 10) / 10;
+            const prevBest = save.bestTimes[level.id];
+            const isNewBest = prevBest == null || t < prevBest;
+            if (isNewBest) save.bestTimes[level.id] = t;
+
+            // Star scoring: 1 = finish, 2 = fast or flip, 3 = beat par time + style
+            let stars = 1;
+            if (t <= level.parTime * 1.45 || flips >= 1) stars = 2;
+            if (t <= level.parTime * 1.15 || (t <= level.parTime * 1.35 && flips >= 2)) stars = 3;
+            save.bestStars[level.id] = Math.max(save.bestStars[level.id] || 0, stars);
+
+            const prevMax = save.maxCompleted;
+            if (level.id > save.maxCompleted) save.maxCompleted = level.id;
+            save.totalFlips += flips;
+            save.currentLevel = level.id + 1;
+            persistSave();
+
+            // Check newly unlocked skin
+            const unlocked = SKINS.find(s => s.unlockAt > prevMax && s.unlockAt <= save.maxCompleted);
+            if (unlocked) {
+                unlockNotice.textContent = `New skin unlocked: ${unlocked.name}!`;
+                unlockNotice.classList.remove('hidden');
+            } else {
+                unlockNotice.classList.add('hidden');
+            }
+
+            completeStars.innerHTML = [1, 2, 3].map(n =>
+                `<span class="${n <= stars ? 'text-amber-400 drop-shadow-[0_2px_0_rgba(180,83,9,0.28)]' : 'text-slate-200'}">★</span>`
+            ).join('');
+            completeTitle.textContent = `Level ${level.id} Complete`;
+            completeSubtitle.textContent = isNewBest ? 'New best time!' : (flips > 0 ? `${flips} stylish ${flips === 1 ? 'flip' : 'flips'}!` : 'Checkered line crossed');
+            statTime.textContent = `${t.toFixed(1)}s`;
+            statFlips.textContent = String(flips);
+            statBest.textContent = `${save.bestTimes[level.id].toFixed(1)}s`;
+
+            setTimeout(() => {
+                if (gameState === 'ROUND_SUMMARY') {
+                    completeOverlay.classList.remove('hidden');
+                    completeOverlay.classList.add('flex');
+                }
+            }, 480);
+        }
+
+        // ============================================================
+        // 9. Grapple Targeting & Input Handling
+        // ============================================================
+        function findBestHook() {
+            let best = null;
+            let bestScore = Infinity;
+            for (const h of level.hooks) {
+                const dx = h.x - player.x;
+                const dy = h.y - player.y;
+                const dist = Math.hypot(dx, dy);
+                if (dist > MAX_HOOK_RANGE || dist < 24) continue;
+                // Strongly prefer hooks ahead of the player and slightly above
+                const behindPenalty = dx < -45 ? Math.abs(dx + 45) * 2.4 : 0;
+                const belowPenalty = dy > 160 ? (dy - 160) * 1.1 : 0;
+                const score = dist + behindPenalty + belowPenalty;
+                if (score < bestScore) {
+                    bestScore = score;
+                    best = h;
+                }
+            }
+            return best;
+        }
+
+        function latchHook() {
+            if (gameState !== 'PLAYING') return;
+            const hook = findBestHook();
+            if (!hook) return;
+            activeHook = hook;
+            ropeLen = Math.max(MIN_ROPE, Math.min(410, Math.hypot(player.x - hook.x, player.y - hook.y)));
+            rotAccum = 0;
+            timerStarted = true;
+            if (level.tutorial && tutorialStep === 0) tutorialStep = 1;
+            playHookSound();
+            spawnRingWave(hook.x, hook.y, '#ffffff', 52);
+            player.squashX = 1.18;
+            player.squashY = 0.85;
+        }
+
+        function releaseHook() {
+            if (!activeHook) return;
+            const speed = Math.hypot(player.vx, player.vy);
+            // Iconic Stickman Hook release pop when swinging forward!
+            if (player.vx > 140) {
+                player.vy -= Math.min(130, 55 + speed * 0.08);
+                player.vx *= 1.075;
+            }
+            // Spin velocity reflects horizontal momentum for stylish flips
+            player.angVel = Math.max(6, Math.min(18, (player.vx / 55) + 4));
+            if (level.tutorial && tutorialStep === 1) tutorialStep = 2;
+            playReleaseSound(speed);
+            spawnParticles(player.x, player.y, theme.accent, 6, 150, 4);
+            activeHook = null;
+        }
+
+        function handlePressStart(e) {
+            if (e && e.target && e.target.closest('button, a, #levelsModal, #skinsModal, #completeOverlay')) return;
+            if (gameState === 'TITLE_MENU') return;
+            if (gameState === 'ROUND_SUMMARY') return;
+            ensureAudio();
+            isHolding = true;
+            timerStarted = true;
+            latchHook();
+        }
+
+        function handlePressEnd() {
+            isHolding = false;
+            if (activeHook) releaseHook();
+        }
+
+        canvas.addEventListener('pointerdown', (e) => {
+            e.preventDefault();
+            handlePressStart(e);
+        });
+        window.addEventListener('pointerup', handlePressEnd);
+        window.addEventListener('pointercancel', handlePressEnd);
+
+        window.addEventListener('keydown', (e) => {
+            if (e.repeat) return;
+            const code = e.code;
+            if (code === 'Space' || code === 'ArrowUp' || code === 'KeyW') {
+                e.preventDefault();
+                if (!levelsModal.classList.contains('hidden') || !skinsModal.classList.contains('hidden')) return;
+                if (gameState === 'TITLE_MENU') {
+                    startPlayFromTitle();
+                    return;
+                }
+                if (gameState === 'ROUND_SUMMARY') {
+                    if (!completeOverlay.classList.contains('hidden')) loadLevel(level.id + 1, true);
+                    return;
+                }
+                handlePressStart(null);
+            } else if (code === 'Enter') {
+                if (gameState === 'ROUND_SUMMARY' && !completeOverlay.classList.contains('hidden')) {
+                    e.preventDefault();
+                    loadLevel(level.id + 1, true);
+                } else if (gameState === 'TITLE_MENU' && levelsModal.classList.contains('hidden') && skinsModal.classList.contains('hidden')) {
+                    e.preventDefault();
+                    startPlayFromTitle();
+                }
+            } else if (code === 'KeyR') {
+                if (gameState === 'PLAYING' || gameState === 'ROUND_SUMMARY') restartLevel(false);
+            } else if (code === 'KeyM') {
+                toggleSound();
+            } else if (code === 'Escape') {
+                closeModals();
+            }
+        });
+
+        window.addEventListener('keyup', (e) => {
+            if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') {
+                handlePressEnd();
+            }
+        });
+
+        // UI Button Wiring
+        btnPlay.addEventListener('click', startPlayFromTitle);
+        btnRestart.addEventListener('click', () => restartLevel(false));
+        btnReplay.addEventListener('click', () => restartLevel(false));
+        btnNextLevel.addEventListener('click', () => loadLevel(level.id + 1, true));
+        btnSound.addEventListener('click', toggleSound);
+        btnLevels.addEventListener('click', openLevelsModal);
+        btnCloseLevels.addEventListener('click', closeModals);
+        btnSkins.addEventListener('click', openSkinsModal);
+        btnCloseSkins.addEventListener('click', closeModals);
+
+        levelsModal.addEventListener('click', (e) => { if (e.target === levelsModal) closeModals(); });
+        skinsModal.addEventListener('click', (e) => { if (e.target === skinsModal) closeModals(); });
+
+        function toggleSound() {
+            save.sound = !save.sound;
+            persistSave();
+            btnSound.textContent = save.sound ? 'Sound: On' : 'Sound: Off';
+            btnSound.setAttribute('aria-pressed', String(save.sound));
+            if (save.sound) ensureAudio();
+        }
+        btnSound.textContent = save.sound ? 'Sound: On' : 'Sound: Off';
+        btnSound.setAttribute('aria-pressed', String(save.sound));
+
+        function closeModals() {
+            levelsModal.classList.add('hidden'); levelsModal.classList.remove('flex');
+            skinsModal.classList.add('hidden'); skinsModal.classList.remove('flex');
+        }
+
+        function openLevelsModal() {
+            closeModals();
+            const totalShown = Math.max(25, Math.ceil((save.maxCompleted + 5) / 5) * 5);
+            levelsGrid.innerHTML = '';
+            for (let i = 1; i <= totalShown; i++) {
+                const stars = save.bestStars[i] || 0;
+                const isCur = i === level.id;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `lvl-btn flex flex-col items-center justify-center py-3 px-2 rounded-2xl border-2 text-center ${
+                    isCur
+                        ? 'bg-rose-500 border-rose-600 text-white shadow-md'
+                        : stars > 0
+                            ? 'bg-emerald-50 border-emerald-200 text-slate-900 hover:border-emerald-400'
+                            : 'bg-slate-50 border-slate-200 text-slate-700 hover:border-slate-400'
+                }`;
+                const starStr = [1, 2, 3].map(n =>
+                    `<span class="${n <= stars ? (isCur ? 'text-amber-200' : 'text-amber-400') : (isCur ? 'text-rose-300' : 'text-slate-200')}">★</span>`
+                ).join('');
+                btn.innerHTML = `<span class="display-font text-lg font-bold leading-none">${i}</span><span class="text-[11px] mt-1 leading-none">${starStr}</span>`;
+                btn.addEventListener('click', () => {
+                    closeModals();
+                    titleOverlay.classList.add('hidden');
+                    gameState = 'PLAYING';
+                    loadLevel(i, true);
+                });
+                levelsGrid.appendChild(btn);
+            }
+            levelsModal.classList.remove('hidden');
+            levelsModal.classList.add('flex');
+        }
+
+        function drawSkinPreview(cvs, skin) {
+            const c = cvs.getContext('2d');
+            c.clearRect(0, 0, cvs.width, cvs.height);
+            c.save();
+            c.translate(cvs.width / 2, cvs.height / 2);
+            // Draw stylized swinging stickman mini preview
+            c.strokeStyle = skin.outline;
+            c.lineWidth = 4;
+            c.beginPath(); c.moveTo(-20, -24); c.lineTo(0, -10); c.stroke();
+            c.strokeStyle = '#64748b';
+            c.lineWidth = 2;
+            c.beginPath(); c.moveTo(-20, -24); c.lineTo(0, -10); c.stroke();
+
+            // Body ball/stick
+            c.fillStyle = skin.body;
+            c.strokeStyle = skin.outline;
+            c.lineWidth = 3;
+            c.beginPath(); c.arc(0, 2, 13, 0, Math.PI * 2); c.fill(); c.stroke();
+
+            if (skin.accessory === 'band' || skin.accessory === 'ninja') {
+                c.fillStyle = skin.accessory === 'ninja' ? '#ef4444' : '#ffffff';
+                c.fillRect(-13, -3, 26, 5);
+                c.beginPath(); c.moveTo(-12, -2); c.lineTo(-24, -8); c.lineTo(-21, 1); c.closePath(); c.fill();
+            } else if (skin.accessory === 'visor') {
+                c.fillStyle = '#38bdf8';
+                c.beginPath(); c.ellipse(4, 1, 7, 5, 0, 0, Math.PI * 2); c.fill();
+            } else if (skin.accessory === 'crown') {
+                c.fillStyle = '#fde047';
+                c.beginPath(); c.moveTo(-8, -10); c.lineTo(-10, -20); c.lineTo(-3, -14); c.lineTo(0, -22); c.lineTo(3, -14); c.lineTo(10, -20); c.lineTo(8, -10); c.closePath(); c.fill();
+            } else if (skin.accessory === 'cap') {
+                c.fillStyle = '#ffffff';
+                c.beginPath(); c.arc(0, -1, 13, Math.PI, 0); c.fill();
+                c.fillRect(2, -3, 14, 4);
+            } else if (skin.accessory === 'mask') {
+                c.fillStyle = '#ffffff';
+                c.beginPath(); c.ellipse(-3, 0, 3.5, 2.5, -0.3, 0, Math.PI * 2); c.fill();
+                c.beginPath(); c.ellipse(5, 0, 3.5, 2.5, 0.3, 0, Math.PI * 2); c.fill();
+            }
+            c.restore();
+        }
+
+        function openSkinsModal() {
+            closeModals();
+            skinsGrid.innerHTML = '';
+            for (const skin of SKINS) {
+                const unlocked = isSkinUnlocked(skin);
+                const selected = save.skin === skin.id;
+                const card = document.createElement('button');
+                card.type = 'button';
+                card.disabled = !unlocked;
+                card.className = `skin-card flex flex-col items-center p-3.5 rounded-2xl border-2 ${
+                    selected
+                        ? 'bg-rose-50 border-rose-500'
+                        : unlocked
+                            ? 'bg-slate-50 border-slate-200 hover:border-slate-400'
+                            : 'bg-slate-100 border-slate-200 opacity-60 cursor-not-allowed'
+                }`;
+                const prev = document.createElement('canvas');
+                prev.width = 76; prev.height = 68;
+                drawSkinPreview(prev, skin);
+                card.appendChild(prev);
+
+                const name = document.createElement('div');
+                name.className = 'display-font text-sm font-bold text-slate-900 mt-1';
+                name.textContent = skin.name;
+                card.appendChild(name);
+
+                const sub = document.createElement('div');
+                sub.className = `text-[11px] font-semibold mt-0.5 ${selected ? 'text-rose-600' : unlocked ? 'text-emerald-600' : 'text-slate-500'}`;
+                sub.textContent = selected ? 'Selected' : unlocked ? 'Select' : `Clear Lvl ${skin.unlockAt}`;
+                card.appendChild(sub);
+
+                if (unlocked) {
+                    card.addEventListener('click', () => {
+                        save.skin = skin.id;
+                        persistSave();
+                        openSkinsModal();
+                    });
+                }
+                skinsGrid.appendChild(card);
+            }
+            skinsModal.classList.remove('hidden');
+            skinsModal.classList.add('flex');
+        }
+
+        // ============================================================
+        // 10. Physics Simulation
+        // ============================================================
+        function getBaseZoom() {
+            return Math.max(0.68, Math.min(1.06, viewH / 760));
+        }
+
+        function updateHooks(dt) {
+            for (const h of level.hooks) {
+                if (h.moveAmpX || h.moveAmpY) {
+                    h.x = h.baseX + Math.sin(worldTime * h.moveSpeed + h.movePhase) * h.moveAmpX;
+                    h.y = h.baseY + Math.cos(worldTime * h.moveSpeed + h.movePhase) * h.moveAmpY;
+                }
+            }
+            for (const p of level.pads) {
+                if (p.squish > 0) p.squish = Math.max(0, p.squish - dt * 5.2);
+            }
+            for (const b of level.bumpers) {
+                if (b.pulse > 0) b.pulse = Math.max(0, b.pulse - dt * 4.5);
+            }
+            for (const r of level.rings) {
+                if (r.cooldown > 0) r.cooldown = Math.max(0, r.cooldown - dt);
+            }
+        }
+
+        function collideOrientedRect(cx, cy, w, h, angle, isPad, padRef) {
+            const cos = Math.cos(-angle);
+            const sin = Math.sin(-angle);
+            const relX = player.x - cx;
+            const relY = player.y - cy;
+            const lx = relX * cos - relY * sin;
+            const ly = relX * sin + relY * cos;
+
+            const hw = w / 2;
+            const hh = h / 2;
+            const clampedX = Math.max(-hw, Math.min(hw, lx));
+            const clampedY = Math.max(-hh, Math.min(hh, ly));
+            const dx = lx - clampedX;
+            const dy = ly - clampedY;
+            const distSq = dx * dx + dy * dy;
+
+            if (distSq >= PLAYER_R * PLAYER_R) return;
+
+            let dist = Math.sqrt(distSq);
+            let nx, ny;
+            if (dist < 0.0001) {
+                // Inside rect — push along shortest axis
+                const penX = hw - Math.abs(lx);
+                const penY = hh - Math.abs(ly);
+                if (penX < penY) {
+                    nx = lx < 0 ? -1 : 1; ny = 0;
+                    dist = -penX;
+                } else {
+                    nx = 0; ny = ly < 0 ? -1 : 1;
+                    dist = -penY;
+                }
+            } else {
+                nx = dx / dist;
+                ny = dy / dist;
+            }
+
+            const push = PLAYER_R - dist;
+            const wCos = Math.cos(angle);
+            const wSin = Math.sin(angle);
+            const wnx = nx * wCos - ny * wSin;
+            const wny = nx * wSin + ny * wCos;
+
+            player.x += wnx * push;
+            player.y += wny * push;
+
+            const vn = player.vx * wnx + player.vy * wny;
+            if (isPad) {
+                // Classic Stickman Hook bounce pad — always launches crisply along pad's upward normal!
+                const padNx = Math.sin(angle);
+                const padNy = -Math.cos(angle);
+                const vt = player.vx * padNy - player.vy * padNx;
+                const boostPower = padRef.power;
+                // Preserve forward horizontal speed + add angle kick
+                const newVx = Math.max(player.vx * 0.92, 0) * (angle === 0 ? 1 : 0.85) + padNx * boostPower + (angle > 0 ? 90 : 0);
+                const newVy = padNy * boostPower;
+                if (vn < 60) {
+                    player.vx = angle === 0 ? Math.max(player.vx, 220) : newVx;
+                    player.vy = newVy;
+                    // Guarantee solid bounce off bottom/side if hit awkwardly
+                    if (wny > 0.4) {
+                        player.vx = player.vx - 2 * vn * wnx;
+                        player.vy = player.vy - 2 * vn * wny;
+                    }
+                    player.angVel = Math.max(5, Math.min(16, player.vx / 60 + 4));
+                    padRef.squish = 1;
+                    player.squashX = 1.38;
+                    player.squashY = 0.68;
+                    screenShake = 5;
+                    playBounceSound();
+                    spawnParticles(cx + wnx * 14, cy + wny * 14, theme.padTop, 10, 240, 5);
+                    spawnRingWave(cx, cy, '#ffffff', 68);
+                } else {
+                    void vt;
+                }
+            } else {
+                // Solid deflector wall
+                if (vn < 0) {
+                    const rest = 0.88;
+                    player.vx -= (1 + rest) * vn * wnx;
+                    player.vy -= (1 + rest) * vn * wny;
+                    // Prevent stalling completely against vertical walls
+                    if (Math.abs(wnx) > 0.7) player.vy = Math.min(player.vy, -240);
+                    player.squashX = 0.8;
+                    player.squashY = 1.24;
+                    playBumperSound();
+                    spawnParticles(player.x - wnx * PLAYER_R, player.y - wny * PLAYER_R, '#ffffff', 6, 150, 4);
+                }
+            }
+        }
+
+        function stepPhysics(dt) {
+            worldTime += dt;
+            updateHooks(dt);
+
+            if (gameState === 'TITLE_MENU') {
+                // Alive looping demo swing right on Hook 1!
+                const h = level.hooks[0];
+                activeHook = h;
+                const swingAngle = Math.sin(worldTime * 1.9) * 0.88;
+                ropeLen = 195;
+                player.x = h.x + Math.sin(swingAngle) * ropeLen;
+                player.y = h.y + Math.cos(swingAngle) * ropeLen;
+                player.vx = Math.cos(swingAngle) * Math.cos(worldTime * 1.9) * 380;
+                player.vy = -Math.sin(swingAngle) * Math.cos(worldTime * 1.9) * 380;
+                player.poseSwing = 1;
+                cam.x += (h.x + 80 - cam.x) * Math.min(1, dt * 6);
+                cam.y += (320 - cam.y) * Math.min(1, dt * 6);
+                cam.zoom += (getBaseZoom() - cam.zoom) * Math.min(1, dt * 6);
+                updateTrailAndFX(dt);
+                return;
+            }
+
+            if (gameState === 'PLAYING' && timerStarted) {
+                levelTime += dt;
+            }
+
+            // Re-latch if player holds down and enters range of a hook
+            if (gameState === 'PLAYING' && isHolding && !activeHook) {
+                const candidate = findBestHook();
+                if (candidate) {
+                    latchHook();
+                }
+            }
+
+            // Gravity
+            const gScale = player.onFinish ? 0.35 : 1.0;
+            player.vy += GRAVITY * gScale * dt;
+
+            if (activeHook) {
+                const dx = player.x - activeHook.x;
+                const dy = player.y - activeHook.y;
+                const dist = Math.hypot(dx, dy) || 1;
+                const nx = dx / dist;
+                const ny = dy / dist;
+                const tx = -ny;
+                const ty = nx;
+
+                // Subtle heroic forward swing pump while hanging
+                const pump = dy > 20 ? 150 : 60;
+                if (player.vx >= -60) {
+                    player.vx += tx * pump * (tx > 0 ? 1 : -0.45) * dt;
+                    player.vy += ty * pump * (tx > 0 ? 1 : -0.45) * dt;
+                }
+
+                // Slack rope shortens slightly when flying upward inside radius
+                if (dist < ropeLen) {
+                    ropeLen = Math.max(MIN_ROPE, ropeLen - 60 * dt);
+                } else {
+                    // Taut pendulum constraint: preserve tangential velocity, pull onto circle
+                    player.x = activeHook.x + nx * ropeLen;
+                    player.y = activeHook.y + ny * ropeLen;
+                    const radialV = player.vx * nx + player.vy * ny;
+                    if (radialV > 0) {
+                        player.vx -= radialV * nx;
+                        player.vy -= radialV * ny;
+                    }
+                    // Tiny gentle momentum floor boost on forward swing bottom
+                    if (ny > 0.72 && player.vx > 80 && player.vx < 520) {
+                        player.vx += 200 * dt;
+                    }
+                }
+                player.poseSwing += (1 - player.poseSwing) * Math.min(1, dt * 16);
+                player.angle = Math.atan2(dy, dx) - Math.PI / 2;
+            } else {
+                // Free-flying spinning ball state
+                player.poseSwing += (0 - player.poseSwing) * Math.min(1, dt * 14);
+                const prevRot = rotAccum;
+                player.angle += player.angVel * dt;
+                rotAccum += Math.abs(player.angVel * dt);
+                if (gameState === 'PLAYING' && !player.onFinish && Math.floor(rotAccum / (Math.PI * 2)) > Math.floor(prevRot / (Math.PI * 2))) {
+                    flips++;
+                    hudFlips.textContent = `${flips} ${flips === 1 ? 'flip' : 'flips'}`;
+                    hudFlipWrap.classList.remove('hidden');
+                    hudFlipWrap.classList.add('flex');
+                    showAirToast(flips === 1 ? 'Flip!' : `${flips}× Flip!`, '#fef08a');
+                }
+            }
+
+            // Air drag & velocity caps
+            const drag = player.onFinish ? 0.992 : 0.9993;
+            player.vx *= drag;
+            player.vy *= drag;
+            const maxSpd = 1500;
+            const curSpd = Math.hypot(player.vx, player.vy);
+            if (curSpd > maxSpd) {
+                player.vx = player.vx / curSpd * maxSpd;
+                player.vy = player.vy / curSpd * maxSpd;
+            }
+
+            player.x += player.vx * dt;
+            player.y += player.vy * dt;
+
+            // Collide with bounce pads
+            for (const p of level.pads) {
+                collideOrientedRect(p.x, p.y, p.w, p.h, p.angle, true, p);
+            }
+
+            // Collide with walls
+            for (const w of level.walls) {
+                collideOrientedRect(w.x, w.y, w.w, w.h, w.angle, false, null);
+            }
+
+            // Collide with bumpers
+            for (const b of level.bumpers) {
+                const dx = player.x - b.x;
+                const dy = player.y - b.y;
+                const dist = Math.hypot(dx, dy) || 0.001;
+                const minDist = PLAYER_R + b.r;
+                if (dist < minDist) {
+                    const nx = dx / dist;
+                    const ny = dy / dist;
+                    player.x = b.x + nx * minDist;
+                    player.y = b.y + ny * minDist;
+                    const boost = Math.max(Math.hypot(player.vx, player.vy) * 1.04, b.power);
+                    player.vx = nx * boost + (nx > -0.2 ? 95 : 0);
+                    player.vy = ny * boost - 140;
+                    player.angVel = Math.max(7, Math.min(18, boost / 65));
+                    b.pulse = 1;
+                    screenShake = 6;
+                    playBumperSound();
+                    spawnRingWave(b.x, b.y, '#fde047', b.r * 2.4);
+                    spawnParticles(b.x + nx * b.r, b.y + ny * b.r, '#fde047', 10, 260, 5);
+                }
+            }
+
+            // Speed boost rings
+            for (const r of level.rings) {
+                if (r.cooldown > 0) continue;
+                const d = Math.hypot(player.x - r.x, player.y - r.y);
+                if (d < r.r + PLAYER_R) {
+                    r.cooldown = 0.55;
+                    const bx = Math.cos(r.angle);
+                    const by = Math.sin(r.angle);
+                    player.vx = bx * r.power;
+                    player.vy = by * r.power - 80;
+                    if (activeHook) { activeHook = null; isHolding = false; }
+                    player.angVel = 14;
+                    screenShake = 7;
+                    playBoostSound();
+                    spawnRingWave(r.x, r.y, '#fde047', 95);
+                    spawnParticles(r.x, r.y, '#ffffff', 16, 360, 6);
+                    showAirToast('Boost!', '#fde047');
+                }
+            }
+
+            // Soft left boundary
+            if (player.x < 10) {
+                player.x = 10;
+                if (player.vx < 0) player.vx = Math.abs(player.vx) * 0.7;
+            }
+
+            // Finish line detection
+            if (gameState === 'PLAYING' && !player.onFinish && player.x >= level.finishX) {
+                finishLevel();
+            }
+
+            // Fall into abyss -> crisp instant reset
+            if (gameState === 'PLAYING' && !player.onFinish && player.y > level.floorY + 120) {
+                restartLevel(true);
+                return;
+            }
+
+            // Squash & stretch spring recovery
+            player.squashX += (1 - player.squashX) * Math.min(1, dt * 14);
+            player.squashY += (1 - player.squashY) * Math.min(1, dt * 14);
+
+            targetHook = activeHook || findBestHook();
+
+            // Dynamic Camera tracking with speed lookahead & zoom-out
+            const baseZoom = getBaseZoom();
+            const spdFactor = Math.min(1, curSpd / 1150);
+            const highFactor = Math.max(0, Math.min(1, (140 - player.y) / 420));
+            const desiredZoom = player.onFinish
+                ? baseZoom * 0.96
+                : baseZoom * (1 - spdFactor * 0.16 - highFactor * 0.14);
+
+            const lookX = Math.max(120, Math.min(340, player.vx * 0.42 + 120));
+            const targetCamX = player.onFinish ? level.finishX + 40 : player.x + lookX;
+            const targetCamY = Math.min(380, Math.max(100, player.y * 0.42 + 150));
+
+            cam.x += (targetCamX - cam.x) * Math.min(1, dt * 6.5);
+            cam.y += (targetCamY - cam.y) * Math.min(1, dt * 5.0);
+            cam.zoom += (desiredZoom - cam.zoom) * Math.min(1, dt * 3.8);
+
+            updateTrailAndFX(dt);
+        }
+
+        function updateTrailAndFX(dt) {
+            // Trail ribbon points
+            trail.push({ x: player.x, y: player.y, spd: Math.hypot(player.vx, player.vy), age: 0 });
+            if (trail.length > 26) trail.shift();
+            for (const pt of trail) pt.age += dt;
+
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.life -= dt;
+                if (p.life <= 0) { particles.splice(i, 1); continue; }
+                if (p.ring) {
+                    p.size += (p.maxSize - p.size) * Math.min(1, dt * 12);
+                } else {
+                    p.vy += 480 * dt;
+                    p.x += p.vx * dt;
+                    p.y += p.vy * dt;
+                }
+            }
+
+            for (let i = confetti.length - 1; i >= 0; i--) {
+                const c = confetti[i];
+                c.life -= dt;
+                if (c.life <= 0) { confetti.splice(i, 1); continue; }
+                c.vy += 520 * dt;
+                c.vx *= 0.992;
+                c.x += c.vx * dt;
+                c.y += c.vy * dt;
+                c.rot += c.rotV * dt;
+            }
+
+            if (resetFlash > 0) resetFlash = Math.max(0, resetFlash - dt * 2.4);
+            if (screenShake > 0) screenShake = Math.max(0, screenShake - dt * 28);
+            if (finishCelebrateTimer > 0) finishCelebrateTimer = Math.max(0, finishCelebrateTimer - dt);
+            if (toastTimer > 0) {
+                toastTimer -= dt;
+                if (toastTimer <= 0) airToast.classList.add('hidden');
+            }
+        }
+
+        // ============================================================
+        // 11. Rendering (Faithful crisp flat-vector Stickman Hook art)
+        // ============================================================
+        function renderBackground() {
+            const g = ctx.createLinearGradient(0, 0, 0, viewH);
+            g.addColorStop(0, theme.skyTop);
+            g.addColorStop(0.55, theme.skyMid);
+            g.addColorStop(1, theme.skyBot);
+            ctx.fillStyle = g;
+            ctx.fillRect(0, 0, viewW, viewH);
+
+            // Subtle diagonal sunlit rays
+            ctx.save();
+            ctx.fillStyle = 'rgba(255,255,255,0.06)';
+            const rayShift = ((cam.x * 0.08) % 360);
+            for (let x = -360; x < viewW + 400; x += 360) {
+                ctx.beginPath();
+                ctx.moveTo(x - rayShift, 0);
+                ctx.lineTo(x + 120 - rayShift, 0);
+                ctx.lineTo(x - 140 - rayShift, viewH);
+                ctx.lineTo(x - 260 - rayShift, viewH);
+                ctx.closePath();
+                ctx.fill();
+            }
+            ctx.restore();
+
+            // Parallax distant geometric mountains / hills
+            const drawHills = (factor, yBase, amp, freq, color) => {
+                ctx.fillStyle = color;
+                ctx.beginPath();
+                ctx.moveTo(0, viewH);
+                const offset = cam.x * factor;
+                for (let sx = 0; sx <= viewW + 60; sx += 60) {
+                    const wx = sx + offset;
+                    const h = Math.sin(wx * freq) * amp + Math.cos(wx * freq * 0.43) * amp * 0.55;
+                    ctx.lineTo(sx, yBase + h);
+                }
+                ctx.lineTo(viewW, viewH);
+                ctx.closePath();
+                ctx.fill();
+            };
+            drawHills(0.14, viewH * 0.66, 48, 0.0042, theme.hillFar);
+            drawHills(0.28, viewH * 0.80, 36, 0.0068, theme.hillNear);
+
+            // Soft floating clouds
+            ctx.fillStyle = 'rgba(255,255,255,0.22)';
+            const cloudShift = (cam.x * 0.1) % (viewW + 420);
+            for (let i = 0; i < 5; i++) {
+                const cx = ((i * 340 - cloudShift + (viewW + 420) * 2) % (viewW + 420)) - 160;
+                const cy = 95 + (i % 3) * 62;
+                ctx.beginPath();
+                ctx.roundRect(cx, cy, 130 + (i % 2) * 40, 28, 14);
+                ctx.fill();
+                ctx.beginPath();
+                ctx.arc(cx + 42, cy, 24, 0, Math.PI * 2);
+                ctx.arc(cx + 80, cy - 8, 30, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function renderFinishLine() {
+            const x = level.finishX;
+            const sq = 22;
+            const cols = 2;
+            const top = -1400;
+            const bot = level.floorY + 260;
+
+            ctx.save();
+            // Subtle glow behind finish pillar
+            ctx.fillStyle = 'rgba(255,255,255,0.2)';
+            ctx.fillRect(x - 10, top, sq * cols + 20, bot - top);
+
+            // Checkered black/white pattern
+            for (let y = top; y < bot; y += sq) {
+                for (let c = 0; c < cols; c++) {
+                    const isDark = (Math.floor((y - top) / sq) + c) % 2 === 0;
+                    ctx.fillStyle = isDark ? '#0f172a' : '#ffffff';
+                    ctx.fillRect(x + c * sq, y, sq, sq);
+                }
+            }
+            ctx.restore();
+        }
+
+        function renderPads() {
+            for (const p of level.pads) {
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.angle);
+                const sy = 1 - p.squish * 0.34;
+                const sx = 1 + p.squish * 0.14;
+                ctx.scale(sx, sy);
+
+                // Drop shadow
+                ctx.fillStyle = 'rgba(15,23,42,0.22)';
+                ctx.beginPath();
+                ctx.roundRect(-p.w / 2, -p.h / 2 + 6, p.w, p.h, 13);
+                ctx.fill();
+
+                // Main white body
+                ctx.fillStyle = p.padSide || theme.padSide;
+                ctx.beginPath();
+                ctx.roundRect(-p.w / 2, -p.h / 2, p.w, p.h, 13);
+                ctx.fill();
+
+                // Vibrant spring top cap
+                ctx.fillStyle = theme.padTop;
+                ctx.beginPath();
+                ctx.roundRect(-p.w / 2 + 4, -p.h / 2 + 2, p.w - 8, p.h * 0.56, 9);
+                ctx.fill();
+
+                // Subtle upward chevron hint
+                ctx.strokeStyle = 'rgba(255,255,255,0.85)';
+                ctx.lineWidth = 2.5;
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+                ctx.beginPath();
+                ctx.moveTo(-12, -2); ctx.lineTo(0, -8); ctx.lineTo(12, -2);
+                ctx.stroke();
+
+                ctx.restore();
+            }
+        }
+
+        function renderWalls() {
+            for (const w of level.walls) {
+                ctx.save();
+                ctx.translate(w.x, w.y);
+                ctx.rotate(w.angle);
+                ctx.fillStyle = 'rgba(15,23,42,0.2)';
+                ctx.beginPath();
+                ctx.roundRect(-w.w / 2 + 4, -w.h / 2 + 5, w.w, w.h, 10);
+                ctx.fill();
+
+                ctx.fillStyle = '#ffffff';
+                ctx.strokeStyle = '#1e293b';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.roundRect(-w.w / 2, -w.h / 2, w.w, w.h, 10);
+                ctx.fill();
+                ctx.stroke();
+                ctx.restore();
+            }
+        }
+
+        function renderBumpers() {
+            for (const b of level.bumpers) {
+                ctx.save();
+                ctx.translate(b.x, b.y);
+                const s = 1 + b.pulse * 0.24;
+                ctx.scale(s, s);
+
+                ctx.fillStyle = 'rgba(15,23,42,0.2)';
+                ctx.beginPath(); ctx.arc(0, 5, b.r, 0, Math.PI * 2); ctx.fill();
+
+                ctx.fillStyle = '#ffffff';
+                ctx.beginPath(); ctx.arc(0, 0, b.r, 0, Math.PI * 2); ctx.fill();
+
+                ctx.fillStyle = '#facc15';
+                ctx.beginPath(); ctx.arc(0, 0, b.r * 0.72, 0, Math.PI * 2); ctx.fill();
+
+                ctx.fillStyle = '#ef4444';
+                ctx.beginPath(); ctx.arc(0, 0, b.r * 0.42, 0, Math.PI * 2); ctx.fill();
+
+                ctx.fillStyle = 'rgba(255,255,255,0.65)';
+                ctx.beginPath(); ctx.arc(-b.r * 0.26, -b.r * 0.26, b.r * 0.16, 0, Math.PI * 2); ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        function renderRings() {
+            for (const r of level.rings) {
+                ctx.save();
+                ctx.translate(r.x, r.y);
+                ctx.rotate(r.angle);
+
+                // Outer golden speed halo
+                ctx.strokeStyle = 'rgba(253,224,71,0.35)';
+                ctx.lineWidth = 10;
+                ctx.beginPath();
+                ctx.ellipse(0, 0, r.r * 0.42, r.r, 0, 0, Math.PI * 2);
+                ctx.stroke();
+
+                ctx.strokeStyle = '#fef08a';
+                ctx.lineWidth = 5;
+                ctx.beginPath();
+                ctx.ellipse(0, 0, r.r * 0.42, r.r, 0, 0, Math.PI * 2);
+                ctx.stroke();
+
+                // Directional arrow chevrons
+                const shift = (worldTime * 40) % 18;
+                ctx.strokeStyle = '#ffffff';
+                ctx.lineWidth = 3;
+                ctx.lineCap = 'round';
+                ctx.beginPath();
+                ctx.moveTo(-6 + shift * 0.6, -12);
+                ctx.lineTo(6 + shift * 0.6, 0);
+                ctx.lineTo(-6 + shift * 0.6, 12);
+                ctx.stroke();
+
+                ctx.restore();
+            }
+        }
+
+        function renderHooks() {
+            for (const h of level.hooks) {
+                const isActive = h === activeHook;
+                const isTarget = !activeHook && h === targetHook && gameState === 'PLAYING';
+
+                // Subtle dashed range halo on best upcoming hook
+                if (isTarget) {
+                    const pulse = 1 + Math.sin(worldTime * 7) * 0.1;
+                    ctx.save();
+                    ctx.strokeStyle = 'rgba(255,255,255,0.85)';
+                    ctx.lineWidth = 3;
+                    ctx.setLineDash([7, 7]);
+                    ctx.beginPath();
+                    ctx.arc(h.x, h.y, (h.r + 16) * pulse, 0, Math.PI * 2);
+                    ctx.stroke();
+                    ctx.setLineDash([]);
+
+                    // Very soft sightline from player to target hook
+                    ctx.strokeStyle = 'rgba(255,255,255,0.28)';
+                    ctx.lineWidth = 2;
+                    ctx.setLineDash([6, 10]);
+                    ctx.beginPath();
+                    ctx.moveTo(player.x, player.y);
+                    ctx.lineTo(h.x, h.y);
+                    ctx.stroke();
+                    ctx.restore();
+                }
+
+                // Motion guide track for moving hooks
+                if (h.moveAmpX || h.moveAmpY) {
+                    ctx.save();
+                    ctx.strokeStyle = 'rgba(255,255,255,0.28)';
+                    ctx.lineWidth = 3;
+                    ctx.setLineDash([5, 7]);
+                    ctx.beginPath();
+                    ctx.moveTo(h.baseX - h.moveAmpX, h.baseY - h.moveAmpY);
+                    ctx.lineTo(h.baseX + h.moveAmpX, h.baseY + h.moveAmpY);
+                    ctx.stroke();
+                    ctx.restore();
+                }
+
+                // Drop shadow
+                ctx.fillStyle = 'rgba(15,23,42,0.18)';
+                ctx.beginPath();
+                ctx.arc(h.x, h.y + 4, h.r + 5, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Outer crisp ring
+                ctx.fillStyle = isActive ? '#fde047' : theme.hookOuter;
+                ctx.beginPath();
+                ctx.arc(h.x, h.y, h.r + (isActive ? 7 : 4), 0, Math.PI * 2);
+                ctx.fill();
+
+                // Inner dot
+                ctx.fillStyle = theme.hookInner;
+                ctx.beginPath();
+                ctx.arc(h.x, h.y, h.r * 0.56, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Center pin sparkle
+                ctx.fillStyle = '#ffffff';
+                ctx.beginPath();
+                ctx.arc(h.x - 3, h.y - 3, 3, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function renderTrail(skin) {
+            if (trail.length < 2) return;
+            for (let i = 1; i < trail.length; i++) {
+                const a = trail[i - 1];
+                const b = trail[i];
+                const frac = i / trail.length;
+                const fast = b.spd > 680;
+                ctx.lineCap = 'round';
+                ctx.lineWidth = frac * (fast ? 15 : 10);
+                if (fast) {
+                    const hue = (worldTime * 320 + i * 16) % 360;
+                    ctx.strokeStyle = `hsla(${hue}, 95%, 65%, ${frac * 0.55})`;
+                } else {
+                    ctx.strokeStyle = `rgba(255,255,255,${frac * 0.42})`;
+                }
+                ctx.beginPath();
+                ctx.moveTo(a.x, a.y);
+                ctx.lineTo(b.x, b.y);
+                ctx.stroke();
+            }
+            void skin;
+        }
+
+        function renderRopeAndPlayer(skin) {
+            // Rope when hooked
+            if (activeHook) {
+                ctx.save();
+                ctx.strokeStyle = 'rgba(255,255,255,0.65)';
+                ctx.lineWidth = 7;
+                ctx.lineCap = 'round';
+                ctx.beginPath();
+                ctx.moveTo(activeHook.x, activeHook.y);
+                ctx.lineTo(player.x, player.y);
+                ctx.stroke();
+
+                ctx.strokeStyle = theme.rope;
+                ctx.lineWidth = 3.5;
+                ctx.beginPath();
+                ctx.moveTo(activeHook.x, activeHook.y);
+                ctx.lineTo(player.x, player.y);
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            ctx.save();
+            ctx.translate(player.x, player.y);
+
+            const swingAlpha = player.poseSwing;
+
+            // 1. Tucked spinning BALL pose (when airborne)
+            if (swingAlpha < 0.85) {
+                ctx.save();
+                ctx.globalAlpha = 1 - swingAlpha;
+                ctx.rotate(player.angle);
+                ctx.scale(player.squashX, player.squashY);
+
+                // Subtle shadow
+                ctx.fillStyle = 'rgba(15,23,42,0.22)';
+                ctx.beginPath(); ctx.arc(0, 3, PLAYER_R + 1, 0, Math.PI * 2); ctx.fill();
+
+                ctx.fillStyle = skin.body;
+                ctx.strokeStyle = skin.outline;
+                ctx.lineWidth = 3.5;
+                ctx.beginPath(); ctx.arc(0, 0, PLAYER_R, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+                // Spin swirl stripe so rotation reads clearly
+                ctx.strokeStyle = 'rgba(255,255,255,0.65)';
+                ctx.lineWidth = 3;
+                ctx.lineCap = 'round';
+                ctx.beginPath(); ctx.arc(0, 0, PLAYER_R * 0.56, 0.2, 2.0); ctx.stroke();
+
+                drawSkinAccessory(skin, 0, 0, 1);
+                ctx.restore();
+            }
+
+            // 2. Unfurled heroic STICKMAN pose (when swinging on a hook!)
+            if (swingAlpha > 0.08) {
+                ctx.save();
+                ctx.globalAlpha = swingAlpha;
+                const ang = activeHook
+                    ? Math.atan2(player.y - activeHook.y, player.x - activeHook.x) - Math.PI / 2
+                    : Math.atan2(player.vy, player.vx) - Math.PI / 2;
+                ctx.rotate(ang);
+
+                const lean = Math.max(-0.5, Math.min(0.5, player.vx / 900));
+                const limbW = 5.5;
+
+                // Outline helper for crisp readability over any sky
+                const drawLimb = (x1, y1, x2, y2, color) => {
+                    ctx.lineCap = 'round';
+                    ctx.strokeStyle = skin.outline;
+                    ctx.lineWidth = limbW + 3.5;
+                    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+                    ctx.strokeStyle = color;
+                    ctx.lineWidth = limbW;
+                    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+                };
+
+                // Arms reaching up toward rope
+                drawLimb(0, -2, -2, -19, skin.limbs);
+                // Trailing free arm
+                drawLimb(0, -1, -13 - lean * 8, 6, skin.limbs);
+                // Torso
+                drawLimb(0, -2, -lean * 6, 15, skin.body);
+                // Dynamic bent legs trailing in wind
+                const legKick = Math.sin(worldTime * 10) * 3;
+                drawLimb(-lean * 6, 15, -12 - lean * 14, 29 + legKick, skin.limbs);
+                drawLimb(-lean * 6, 15, 7 - lean * 16, 30 - legKick, skin.limbs);
+
+                // Head
+                ctx.fillStyle = skin.head;
+                ctx.strokeStyle = skin.outline;
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.arc(0, -10, 9.5, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+
+                drawSkinAccessory(skin, 0, -10, 0.78);
+                ctx.restore();
+            }
+
+            ctx.restore();
+        }
+
+        function drawSkinAccessory(skin, cx, cy, sc) {
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.scale(sc, sc);
+            if (skin.accessory === 'ninja' || skin.accessory === 'band') {
+                ctx.fillStyle = skin.accessory === 'ninja' ? '#ef4444' : '#ffffff';
+                ctx.fillRect(-11, -4, 22, 4.5);
+                ctx.beginPath();
+                ctx.moveTo(-10, -2);
+                ctx.lineTo(-22, -7 + Math.sin(worldTime * 14) * 3);
+                ctx.lineTo(-19, 2 + Math.cos(worldTime * 14) * 3);
+                ctx.closePath();
+                ctx.fill();
+            } else if (skin.accessory === 'visor') {
+                ctx.fillStyle = '#38bdf8';
+                ctx.beginPath(); ctx.ellipse(4, -1, 7, 5, 0, 0, Math.PI * 2); ctx.fill();
+            } else if (skin.accessory === 'crown') {
+                ctx.fillStyle = '#fde047';
+                ctx.beginPath();
+                ctx.moveTo(-8, -9); ctx.lineTo(-10, -19); ctx.lineTo(-3, -13);
+                ctx.lineTo(0, -22); ctx.lineTo(3, -13); ctx.lineTo(10, -19); ctx.lineTo(8, -9);
+                ctx.closePath(); ctx.fill();
+            } else if (skin.accessory === 'cap') {
+                ctx.fillStyle = '#ffffff';
+                ctx.beginPath(); ctx.arc(0, -2, 11, Math.PI, 0); ctx.fill();
+                ctx.fillRect(1, -3, 13, 3.5);
+            } else if (skin.accessory === 'mask') {
+                ctx.fillStyle = '#ffffff';
+                ctx.beginPath(); ctx.ellipse(-3.5, 0, 3.5, 2.2, -0.35, 0, Math.PI * 2); ctx.fill();
+                ctx.beginPath(); ctx.ellipse(4.5, 0, 3.5, 2.2, 0.35, 0, Math.PI * 2); ctx.fill();
+            }
+            ctx.restore();
+        }
+
+        function renderTutorialCue() {
+            if (gameState !== 'PLAYING' || !level.tutorial || tutorialStep >= 2) return;
+            const h = level.hooks[0];
+            if (!h) return;
+            const text = tutorialStep === 0 ? 'HOLD TO HOOK' : 'RELEASE!';
+            const x = tutorialStep === 0 ? h.x : player.x;
+            const y = tutorialStep === 0 ? h.y + 62 : player.y - 54;
+            const bob = Math.sin(worldTime * 6) * 5;
+
+            ctx.save();
+            ctx.font = '700 20px "Fredoka", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillStyle = 'rgba(15,23,42,0.3)';
+            ctx.fillText(text, x, y + bob + 2);
+            ctx.fillStyle = '#ffffff';
+            ctx.fillText(text, x, y + bob);
+            ctx.restore();
+        }
+
+        function renderParticles() {
+            for (const p of particles) {
+                const alpha = Math.max(0, p.life / p.maxLife);
+                ctx.save();
+                ctx.globalAlpha = alpha;
+                if (p.ring) {
+                    ctx.strokeStyle = p.color;
+                    ctx.lineWidth = 4 * alpha + 1;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    ctx.stroke();
+                } else {
+                    ctx.fillStyle = p.color;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size * alpha + 1, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.restore();
+            }
+
+            for (const c of confetti) {
+                ctx.save();
+                ctx.translate(c.x, c.y);
+                ctx.rotate(c.rot);
+                ctx.globalAlpha = Math.max(0, Math.min(1, c.life));
+                ctx.fillStyle = c.color;
+                ctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+                ctx.restore();
+            }
+        }
+
+        function render() {
+            renderBackground();
+
+            const shakeX = screenShake > 0 ? (Math.random() - 0.5) * screenShake * 1.6 : 0;
+            const shakeY = screenShake > 0 ? (Math.random() - 0.5) * screenShake * 1.6 : 0;
+
+            ctx.save();
+            ctx.translate(viewW / 2 + shakeX, viewH / 2 + shakeY);
+            ctx.scale(cam.zoom, cam.zoom);
+            ctx.translate(-cam.x, -cam.y);
+
+            const skin = getSkin();
+            renderFinishLine();
+            renderRings();
+            renderWalls();
+            renderPads();
+            renderBumpers();
+            renderHooks();
+            renderTrail(skin);
+            renderRopeAndPlayer(skin);
+            renderTutorialCue();
+            renderParticles();
+
+            ctx.restore();
+
+            if (resetFlash > 0) {
+                ctx.fillStyle = `rgba(255,255,255,${resetFlash * 0.65})`;
+                ctx.fillRect(0, 0, viewW, viewH);
+            }
+        }
+
+        // ============================================================
+        // 12. Main Loop
+        // ============================================================
+        let lastTs = performance.now();
+        let accumulator = 0;
+
+        function loop(ts) {
+            const rawDt = Math.min(0.05, Math.max(0, (ts - lastTs) / 1000));
+            lastTs = ts;
+            accumulator += rawDt;
+
+            const modalsOpen = !levelsModal.classList.contains('hidden') || !skinsModal.classList.contains('hidden');
+            while (accumulator >= FIXED_DT) {
+                if (!modalsOpen) stepPhysics(FIXED_DT);
+                accumulator -= FIXED_DT;
+            }
+
+            if (gameState === 'PLAYING') {
+                hudTimer.textContent = `${levelTime.toFixed(1)}s`;
+                const pct = Math.max(0, Math.min(100, ((player.x - level.spawn.x) / (level.finishX - level.spawn.x)) * 100));
+                hudProgressFill.style.width = `${pct.toFixed(1)}%`;
+            }
+
+            render();
+            requestAnimationFrame(loop);
+        }
+
+        // Boot on Title Screen with live swinging demo
+        loadLevel(save.currentLevel || 1, false);
+        gameState = 'TITLE_MENU';
+        updatePlayButtonLabel();
+        requestAnimationFrame(loop);
+    })();
+    </script>
+</body>
+</html>
