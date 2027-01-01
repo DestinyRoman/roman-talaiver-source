@@ -1,0 +1,20 @@
+{
+  "name": "roman-talaiver-source",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Roman's Game Lab — static games hub and planner",
+  "type": "module",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "node --check server.js && node --check planner/app.js && node --check planner/scripts/sync.mjs",
+    "lint": "node --check server.js && node --check planner/app.js && node --check planner/scripts/sync.mjs",
+    "sync": "node planner/scripts/sync.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
