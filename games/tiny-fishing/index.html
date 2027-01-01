@@ -1,0 +1,1411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Tiny Fishing</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap');
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background: #030917;
+            color: #f8fafc;
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            overflow-x: hidden;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .display-font { font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif; }
+        .mono-font { font-family: 'JetBrains Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+
+        .bg-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background:
+                radial-gradient(ellipse 75% 58% at 20% 18%, rgba(14, 165, 233, 0.24), transparent 62%),
+                radial-gradient(ellipse 68% 54% at 82% 24%, rgba(29, 78, 216, 0.30), transparent 64%),
+                linear-gradient(180deg, #041026 0%, #030917 55%, #020612 100%);
+        }
+
+        .game-shell {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 680px;
+            background: rgba(6, 16, 36, 0.90);
+            border: 1px solid rgba(56, 189, 248, 0.22);
+            border-radius: 22px;
+            box-shadow: 0 28px 70px -20px rgba(0, 0, 0, 0.85);
+            overflow: hidden;
+        }
+
+        .ocean-stage {
+            position: relative;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            background: radial-gradient(ellipse at 50% 0%, #0b2447 0%, #030a18 75%);
+        }
+
+        #fishCanvas {
+            display: block;
+            width: 288px;
+            max-width: 100%;
+            height: 540px;
+            touch-action: none;
+            cursor: pointer;
+            background: #5ec5f0;
+            border-left: 1px solid rgba(125, 211, 252, 0.28);
+            border-right: 1px solid rgba(125, 211, 252, 0.28);
+            box-shadow: 0 0 42px rgba(2, 6, 23, 0.72);
+        }
+
+        @media (max-width: 640px) {
+            #fishCanvas { height: 440px; }
+        }
+
+        .upgrade-btn {
+            transition: transform 0.14s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.16s ease, border-color 0.16s ease, opacity 0.16s ease;
+        }
+        .upgrade-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+        }
+        .upgrade-btn:active:not(:disabled) {
+            transform: scale(0.98);
+        }
+        .upgrade-btn:disabled {
+            opacity: 0.48;
+            cursor: not-allowed;
+        }
+
+        .toast-pop {
+            animation: toastRise 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        @keyframes toastRise {
+            from { opacity: 0; transform: translate(-50%, 10px); }
+            to { opacity: 1; transform: translate(-50%, 0); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center p-3 sm:p-5">
+    <div class="bg-backdrop" aria-hidden="true"></div>
+
+    <div class="game-shell">
+        <!-- Compact Single-Row Header -->
+        <header class="flex items-center justify-between gap-4 px-5 py-3.5 border-b border-sky-400/15 bg-[#040d21]/95">
+            <div class="flex items-center gap-4 min-w-0">
+                <a href="/" class="text-xs font-semibold text-blue-200/75 hover:text-sky-300 transition-colors whitespace-nowrap shrink-0">← Home</a>
+                <h1 class="display-font text-xl sm:text-2xl font-bold tracking-wide text-white whitespace-nowrap shrink-0">Tiny Fishing</h1>
+            </div>
+
+            <div class="flex items-center gap-5 shrink-0">
+                <div class="text-right">
+                    <div class="text-[11px] text-blue-200/65 font-medium leading-none">Cash</div>
+                    <div id="moneyText" class="mono-font text-lg sm:text-xl font-bold text-amber-300 leading-tight">$0</div>
+                </div>
+                <button type="button" id="fishLogBtn" onclick="openFishLog()" class="text-xs font-semibold text-sky-300 hover:text-sky-200 transition-colors whitespace-nowrap shrink-0 py-1.5 px-3 rounded-lg bg-sky-500/12 border border-sky-400/25">
+                    Fish Log (<span id="caughtCountText">0</span>/16)
+                </button>
+                <button type="button" id="soundBtn" onclick="toggleSound()" class="text-xs font-semibold text-slate-300 hover:text-white transition-colors whitespace-nowrap shrink-0 py-1.5 px-2.5 rounded-lg bg-slate-800/70 border border-slate-700/80" aria-pressed="true">
+                    Sound: On
+                </button>
+            </div>
+        </header>
+
+        <!-- Canvas Viewport (narrow 3-inch / 288px fishing column) -->
+        <div class="ocean-stage overflow-hidden">
+            <canvas id="fishCanvas"></canvas>
+
+            <!-- Live Hook Info Strip (top-left quiet unboxed text) -->
+            <div class="absolute top-3 left-4 pointer-events-none flex items-center gap-3 text-xs font-semibold text-slate-900/90 drop-shadow-[0_1px_1px_rgba(255,255,255,0.65)]">
+                <span class="mono-font">Depth: <span id="hudDepth">0m</span> / <span id="hudMaxDepth">20m</span></span>
+                <span aria-hidden="true">·</span>
+                <span class="mono-font">Hook: <span id="hudHook">0</span>/<span id="hudMaxHook">3</span></span>
+                <span id="hudOfflineWrap" class="hidden items-center gap-3">
+                    <span aria-hidden="true">·</span>
+                    <span class="mono-font">Idle: +<span id="hudOfflineRate">$0</span>/min</span>
+                </span>
+            </div>
+
+            <!-- Cast Prompt / Action Pill (only shown when ready at surface) -->
+            <div id="castOverlay" class="absolute inset-x-0 bottom-6 flex flex-col items-center justify-center pointer-events-none">
+                <button type="button" onclick="castLine()" class="pointer-events-auto upgrade-btn display-font px-8 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-lg tracking-wide shadow-xl shadow-black/35 border border-amber-200/80 whitespace-nowrap">
+                    Cast Line
+                </button>
+                <p class="mt-2 text-xs font-medium text-white/90 drop-shadow-[0_1px_4px_rgba(0,0,0,0.65)]">
+                    Click water or press Space · Drag left or right while reeling to catch fish
+                </p>
+            </div>
+
+            <!-- Transient Catch Summary Toast -->
+            <div id="catchToast" class="hidden toast-pop absolute left-1/2 top-14 -translate-x-1/2 pointer-events-none px-4 py-2 rounded-xl bg-[#041026]/92 border border-amber-400/50 text-center shadow-2xl shadow-black/60 whitespace-nowrap">
+                <div id="catchToastMain" class="display-font text-base font-bold text-amber-300">+$0</div>
+                <div id="catchToastSub" class="text-[11px] text-blue-100/85">0 fish caught</div>
+            </div>
+
+            <!-- Offline Earnings Welcome Modal -->
+            <div id="offlineModal" class="hidden absolute inset-0 z-30 bg-slate-950/70 backdrop-blur-sm items-center justify-center p-4">
+                <div class="w-full max-w-sm rounded-2xl bg-[#061530] border border-amber-400/40 p-6 text-center shadow-2xl">
+                    <div class="text-xs font-semibold text-sky-300">Welcome back</div>
+                    <h2 class="display-font text-2xl font-bold text-white mt-1">Offline Catch</h2>
+                    <p id="offlineTimeText" class="text-xs text-blue-200/75 mt-1">You were away for 5 min</p>
+                    <div id="offlineAmountText" class="mono-font text-3xl font-bold text-amber-300 my-4">+$0</div>
+                    <button type="button" onclick="claimOffline()" class="upgrade-btn w-full py-2.5 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm">
+                        Collect Cash
+                    </button>
+                </div>
+            </div>
+
+            <!-- Fish Collection Modal -->
+            <div id="fishLogModal" class="hidden absolute inset-0 z-30 bg-slate-950/78 backdrop-blur-sm items-center justify-center p-4">
+                <div class="w-full max-w-2xl max-h-[88%] flex flex-col rounded-2xl bg-[#061530] border border-sky-400/35 p-5 shadow-2xl">
+                    <div class="flex items-center justify-between pb-3 border-b border-sky-400/15">
+                        <div>
+                            <h2 class="display-font text-xl font-bold text-white">Fish Collection</h2>
+                            <p class="text-xs text-blue-200/70 mt-0.5"><span id="logSummaryCount">0</span> of 16 species discovered</p>
+                        </div>
+                        <button type="button" onclick="closeFishLog()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-white whitespace-nowrap">
+                            Close
+                        </button>
+                    </div>
+                    <div id="fishLogGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-4 overflow-y-auto pr-1"></div>
+                    <div class="flex items-center justify-between pt-3 mt-3 border-t border-sky-400/15">
+                        <span class="text-[11px] text-blue-200/60">Auto-saved locally in your browser</span>
+                        <button type="button" id="resetSaveBtn" onclick="handleResetClick()" class="text-xs font-semibold text-rose-300 hover:text-rose-200 transition-colors whitespace-nowrap">
+                            Reset Save
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom 3-Upgrade Dock (Exact Tiny Fishing Core Upgrades) -->
+        <section aria-label="Upgrades" class="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 bg-[#040d21]/95 border-t border-sky-400/15">
+            <button type="button" id="btnUpFish" onclick="buyUpgrade('fish')" class="upgrade-btn flex items-center justify-between gap-3 px-4 py-3 rounded-xl bg-sky-500/12 hover:bg-sky-500/20 border border-sky-400/35 text-left">
+                <div class="min-w-0">
+                    <div class="text-xs font-semibold text-sky-300">Max Fish</div>
+                    <div class="mono-font text-base font-bold text-white"><span id="valFish">3</span> <span class="text-xs text-sky-300/80 font-medium">→ <span id="nextFish">4</span></span></div>
+                </div>
+                <div class="mono-font text-sm font-bold text-amber-300 shrink-0" id="costFish">$25</div>
+            </button>
+
+            <button type="button" id="btnUpDepth" onclick="buyUpgrade('depth')" class="upgrade-btn flex items-center justify-between gap-3 px-4 py-3 rounded-xl bg-blue-500/12 hover:bg-blue-500/20 border border-blue-400/35 text-left">
+                <div class="min-w-0">
+                    <div class="text-xs font-semibold text-blue-300">Max Depth</div>
+                    <div class="mono-font text-base font-bold text-white"><span id="valDepth">20m</span> <span class="text-xs text-blue-300/80 font-medium">→ <span id="nextDepth">30m</span></span></div>
+                </div>
+                <div class="mono-font text-sm font-bold text-amber-300 shrink-0" id="costDepth">$30</div>
+            </button>
+
+            <button type="button" id="btnUpOffline" onclick="buyUpgrade('offline')" class="upgrade-btn flex items-center justify-between gap-3 px-4 py-3 rounded-xl bg-emerald-500/12 hover:bg-emerald-500/20 border border-emerald-400/35 text-left">
+                <div class="min-w-0">
+                    <div class="text-xs font-semibold text-emerald-300">Offline Earnings</div>
+                    <div class="mono-font text-base font-bold text-white"><span id="valOffline">$0/m</span> <span class="text-xs text-emerald-300/80 font-medium">→ <span id="nextOffline">$12/m</span></span></div>
+                </div>
+                <div class="mono-font text-sm font-bold text-amber-300 shrink-0" id="costOffline">$40</div>
+            </button>
+        </section>
+    </div>
+
+    <script>
+        const SAVE_KEY = 'tinyFishing_v1';
+        const PX_PER_METER = 26;
+        const SURFACE_Y = 148;
+
+        // 16 distinct species spanning shallow reef -> twilight -> deep abyss
+        const SPECIES = [
+            { id: 'minnow',      name: 'Minnow',           value: 5,     minD: 4,   maxD: 35,  speed: 55,  size: 16, body: '#7dd3fc', belly: '#e0f2fe', fin: '#38bdf8', stripe: null,       shape: 'fish' },
+            { id: 'clownfish',   name: 'Clownfish',        value: 12,    minD: 6,   maxD: 45,  speed: 62,  size: 19, body: '#fb923c', belly: '#ffedd5', fin: '#ea580c', stripe: '#ffffff',  shape: 'clown' },
+            { id: 'bluetang',    name: 'Blue Tang',        value: 20,    minD: 10,  maxD: 55,  speed: 74,  size: 20, body: '#2563eb', belly: '#93c5fd', fin: '#facc15', stripe: '#1e3a8a',  shape: 'fish' },
+            { id: 'perch',       name: 'Golden Perch',     value: 35,    minD: 14,  maxD: 65,  speed: 68,  size: 22, body: '#a3e635', belly: '#fef9c3', fin: '#65a30d', stripe: '#3f6212',  shape: 'fish' },
+            { id: 'puffer',      name: 'Pufferfish',       value: 60,    minD: 25,  maxD: 80,  speed: 44,  size: 22, body: '#fde68a', belly: '#fffbeb', fin: '#d97706', stripe: '#92400e',  shape: 'puffer' },
+            { id: 'angel',       name: 'Angelfish',        value: 95,    minD: 30,  maxD: 92,  speed: 64,  size: 24, body: '#facc15', belly: '#fef08a', fin: '#0f172a', stripe: '#0f172a',  shape: 'angel' },
+            { id: 'barracuda',   name: 'Barracuda',        value: 150,   minD: 38,  maxD: 110, speed: 118, size: 30, body: '#94a3b8', belly: '#e2e8f0', fin: '#475569', stripe: '#334155',  shape: 'long' },
+            { id: 'turtle',      name: 'Sea Turtle',       value: 240,   minD: 45,  maxD: 120, speed: 46,  size: 28, body: '#10b981', belly: '#a7f3d0', fin: '#065f46', stripe: '#047857',  shape: 'turtle' },
+            { id: 'octopus',     name: 'Coral Octopus',    value: 380,   minD: 62,  maxD: 145, speed: 58,  size: 26, body: '#c084fc', belly: '#f3e8ff', fin: '#7e22ce', stripe: null,       shape: 'octopus' },
+            { id: 'manta',       name: 'Manta Ray',        value: 600,   minD: 72,  maxD: 165, speed: 82,  size: 36, body: '#1e3a8a', belly: '#bfdbfe', fin: '#0ea5e9', stripe: null,       shape: 'manta' },
+            { id: 'swordfish',   name: 'Swordfish',        value: 950,   minD: 85,  maxD: 185, speed: 132, size: 36, body: '#3b82f6', belly: '#dbeafe', fin: '#1d4ed8', stripe: null,       shape: 'sword' },
+            { id: 'eel',         name: 'Electric Eel',     value: 1450,  minD: 95,  maxD: 205, speed: 92,  size: 34, body: '#14b8a6', belly: '#99f6e4', fin: '#fde047', stripe: '#0f766e',  shape: 'eel' },
+            { id: 'angler',      name: 'Anglerfish',       value: 2400,  minD: 115, maxD: 230, speed: 54,  size: 30, body: '#4c1d95', belly: '#7c3aed', fin: '#fef08a', stripe: null,       shape: 'angler' },
+            { id: 'hammerhead',  name: 'Hammerhead',       value: 4200,  minD: 130, maxD: 260, speed: 110, size: 42, body: '#64748b', belly: '#cbd5e1', fin: '#334155', stripe: null,       shape: 'shark' },
+            { id: 'goldkoi',     name: 'Golden Koi',       value: 8500,  minD: 145, maxD: 280, speed: 96,  size: 32, body: '#fbbf24', belly: '#fef9c3', fin: '#f59e0b', stripe: '#ffffff',  shape: 'koi' },
+            { id: 'leviathan',   name: 'Abyssal Serpent',  value: 18000, minD: 165, maxD: 320, speed: 84,  size: 46, body: '#0ea5e9', belly: '#e0f2fe', fin: '#fb7185', stripe: '#38bdf8',  shape: 'eel' }
+        ];
+
+        const CHEST_DEF = { id: 'chest', name: 'Treasure Chest', isChest: true, size: 28 };
+
+        let state = {
+            money: 0,
+            maxFishLevel: 0,   // maxFish = 3 + level
+            maxDepthLevel: 0,  // maxDepth = 20 + level * 10 (meters)
+            offlineLevel: 0,   // passive $/min
+            discovered: {},    // { id: { count, bestValue } }
+            lastSaved: Date.now(),
+            soundOn: true
+        };
+
+        // Derived stats
+        const getMaxFish = () => 3 + state.maxFishLevel;
+        const getMaxDepth = () => 20 + state.maxDepthLevel * 10;
+        const getOfflineRate = () => state.offlineLevel === 0 ? 0 : Math.round(12 * Math.pow(1.62, state.offlineLevel - 1));
+        const getUpgradeCost = (type) => {
+            if (type === 'fish') return Math.round(25 * Math.pow(1.68, state.maxFishLevel));
+            if (type === 'depth') return Math.round(30 * Math.pow(1.60, state.maxDepthLevel));
+            return Math.round(40 * Math.pow(1.75, state.offlineLevel));
+        };
+
+        function fmtMoney(n) {
+            n = Math.floor(n);
+            if (n >= 1e9) return '$' + (n / 1e9).toFixed(2) + 'B';
+            if (n >= 1e6) return '$' + (n / 1e6).toFixed(2) + 'M';
+            if (n >= 1e4) return '$' + (n / 1e3).toFixed(1) + 'K';
+            return '$' + n.toLocaleString();
+        }
+
+        // --- Audio Engine (gentle synthesized chimes via Web Audio API) ---
+        let audioCtx = null;
+        function ensureAudio() {
+            if (!state.soundOn) return null;
+            if (!audioCtx) {
+                const AC = window.AudioContext || window.webkitAudioContext;
+                if (AC) audioCtx = new AC();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+            return audioCtx;
+        }
+        function playTone(freq, dur, type = 'sine', vol = 0.08, slideTo = null) {
+            const ctx = ensureAudio();
+            if (!ctx) return;
+            const t = ctx.currentTime;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, t);
+            if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, t + dur);
+            gain.gain.setValueAtTime(0.0001, t);
+            gain.gain.exponentialRampToValueAtTime(vol, t + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(t);
+            osc.stop(t + dur + 0.02);
+        }
+        function sfxSplash() { playTone(320, 0.22, 'triangle', 0.09, 110); }
+        function sfxCatch(comboIdx) { playTone(380 + comboIdx * 52, 0.14, 'sine', 0.09, 640 + comboIdx * 58); }
+        function sfxCoin(comboIdx) { playTone(760 + Math.min(comboIdx, 10) * 55, 0.13, 'triangle', 0.07, 1120 + Math.min(comboIdx, 10) * 60); }
+        function sfxUpgrade() {
+            playTone(523.25, 0.12, 'triangle', 0.08);
+            setTimeout(() => playTone(659.25, 0.14, 'triangle', 0.08), 65);
+            setTimeout(() => playTone(783.99, 0.22, 'triangle', 0.09), 130);
+        }
+
+        // --- Canvas & Simulation State ---
+        const canvas = document.getElementById('fishCanvas');
+        const ctx = canvas.getContext('2d');
+        let viewW = 900, viewH = 540, dpr = 1;
+
+        function resizeCanvas() {
+            const rect = canvas.getBoundingClientRect();
+            dpr = Math.min(window.devicePixelRatio || 1, 2);
+            viewW = Math.max(240, Math.floor(rect.width));
+            viewH = Math.max(320, Math.floor(rect.height));
+            canvas.width = Math.floor(viewW * dpr);
+            canvas.height = Math.floor(viewH * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            if (phase === 'IDLE') {
+                hook.x = viewW / 2;
+                hook.targetX = viewW / 2;
+            }
+        }
+
+        // Game state machine: 'IDLE' | 'DESCENDING' | 'REELING' | 'SCORING'
+        let phase = 'IDLE';
+        let camY = 0;
+        let simTime = 0;
+        let hook = { x: 450, y: SURFACE_Y + 8, targetX: 450, depthM: 0, vx: 0 };
+        let caughtFish = [];
+        let scoringQueue = [];
+        let flyingCoins = [];
+        let particles = [];
+        let floatingTexts = [];
+        let fishList = [];
+        let bubbles = [];
+        let clouds = [
+            { x: 110, y: 42, s: 1.05, spd: 9 },
+            { x: 440, y: 30, s: 0.85, spd: 6.5 },
+            { x: 760, y: 54, s: 1.2, spd: 11 }
+        ];
+        let keys = {};
+        let pointerActive = false;
+        let pendingOfflineCash = 0;
+        let passiveAccum = 0;
+        let resetConfirmTimer = 0;
+        let toastTimer = 0;
+        let scoreTimer = 0;
+        let scoreCombo = 0;
+        let scoreEarned = 0;
+        let scoreCount = 0;
+        let scoreNewSpecies = 0;
+
+        // Populate fish across the current reachable ocean + slightly below
+        function spawnOceanFish() {
+            fishList = [];
+            const maxSpawnD = Math.max(45, getMaxDepth() + 18);
+            const totalFish = Math.min(60, Math.max(18, Math.round(maxSpawnD * 0.50)));
+            for (let i = 0; i < totalFish; i++) {
+                fishList.push(createFishAtRandomDepth(maxSpawnD));
+            }
+            // Rare sunken treasure chest (12% chance per cast once maxDepth >= 30m)
+            if (getMaxDepth() >= 30 && Math.random() < 0.12) {
+                const chestDepth = Math.max(20, getMaxDepth() - 4 - Math.random() * 14);
+                fishList.push({
+                    uid: Math.random(),
+                    species: CHEST_DEF,
+                    x: 42 + Math.random() * Math.max(60, viewW - 84),
+                    depthM: chestDepth,
+                    y: SURFACE_Y + chestDepth * PX_PER_METER,
+                    dir: Math.random() < 0.5 ? 1 : -1,
+                    speed: 0,
+                    value: Math.round(45 * Math.pow(getMaxDepth() / 20, 1.85)),
+                    phase: Math.random() * Math.PI * 2,
+                    caught: false
+                });
+            }
+        }
+
+        function createFishAtRandomDepth(maxSpawnD) {
+            const d = 3.5 + Math.random() * (maxSpawnD - 3.5);
+            const eligible = SPECIES.filter(sp => d >= sp.minD && d <= sp.maxD);
+            const pool = eligible.length ? eligible : [SPECIES[0]];
+            // Weight slightly toward commoner species in band so rares feel exciting
+            const weights = pool.map(sp => 1 / Math.pow(sp.value, 0.22));
+            const sum = weights.reduce((a, b) => a + b, 0);
+            let r = Math.random() * sum;
+            let chosen = pool[0];
+            for (let i = 0; i < pool.length; i++) {
+                r -= weights[i];
+                if (r <= 0) { chosen = pool[i]; break; }
+            }
+            const dir = Math.random() < 0.5 ? 1 : -1;
+            return {
+                uid: Math.random(),
+                species: chosen,
+                x: Math.random() * Math.max(300, viewW),
+                depthM: d,
+                y: SURFACE_Y + d * PX_PER_METER,
+                dir,
+                speed: chosen.speed * (0.78 + Math.random() * 0.45),
+                value: chosen.value,
+                phase: Math.random() * Math.PI * 2,
+                caught: false
+            };
+        }
+
+        function initBubbles() {
+            bubbles = Array.from({ length: 34 }, () => ({
+                x: Math.random() * 960,
+                y: Math.random() * 600,
+                r: 1.5 + Math.random() * 3.8,
+                spd: 18 + Math.random() * 32,
+                wob: Math.random() * Math.PI * 2
+            }));
+        }
+
+        function spawnSplash(x, y, count = 12, color = '#e0f2fe') {
+            for (let i = 0; i < count; i++) {
+                const ang = -Math.PI * (0.15 + Math.random() * 0.7);
+                const spd = 75 + Math.random() * 145;
+                particles.push({
+                    x, y,
+                    vx: Math.cos(ang) * spd,
+                    vy: Math.sin(ang) * spd,
+                    life: 0.45 + Math.random() * 0.28,
+                    maxLife: 0.73,
+                    r: 2 + Math.random() * 3.2,
+                    color,
+                    gravity: 340
+                });
+            }
+        }
+
+        function addFloatingText(x, y, text, color = '#fde047', size = 15) {
+            floatingTexts.push({ x, y, text, color, size, life: 0.9, maxLife: 0.9 });
+        }
+
+        // --- Persistence & Offline Earnings ---
+        function saveState() {
+            try {
+                state.lastSaved = Date.now();
+                localStorage.setItem(SAVE_KEY, JSON.stringify(state));
+            } catch {}
+        }
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(SAVE_KEY);
+                if (!raw) return;
+                const parsed = JSON.parse(raw);
+                if (!parsed || typeof parsed.money !== 'number') return;
+                state = {
+                    money: parsed.money || 0,
+                    maxFishLevel: parsed.maxFishLevel || 0,
+                    maxDepthLevel: parsed.maxDepthLevel || 0,
+                    offlineLevel: parsed.offlineLevel || 0,
+                    discovered: parsed.discovered && typeof parsed.discovered === 'object' ? parsed.discovered : {},
+                    lastSaved: parsed.lastSaved || Date.now(),
+                    soundOn: parsed.soundOn !== false
+                };
+                const elapsedSec = Math.min(8 * 3600, Math.max(0, (Date.now() - state.lastSaved) / 1000));
+                const rate = getOfflineRate();
+                if (rate > 0 && elapsedSec >= 45) {
+                    const earned = Math.floor((rate / 60) * elapsedSec);
+                    if (earned > 0) {
+                        pendingOfflineCash = earned;
+                        const mins = elapsedSec >= 3600
+                            ? `${(elapsedSec / 3600).toFixed(1)} hrs`
+                            : `${Math.max(1, Math.round(elapsedSec / 60))} min`;
+                        document.getElementById('offlineTimeText').textContent = `You were away for ${mins}`;
+                        document.getElementById('offlineAmountText').textContent = `+${fmtMoney(earned)}`;
+                        const modal = document.getElementById('offlineModal');
+                        modal.classList.remove('hidden');
+                        modal.classList.add('flex');
+                    }
+                }
+            } catch {}
+        }
+
+        function claimOffline() {
+            if (pendingOfflineCash > 0) {
+                state.money += pendingOfflineCash;
+                pendingOfflineCash = 0;
+                sfxUpgrade();
+                saveState();
+                updateUI();
+            }
+            const modal = document.getElementById('offlineModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // --- Controls & Upgrades ---
+        function castLine() {
+            if (phase !== 'IDLE') return;
+            ensureAudio();
+            if (document.getElementById('offlineModal').classList.contains('flex')) return;
+            if (document.getElementById('fishLogModal').classList.contains('flex')) return;
+
+            spawnOceanFish();
+            caughtFish = [];
+            phase = 'DESCENDING';
+            hook.x = viewW / 2;
+            hook.targetX = viewW / 2;
+            hook.depthM = 0;
+            hook.y = SURFACE_Y + 6;
+            sfxSplash();
+            spawnSplash(viewW / 2 + 28, SURFACE_Y, 14, '#e0f2fe');
+            document.getElementById('castOverlay').classList.add('hidden');
+            updateHUD();
+        }
+
+        function buyUpgrade(type) {
+            const cost = getUpgradeCost(type);
+            if (state.money < cost) return;
+            state.money -= cost;
+            if (type === 'fish') state.maxFishLevel++;
+            if (type === 'depth') state.maxDepthLevel++;
+            if (type === 'offline') state.offlineLevel++;
+            sfxUpgrade();
+            if (phase === 'IDLE') spawnOceanFish();
+            saveState();
+            updateUI();
+        }
+
+        function toggleSound() {
+            state.soundOn = !state.soundOn;
+            document.getElementById('soundBtn').textContent = `Sound: ${state.soundOn ? 'On' : 'Off'}`;
+            document.getElementById('soundBtn').setAttribute('aria-pressed', state.soundOn ? 'true' : 'false');
+            saveState();
+        }
+
+        function openFishLog() {
+            const grid = document.getElementById('fishLogGrid');
+            const discoveredCount = Object.keys(state.discovered).filter(id => SPECIES.some(s => s.id === id)).length;
+            document.getElementById('logSummaryCount').textContent = discoveredCount;
+            grid.innerHTML = SPECIES.map(sp => {
+                const entry = state.discovered[sp.id];
+                if (entry) {
+                    return `
+                        <div class="rounded-xl bg-slate-900/80 border border-sky-400/25 p-3 flex flex-col gap-1">
+                            <div class="flex items-center gap-2">
+                                <span class="w-3.5 h-3.5 rounded-full shrink-0" style="background:${sp.body}; border:1px solid ${sp.fin};"></span>
+                                <span class="text-xs font-bold text-white truncate">${sp.name}</span>
+                            </div>
+                            <div class="mono-font text-xs font-bold text-amber-300">${fmtMoney(sp.value)}</div>
+                            <div class="text-[11px] text-blue-200/65">${sp.minD}m–${sp.maxD}m · Caught ${entry.count}</div>
+                        </div>
+                    `;
+                }
+                return `
+                    <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-3 flex flex-col gap-1 opacity-70">
+                        <div class="flex items-center gap-2">
+                            <span class="w-3.5 h-3.5 rounded-full shrink-0 bg-slate-700"></span>
+                            <span class="text-xs font-bold text-slate-500">Undiscovered</span>
+                        </div>
+                        <div class="mono-font text-xs text-slate-600">???</div>
+                        <div class="text-[11px] text-slate-600">${sp.minD}m–${sp.maxD}m</div>
+                    </div>
+                `;
+            }).join('');
+            const modal = document.getElementById('fishLogModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeFishLog() {
+            const modal = document.getElementById('fishLogModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            const btn = document.getElementById('resetSaveBtn');
+            btn.textContent = 'Reset Save';
+            clearTimeout(resetConfirmTimer);
+            resetConfirmTimer = 0;
+        }
+
+        function handleResetClick() {
+            const btn = document.getElementById('resetSaveBtn');
+            if (!resetConfirmTimer) {
+                btn.textContent = 'Click again to confirm';
+                resetConfirmTimer = setTimeout(() => {
+                    btn.textContent = 'Reset Save';
+                    resetConfirmTimer = 0;
+                }, 3500);
+                return;
+            }
+            clearTimeout(resetConfirmTimer);
+            resetConfirmTimer = 0;
+            btn.textContent = 'Reset Save';
+            localStorage.removeItem(SAVE_KEY);
+            state = { money: 0, maxFishLevel: 0, maxDepthLevel: 0, offlineLevel: 0, discovered: {}, lastSaved: Date.now(), soundOn: state.soundOn };
+            phase = 'IDLE';
+            camY = 0;
+            caughtFish = [];
+            scoringQueue = [];
+            hook.x = viewW / 2;
+            hook.targetX = viewW / 2;
+            hook.depthM = 0;
+            hook.y = SURFACE_Y + 8;
+            spawnOceanFish();
+            document.getElementById('castOverlay').classList.remove('hidden');
+            closeFishLog();
+            updateUI();
+        }
+
+        function showCatchToast(main, sub) {
+            const el = document.getElementById('catchToast');
+            document.getElementById('catchToastMain').textContent = main;
+            document.getElementById('catchToastSub').textContent = sub;
+            el.classList.remove('hidden', 'toast-pop');
+            void el.offsetWidth;
+            el.classList.add('toast-pop');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+        }
+
+        function updateHUD() {
+            document.getElementById('hudDepth').textContent = `${Math.max(0, Math.round(hook.depthM))}m`;
+            document.getElementById('hudMaxDepth').textContent = `${getMaxDepth()}m`;
+            document.getElementById('hudHook').textContent = caughtFish.length;
+            document.getElementById('hudMaxHook').textContent = getMaxFish();
+            const rate = getOfflineRate();
+            const wrap = document.getElementById('hudOfflineWrap');
+            if (rate > 0) {
+                wrap.classList.remove('hidden');
+                wrap.classList.add('flex');
+                document.getElementById('hudOfflineRate').textContent = fmtMoney(rate);
+            } else {
+                wrap.classList.add('hidden');
+                wrap.classList.remove('flex');
+            }
+        }
+
+        function updateUI() {
+            document.getElementById('moneyText').textContent = fmtMoney(state.money);
+            const discCount = Object.keys(state.discovered).filter(id => SPECIES.some(s => s.id === id)).length;
+            document.getElementById('caughtCountText').textContent = discCount;
+            document.getElementById('soundBtn').textContent = `Sound: ${state.soundOn ? 'On' : 'Off'}`;
+            document.getElementById('soundBtn').setAttribute('aria-pressed', state.soundOn ? 'true' : 'false');
+
+            const cFish = getUpgradeCost('fish');
+            const cDepth = getUpgradeCost('depth');
+            const cOff = getUpgradeCost('offline');
+
+            document.getElementById('valFish').textContent = getMaxFish();
+            document.getElementById('nextFish').textContent = getMaxFish() + 1;
+            document.getElementById('costFish').textContent = fmtMoney(cFish);
+            document.getElementById('btnUpFish').disabled = state.money < cFish;
+
+            document.getElementById('valDepth').textContent = `${getMaxDepth()}m`;
+            document.getElementById('nextDepth').textContent = `${getMaxDepth() + 10}m`;
+            document.getElementById('costDepth').textContent = fmtMoney(cDepth);
+            document.getElementById('btnUpDepth').disabled = state.money < cDepth;
+
+            const curOff = getOfflineRate();
+            const nextOff = Math.round(12 * Math.pow(1.62, state.offlineLevel));
+            document.getElementById('valOffline').textContent = `${fmtMoney(curOff)}/m`;
+            document.getElementById('nextOffline').textContent = `${fmtMoney(nextOff)}/m`;
+            document.getElementById('costOffline').textContent = fmtMoney(cOff);
+            document.getElementById('btnUpOffline').disabled = state.money < cOff;
+
+            updateHUD();
+        }
+
+        // --- Input ---
+        function setPointerX(clientX) {
+            const rect = canvas.getBoundingClientRect();
+            const localX = clientX - rect.left;
+            hook.targetX = Math.max(24, Math.min(viewW - 24, localX));
+        }
+
+        canvas.addEventListener('pointerdown', (e) => {
+            pointerActive = true;
+            setPointerX(e.clientX);
+            if (phase === 'IDLE') castLine();
+        });
+        canvas.addEventListener('pointermove', (e) => {
+            if (phase === 'DESCENDING' || phase === 'REELING') {
+                setPointerX(e.clientX);
+            }
+        });
+        window.addEventListener('pointerup', () => { pointerActive = false; });
+
+        window.addEventListener('keydown', (e) => {
+            if (['ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) e.preventDefault();
+            keys[e.code] = true;
+            if ((e.code === 'Space' || e.code === 'Enter') && phase === 'IDLE' && !e.repeat) {
+                castLine();
+            }
+        });
+        window.addEventListener('keyup', (e) => { keys[e.code] = false; });
+
+        // --- Update Loop ---
+        function update(dt) {
+            simTime += dt;
+
+            // Idle live passive income tick
+            const offRate = getOfflineRate();
+            if (offRate > 0) {
+                passiveAccum += (offRate / 60) * dt;
+                if (passiveAccum >= 1) {
+                    const whole = Math.floor(passiveAccum);
+                    passiveAccum -= whole;
+                    state.money += whole;
+                    document.getElementById('moneyText').textContent = fmtMoney(state.money);
+                    // Only refresh upgrade affordances once in a while via light check
+                    document.getElementById('btnUpFish').disabled = state.money < getUpgradeCost('fish');
+                    document.getElementById('btnUpDepth').disabled = state.money < getUpgradeCost('depth');
+                    document.getElementById('btnUpOffline').disabled = state.money < getUpgradeCost('offline');
+                }
+            }
+
+            // Clouds
+            for (const c of clouds) {
+                c.x += c.spd * dt;
+                if (c.x > viewW + 90) c.x = -90;
+            }
+
+            // Ambient bubbles
+            for (const b of bubbles) {
+                b.y -= b.spd * dt;
+                b.wob += dt * 2.2;
+                if (b.y < 0) {
+                    b.y = viewH + 10;
+                    b.x = Math.random() * viewW;
+                }
+            }
+
+            // Swim fish
+            for (const f of fishList) {
+                if (f.caught || f.species.isChest) continue;
+                f.x += f.dir * f.speed * dt;
+                f.phase += dt * (3.8 + f.speed * 0.03);
+                if (f.dir === 1 && f.x > viewW + 60) f.x = -60;
+                if (f.dir === -1 && f.x < -60) f.x = viewW + 60;
+            }
+
+            // Keyboard hook steering
+            if (phase === 'DESCENDING' || phase === 'REELING') {
+                const steerSpeed = 380;
+                if (keys['ArrowLeft'] || keys['KeyA']) hook.targetX = Math.max(24, hook.targetX - steerSpeed * dt);
+                if (keys['ArrowRight'] || keys['KeyD']) hook.targetX = Math.min(viewW - 24, hook.targetX + steerSpeed * dt);
+                const prevX = hook.x;
+                hook.x += (hook.targetX - hook.x) * Math.min(1, dt * 11);
+                hook.vx = (hook.x - prevX) / Math.max(0.001, dt);
+            } else {
+                hook.vx *= 0.85;
+            }
+
+            // Phase logic
+            if (phase === 'IDLE') {
+                const bob = Math.sin(simTime * 2.2) * 3.5;
+                hook.x = viewW / 2 + 34;
+                hook.y = SURFACE_Y - 2 + bob;
+                hook.depthM = 0;
+                camY += (0 - camY) * Math.min(1, dt * 5);
+            } else if (phase === 'DESCENDING') {
+                const dropSpeed = 240 + Math.min(260, getMaxDepth() * 1.45);
+                hook.y += dropSpeed * dt;
+                hook.depthM = (hook.y - SURFACE_Y) / PX_PER_METER;
+                if (hook.depthM >= getMaxDepth()) {
+                    hook.depthM = getMaxDepth();
+                    hook.y = SURFACE_Y + hook.depthM * PX_PER_METER;
+                    phase = 'REELING';
+                }
+                const targetCam = Math.max(0, hook.y - viewH * 0.56);
+                camY += (targetCam - camY) * Math.min(1, dt * 8);
+                updateHUD();
+            } else if (phase === 'REELING') {
+                const full = caughtFish.length >= getMaxFish();
+                const reelSpeed = full
+                    ? (330 + Math.min(220, getMaxDepth() * 1.1))
+                    : (155 + Math.min(115, getMaxDepth() * 0.55));
+                hook.y -= reelSpeed * dt;
+                hook.depthM = Math.max(0, (hook.y - SURFACE_Y) / PX_PER_METER);
+
+                // Catch fish on the way up if hook has room
+                if (!full) {
+                    const maxCap = getMaxFish();
+                    for (const f of fishList) {
+                        if (f.caught || caughtFish.length >= maxCap) continue;
+                        const fy = f.y + Math.sin(f.phase * 0.6) * 4;
+                        const dx = f.x - hook.x;
+                        const dy = fy - hook.y;
+                        const hitRadius = (f.species.size || 20) + 18;
+                        if (dx * dx + dy * dy <= hitRadius * hitRadius) {
+                            f.caught = true;
+                            f.hookOffset = {
+                                x: (Math.random() - 0.5) * 16,
+                                y: 8 + Math.random() * 14,
+                                rot: (Math.random() - 0.5) * 0.5
+                            };
+                            caughtFish.push(f);
+                            sfxCatch(caughtFish.length);
+                            spawnSplash(hook.x, hook.y, 6, f.species.isChest ? '#fde047' : '#bae6fd');
+                            const label = f.species.isChest ? `CHEST +${fmtMoney(f.value)}` : `+${fmtMoney(f.value)}`;
+                            addFloatingText(hook.x, hook.y - 16, label, f.species.isChest ? '#fde047' : '#f8fafc', f.species.isChest ? 17 : 13);
+                            updateHUD();
+                        }
+                    }
+                }
+
+                // Follow hook up smoothly
+                const targetCam = Math.max(0, hook.y - viewH * 0.44);
+                camY += (targetCam - camY) * Math.min(1, dt * 8);
+
+                if (hook.y <= SURFACE_Y + 4) {
+                    hook.y = SURFACE_Y + 4;
+                    hook.depthM = 0;
+                    sfxSplash();
+                    spawnSplash(hook.x, SURFACE_Y, 16, '#e0f2fe');
+                    if (caughtFish.length === 0) {
+                        phase = 'IDLE';
+                        document.getElementById('castOverlay').classList.remove('hidden');
+                        showCatchToast('Nothing caught', 'Steer left or right while reeling up');
+                    } else {
+                        phase = 'SCORING';
+                        scoringQueue = caughtFish.slice();
+                        caughtFish = [];
+                        scoreTimer = 0.08;
+                        scoreCombo = 0;
+                        scoreEarned = 0;
+                        scoreCount = scoringQueue.length;
+                        scoreNewSpecies = 0;
+                    }
+                    updateHUD();
+                }
+            } else if (phase === 'SCORING') {
+                camY += (0 - camY) * Math.min(1, dt * 6);
+                hook.y = SURFACE_Y + 4 + Math.sin(simTime * 3) * 2;
+                scoreTimer -= dt;
+                if (scoreTimer <= 0 && scoringQueue.length > 0) {
+                    const item = scoringQueue.shift();
+                    scoreCombo++;
+                    scoreEarned += item.value;
+                    state.money += item.value;
+                    if (!item.species.isChest) {
+                        const existing = state.discovered[item.species.id];
+                        if (!existing) {
+                            state.discovered[item.species.id] = { count: 1, bestValue: item.value };
+                            scoreNewSpecies++;
+                        } else {
+                            existing.count++;
+                            if (item.value > existing.bestValue) existing.bestValue = item.value;
+                        }
+                    }
+                    sfxCoin(scoreCombo);
+                    flyingCoins.push({
+                        x: hook.x,
+                        y: SURFACE_Y - 12,
+                        tx: viewW - 140,
+                        ty: 24,
+                        t: 0,
+                        val: item.value,
+                        species: item.species
+                    });
+                    addFloatingText(
+                        hook.x + (Math.random() - 0.5) * 44,
+                        SURFACE_Y - 28,
+                        `+${fmtMoney(item.value)}`,
+                        item.species.isChest ? '#fde047' : '#86efac',
+                        16
+                    );
+                    scoreTimer = Math.max(0.085, 0.19 - scoreCombo * 0.01);
+                    updateUI();
+                }
+                if (scoringQueue.length === 0 && flyingCoins.length === 0) {
+                    phase = 'IDLE';
+                    document.getElementById('castOverlay').classList.remove('hidden');
+                    const extra = scoreNewSpecies > 0 ? ` · ${scoreNewSpecies} new!` : '';
+                    showCatchToast(`+${fmtMoney(scoreEarned)}`, `${scoreCount} catch${scoreCount === 1 ? '' : 'es'}${extra}`);
+                    saveState();
+                    updateUI();
+                }
+            }
+
+            // Flying coin arcs
+            for (let i = flyingCoins.length - 1; i >= 0; i--) {
+                const c = flyingCoins[i];
+                c.t += dt * 2.4;
+                if (c.t >= 1) {
+                    flyingCoins.splice(i, 1);
+                }
+            }
+
+            // Particles
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.life -= dt;
+                p.vy += p.gravity * dt;
+                p.x += p.vx * dt;
+                p.y += p.vy * dt;
+                if (p.life <= 0) particles.splice(i, 1);
+            }
+
+            // Floating texts
+            for (let i = floatingTexts.length - 1; i >= 0; i--) {
+                const ft = floatingTexts[i];
+                ft.life -= dt;
+                ft.y -= 34 * dt;
+                if (ft.life <= 0) floatingTexts.splice(i, 1);
+            }
+        }
+
+        // --- Drawing ---
+        function drawSkyAndOcean() {
+            const waterScreenY = SURFACE_Y - camY;
+
+            // Sky
+            if (waterScreenY > -40) {
+                const skyGrad = ctx.createLinearGradient(0, Math.min(0, -camY), 0, Math.max(10, waterScreenY + 20));
+                skyGrad.addColorStop(0, '#38bdf8');
+                skyGrad.addColorStop(0.58, '#bae6fd');
+                skyGrad.addColorStop(1, '#fef9c3');
+                ctx.fillStyle = skyGrad;
+                ctx.fillRect(0, 0, viewW, Math.max(0, waterScreenY + 8));
+
+                // Warm sun
+                const sunX = viewW * 0.80;
+                const sunY = 58 - camY * 0.4;
+                const sunGlow = ctx.createRadialGradient(sunX, sunY, 8, sunX, sunY, 86);
+                sunGlow.addColorStop(0, 'rgba(254, 249, 195, 0.95)');
+                sunGlow.addColorStop(0.35, 'rgba(253, 224, 71, 0.35)');
+                sunGlow.addColorStop(1, 'rgba(253, 224, 71, 0)');
+                ctx.fillStyle = sunGlow;
+                ctx.beginPath();
+                ctx.arc(sunX, sunY, 86, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Soft clouds
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.88)';
+                for (const c of clouds) {
+                    const cy = c.y - camY * 0.5;
+                    ctx.save();
+                    ctx.translate(c.x, cy);
+                    ctx.scale(c.s, c.s);
+                    ctx.beginPath();
+                    ctx.arc(0, 0, 18, 0, Math.PI * 2);
+                    ctx.arc(18, -6, 22, 0, Math.PI * 2);
+                    ctx.arc(40, 0, 17, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+
+                // Distant island / lighthouse silhouette
+                ctx.fillStyle = '#0e7490';
+                ctx.beginPath();
+                ctx.moveTo(0, waterScreenY);
+                ctx.quadraticCurveTo(viewW * 0.14, waterScreenY - 40, viewW * 0.28, waterScreenY);
+                ctx.fill();
+                ctx.fillStyle = '#155e75';
+                ctx.beginPath();
+                ctx.moveTo(viewW * 0.72, waterScreenY);
+                ctx.quadraticCurveTo(viewW * 0.88, waterScreenY - 30, viewW, waterScreenY - 4);
+                ctx.lineTo(viewW, waterScreenY);
+                ctx.closePath();
+                ctx.fill();
+            }
+
+            // Ocean body gradient transitioning smoothly from turquoise shallows -> deep abyss
+            const topDepth = Math.max(0, (camY - SURFACE_Y) / PX_PER_METER);
+            const botDepth = (camY + viewH - SURFACE_Y) / PX_PER_METER;
+            const depthColor = (d) => {
+                if (d < 35) return lerpRGB([14, 165, 233], [3, 105, 161], d / 35);
+                if (d < 95) return lerpRGB([3, 105, 161], [17, 45, 102], (d - 35) / 60);
+                if (d < 175) return lerpRGB([17, 45, 102], [7, 18, 48], (d - 95) / 80);
+                return lerpRGB([7, 18, 48], [3, 7, 20], Math.min(1, (d - 175) / 90));
+            };
+            const oceanStart = Math.max(0, waterScreenY);
+            const oGrad = ctx.createLinearGradient(0, oceanStart, 0, viewH);
+            oGrad.addColorStop(0, depthColor(topDepth));
+            oGrad.addColorStop(0.5, depthColor((topDepth + botDepth) * 0.5));
+            oGrad.addColorStop(1, depthColor(botDepth));
+            ctx.fillStyle = oGrad;
+            ctx.fillRect(0, oceanStart, viewW, viewH - oceanStart);
+
+            // Sun rays in upper water
+            if (topDepth < 55) {
+                const rayAlpha = Math.max(0, 1 - topDepth / 55) * 0.14;
+                ctx.save();
+                ctx.fillStyle = `rgba(224, 242, 254, ${rayAlpha.toFixed(3)})`;
+                for (let i = 0; i < 5; i++) {
+                    const rx = viewW * (0.14 + i * 0.2) + Math.sin(simTime * 0.5 + i) * 18;
+                    ctx.beginPath();
+                    ctx.moveTo(rx - 22, oceanStart);
+                    ctx.lineTo(rx + 22, oceanStart);
+                    ctx.lineTo(rx + 110, viewH);
+                    ctx.lineTo(rx + 30, viewH);
+                    ctx.closePath();
+                    ctx.fill();
+                }
+                ctx.restore();
+            }
+
+            // Rising bubbles
+            ctx.strokeStyle = 'rgba(186, 230, 253, 0.35)';
+            ctx.lineWidth = 1.2;
+            for (const b of bubbles) {
+                if (b.y < oceanStart + 6) continue;
+                const bx = b.x + Math.sin(b.wob) * 6;
+                ctx.beginPath();
+                ctx.arc(bx, b.y, b.r, 0, Math.PI * 2);
+                ctx.stroke();
+            }
+
+            // Depth marker ticks on right side
+            const firstM = Math.max(10, Math.floor(topDepth / 10) * 10);
+            const lastM = Math.ceil(botDepth / 10) * 10;
+            ctx.font = '600 11px "JetBrains Mono", monospace';
+            ctx.textAlign = 'right';
+            for (let m = firstM; m <= lastM; m += 10) {
+                const sy = SURFACE_Y + m * PX_PER_METER - camY;
+                if (sy < oceanStart + 8 || sy > viewH - 6) continue;
+                ctx.fillStyle = 'rgba(186, 230, 253, 0.22)';
+                ctx.fillRect(viewW - 46, sy, 46, 1);
+                ctx.fillStyle = m === getMaxDepth() ? 'rgba(253, 224, 71, 0.9)' : 'rgba(224, 242, 254, 0.55)';
+                ctx.fillText(`${m}m`, viewW - 8, sy - 4);
+            }
+
+            // Gentle animated water crest
+            if (waterScreenY > -16 && waterScreenY < viewH + 16) {
+                ctx.fillStyle = 'rgba(224, 242, 254, 0.72)';
+                ctx.beginPath();
+                ctx.moveTo(0, waterScreenY + 2);
+                for (let x = 0; x <= viewW + 20; x += 24) {
+                    const wy = waterScreenY + Math.sin(x * 0.025 + simTime * 2.8) * 3.5;
+                    ctx.lineTo(x, wy);
+                }
+                ctx.lineTo(viewW, waterScreenY + 8);
+                ctx.lineTo(0, waterScreenY + 8);
+                ctx.closePath();
+                ctx.fill();
+            }
+        }
+
+        function lerpRGB(a, b, t) {
+            t = Math.max(0, Math.min(1, t));
+            return `rgb(${Math.round(a[0] + (b[0] - a[0]) * t)}, ${Math.round(a[1] + (b[1] - a[1]) * t)}, ${Math.round(a[2] + (b[2] - a[2]) * t)})`;
+        }
+
+        function drawBoatAndAngler() {
+            const waterY = SURFACE_Y - camY;
+            if (waterY < -140) return;
+
+            const bx = viewW / 2;
+            const bob = Math.sin(simTime * 2.2) * 3.5;
+            const tilt = Math.cos(simTime * 1.6) * 0.032;
+            const rodTipX = bx + 36;
+            const rodTipY = waterY - 40 + bob + (phase === 'REELING' && caughtFish.length > 0 ? 10 : 0);
+
+            ctx.save();
+            ctx.translate(bx, waterY + bob);
+            ctx.rotate(tilt);
+
+            // Angler torso
+            ctx.fillStyle = '#1e293b';
+            ctx.fillRect(-16, -34, 16, 22);
+            // Life vest / jacket
+            ctx.fillStyle = '#f97316';
+            ctx.fillRect(-17, -34, 18, 18);
+            // Head
+            ctx.fillStyle = '#fde68a';
+            ctx.beginPath();
+            ctx.arc(-8, -42, 9, 0, Math.PI * 2);
+            ctx.fill();
+            // Fishing cap
+            ctx.fillStyle = '#0284c7';
+            ctx.beginPath();
+            ctx.arc(-8, -44, 9.5, Math.PI, 0);
+            ctx.fill();
+            ctx.fillRect(-10, -45, 16, 3.2);
+            // Eye
+            ctx.fillStyle = '#0f172a';
+            ctx.beginPath();
+            ctx.arc(-4, -42, 1.5, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Wooden boat hull
+            ctx.fillStyle = '#92400e';
+            ctx.beginPath();
+            ctx.moveTo(-48, -10);
+            ctx.lineTo(44, -10);
+            ctx.quadraticCurveTo(38, 12, 18, 14);
+            ctx.lineTo(-36, 14);
+            ctx.quadraticCurveTo(-48, 10, -48, -10);
+            ctx.closePath();
+            ctx.fill();
+
+            // Hull trim stripe
+            ctx.fillStyle = '#fbbf24';
+            ctx.fillRect(-45, -7, 86, 4);
+            ctx.fillStyle = '#78350f';
+            ctx.fillRect(-48, -12, 92, 4);
+
+            // Fishing rod (curves gently when reeling fish)
+            ctx.strokeStyle = '#78350f';
+            ctx.lineWidth = 3.5;
+            ctx.lineCap = 'round';
+            const bend = phase === 'REELING' && caughtFish.length > 0 ? 16 : 4;
+            ctx.beginPath();
+            ctx.moveTo(-2, -26);
+            ctx.quadraticCurveTo(18, -48, 36, -40 + bend);
+            ctx.stroke();
+
+            ctx.restore();
+
+            // Fishing line from rod tip to hook
+            const hookSX = hook.x;
+            const hookSY = hook.y - camY;
+            ctx.strokeStyle = 'rgba(241, 245, 249, 0.85)';
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.moveTo(rodTipX, rodTipY);
+            const ctrlX = (rodTipX + hookSX) / 2 + Math.sin(simTime * 2) * 4 - hook.vx * 0.04;
+            const ctrlY = (rodTipY + hookSY) / 2;
+            ctx.quadraticCurveTo(ctrlX, ctrlY, hookSX, hookSY - 4);
+            ctx.stroke();
+        }
+
+        function drawFishShape(species, x, y, dir, phaseVal, scale = 1, isCaught = false) {
+            ctx.save();
+            ctx.translate(x, y);
+            if (!isCaught) ctx.scale(dir, 1);
+            ctx.scale(scale, scale);
+
+            const wag = Math.sin(phaseVal) * 4.5;
+            const s = species.size;
+
+            if (species.isChest) {
+                ctx.fillStyle = '#92400e';
+                ctx.fillRect(-16, -12, 32, 24);
+                ctx.fillStyle = '#fbbf24';
+                ctx.fillRect(-16, -2, 32, 4);
+                ctx.fillRect(-4, -5, 8, 9);
+                ctx.strokeStyle = '#fde68a';
+                ctx.lineWidth = 2;
+                ctx.strokeRect(-16, -12, 32, 24);
+                ctx.restore();
+                return;
+            }
+
+            if (species.shape === 'octopus') {
+                ctx.strokeStyle = species.body;
+                ctx.lineWidth = 4;
+                ctx.lineCap = 'round';
+                for (let i = -2; i <= 2; i++) {
+                    ctx.beginPath();
+                    ctx.moveTo(i * 4.5, 4);
+                    ctx.quadraticCurveTo(i * 6 + wag * 0.6, 13, i * 5 - wag * 0.5, 19);
+                    ctx.stroke();
+                }
+                ctx.fillStyle = species.body;
+                ctx.beginPath();
+                ctx.arc(0, -2, s * 0.48, 0, Math.PI * 2);
+                ctx.fill();
+            } else if (species.shape === 'manta') {
+                ctx.fillStyle = species.body;
+                ctx.beginPath();
+                ctx.moveTo(s * 0.6, 0);
+                ctx.quadraticCurveTo(0, -s * 0.58 + wag * 0.5, -s * 0.5, -s * 0.1);
+                ctx.lineTo(-s * 0.85, 0);
+                ctx.lineTo(-s * 0.5, s * 0.1);
+                ctx.quadraticCurveTo(0, s * 0.58 - wag * 0.5, s * 0.6, 0);
+                ctx.closePath();
+                ctx.fill();
+            } else if (species.shape === 'turtle') {
+                ctx.fillStyle = species.fin;
+                ctx.beginPath();
+                ctx.ellipse(-6, -11, 7, 4, -0.5, 0, Math.PI * 2);
+                ctx.ellipse(-6, 11, 7, 4, 0.5, 0, Math.PI * 2);
+                ctx.ellipse(s * 0.55, 0, 7, 5, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = species.body;
+                ctx.beginPath();
+                ctx.ellipse(0, 0, s * 0.48, s * 0.36, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.strokeStyle = species.fin;
+                ctx.lineWidth = 1.6;
+                ctx.stroke();
+            } else if (species.shape === 'eel') {
+                ctx.strokeStyle = species.body;
+                ctx.lineWidth = 8.5;
+                ctx.lineCap = 'round';
+                ctx.beginPath();
+                ctx.moveTo(s * 0.65, 0);
+                ctx.bezierCurveTo(s * 0.15, wag, -s * 0.25, -wag, -s * 0.72, wag * 0.5);
+                ctx.stroke();
+                ctx.strokeStyle = species.fin;
+                ctx.lineWidth = 2;
+                ctx.stroke();
+            } else {
+                // Tail fin
+                ctx.fillStyle = species.fin;
+                ctx.beginPath();
+                ctx.moveTo(-s * 0.55, 0);
+                ctx.lineTo(-s * 0.98, -s * 0.34 + wag * 0.4);
+                ctx.lineTo(-s * 0.98, s * 0.34 + wag * 0.4);
+                ctx.closePath();
+                ctx.fill();
+
+                // Sword bill
+                if (species.shape === 'sword') {
+                    ctx.fillStyle = species.belly;
+                    ctx.beginPath();
+                    ctx.moveTo(s * 0.55, -2);
+                    ctx.lineTo(s * 1.15, 0);
+                    ctx.lineTo(s * 0.55, 2.5);
+                    ctx.closePath();
+                    ctx.fill();
+                }
+
+                // Dorsal fin
+                ctx.fillStyle = species.fin;
+                ctx.beginPath();
+                if (species.shape === 'angel') {
+                    ctx.moveTo(-s * 0.35, -s * 0.28);
+                    ctx.lineTo(-s * 0.1, -s * 0.85);
+                    ctx.lineTo(s * 0.28, -s * 0.2);
+                } else {
+                    ctx.moveTo(-s * 0.28, -s * 0.24);
+                    ctx.lineTo(0, -s * 0.56);
+                    ctx.lineTo(s * 0.25, -s * 0.24);
+                }
+                ctx.closePath();
+                ctx.fill();
+
+                // Body
+                ctx.fillStyle = species.body;
+                ctx.beginPath();
+                const ry = species.shape === 'puffer' ? s * 0.52 : species.shape === 'long' ? s * 0.22 : s * 0.36;
+                const rx = species.shape === 'long' ? s * 0.68 : s * 0.58;
+                ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Belly highlight
+                ctx.fillStyle = species.belly;
+                ctx.beginPath();
+                ctx.ellipse(0, ry * 0.34, rx * 0.72, ry * 0.44, 0, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Stripes
+                if (species.stripe) {
+                    ctx.fillStyle = species.stripe;
+                    ctx.fillRect(-rx * 0.22, -ry * 0.85, Math.max(3, rx * 0.18), ry * 1.7);
+                    if (species.shape === 'clown') {
+                        ctx.fillRect(rx * 0.22, -ry * 0.72, Math.max(2.5, rx * 0.14), ry * 1.44);
+                    }
+                }
+
+                // Angler glowing lantern
+                if (species.shape === 'angler') {
+                    ctx.strokeStyle = '#c4b5fd';
+                    ctx.lineWidth = 1.6;
+                    ctx.beginPath();
+                    ctx.moveTo(s * 0.2, -s * 0.28);
+                    ctx.quadraticCurveTo(s * 0.55, -s * 0.7, s * 0.76, -s * 0.28);
+                    ctx.stroke();
+                    const glow = ctx.createRadialGradient(s * 0.76, -s * 0.28, 1, s * 0.76, -s * 0.28, 16);
+                    glow.addColorStop(0, 'rgba(254, 240, 138, 1)');
+                    glow.addColorStop(1, 'rgba(254, 240, 138, 0)');
+                    ctx.fillStyle = glow;
+                    ctx.beginPath();
+                    ctx.arc(s * 0.76, -s * 0.28, 16, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                // Hammerhead head bar
+                if (species.shape === 'shark') {
+                    ctx.fillStyle = species.body;
+                    ctx.fillRect(s * 0.42, -s * 0.42, 7, s * 0.84);
+                }
+            }
+
+            // Expressive eye
+            if (!species.isChest) {
+                const ex = species.shape === 'shark' ? s * 0.48 : s * 0.30;
+                const ey = species.shape === 'octopus' ? -4 : -2.5;
+                ctx.fillStyle = '#ffffff';
+                ctx.beginPath();
+                ctx.arc(ex, ey, 3.2, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = '#0f172a';
+                ctx.beginPath();
+                ctx.arc(ex + 1, ey, 1.7, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            ctx.restore();
+        }
+
+        function drawHook() {
+            const hx = hook.x;
+            const hy = hook.y - camY;
+
+            // Stacked caught fish wriggling on the hook
+            for (const f of caughtFish) {
+                ctx.save();
+                ctx.translate(hx + f.hookOffset.x, hy + f.hookOffset.y);
+                ctx.rotate(Math.PI / 2 + f.hookOffset.rot + Math.sin(simTime * 11 + f.uid * 10) * 0.14);
+                drawFishShape(f.species, 0, 0, 1, simTime * 12, 0.88, true);
+                ctx.restore();
+            }
+
+            // Curved metal hook
+            ctx.strokeStyle = '#e2e8f0';
+            ctx.lineWidth = 3;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(hx, hy - 7);
+            ctx.lineTo(hx, hy + 5);
+            ctx.arc(hx - 6, hy + 5, 6, 0, Math.PI, false);
+            ctx.stroke();
+
+            // Red bobber ring / eyelet
+            ctx.fillStyle = '#ef4444';
+            ctx.beginPath();
+            ctx.arc(hx, hy - 7, 4, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        function render() {
+            ctx.clearRect(0, 0, viewW, viewH);
+            drawSkyAndOcean();
+
+            // Free-swimming fish in view
+            for (const f of fishList) {
+                if (f.caught) continue;
+                const sy = f.y + (f.species.isChest ? 0 : Math.sin(f.phase * 0.6) * 4) - camY;
+                if (sy < -60 || sy > viewH + 60) continue;
+                drawFishShape(f.species, f.x, sy, f.dir, f.phase, 1, false);
+            }
+
+            drawBoatAndAngler();
+            if (phase !== 'IDLE') drawHook();
+
+            // Flying coin arcs into bank
+            for (const c of flyingCoins) {
+                const u = 1 - Math.pow(1 - c.t, 2);
+                const x = c.x + (c.tx - c.x) * u;
+                const y = c.y + (c.ty - c.y) * u - Math.sin(c.t * Math.PI) * 75;
+                ctx.fillStyle = '#fbbf24';
+                ctx.strokeStyle = '#fef08a';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.arc(x, y, 8, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+            }
+
+            // Splash particles
+            for (const p of particles) {
+                const a = Math.max(0, p.life / p.maxLife);
+                ctx.globalAlpha = a;
+                ctx.fillStyle = p.color;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y - camY, p.r, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            ctx.globalAlpha = 1;
+
+            // Floating catch texts
+            for (const ft of floatingTexts) {
+                const a = Math.max(0, ft.life / ft.maxLife);
+                ctx.globalAlpha = a;
+                ctx.font = `700 ${ft.size}px "JetBrains Mono", monospace`;
+                ctx.textAlign = 'center';
+                ctx.fillStyle = 'rgba(2, 6, 23, 0.75)';
+                ctx.fillText(ft.text, ft.x + 1, ft.y - camY + 1);
+                ctx.fillStyle = ft.color;
+                ctx.fillText(ft.text, ft.x, ft.y - camY);
+            }
+            ctx.globalAlpha = 1;
+        }
+
+        // --- Bootstrap ---
+        let lastFrame = performance.now();
+        function loop(now) {
+            const dt = Math.min(0.05, Math.max(0.001, (now - lastFrame) * 0.001));
+            lastFrame = now;
+            update(dt);
+            render();
+            requestAnimationFrame(loop);
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        window.addEventListener('beforeunload', saveState);
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) saveState();
+        });
+
+        loadState();
+        resizeCanvas();
+        initBubbles();
+        spawnOceanFish();
+        updateUI();
+        setInterval(saveState, 6000);
+        requestAnimationFrame(loop);
+    </script>
+</body>
+</html>
